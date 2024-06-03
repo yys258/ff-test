@@ -1,0 +1,18 @@
+export PATH=/sbin:/bin:/usr/sbin:/usr/bin:/tmp/linkwan/bin:/tmp/sda1/Python2.7.12/bin
+export LD_LIBRARY_PATH=/lib:/usr/lib:/jffs/lib:/jffs/usr/lib:/mmc/lib:/mmc/usr/lib:/opt/lib:/opt/usr/lib:/tmp/sda1/azurelib/extlib:/tmp/sda1/azurelib/extlib/boostlib:/tmp/sda1/Python2.7.12/lib:/tmp/sda1/ext_libs
+export PS1='\u@\h:\w\$ '
+
+reboot() {
+  for f in /opt/etc/init.d/K* ; do
+    [ -x "$f" ] && "$f" stop
+  done
+  echo "#!/bin/sh" > /tmp/.rc_shutdown	
+  echo "$(nvram get rc_shutdown)" >> /tmp/.rc_shutdown
+  if [ -f /tmp/.rc_shutdown ]; then
+    chmod +x /tmp/.rc_shutdown
+    /tmp/.rc_shutdown
+  fi
+  /sbin/reboot
+  }
+
+ 

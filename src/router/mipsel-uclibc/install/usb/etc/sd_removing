@@ -1,0 +1,108 @@
+#!/bin/sh
+USB_EN=`nvram get usb_storage_en`
+VALUE=`nvram get usb_storage`
+VALUE_N=""
+TEMP=""
+USB_SYSLOG=`nvram get syslogd_enable`
+FTP_EN=`nvram get ftp_en`
+FOUND=0
+setnvram()
+{
+        for part in a b c d e f g h i j k l m n o p q r s t u v w x y z
+        do
+                for index in 1 2 3 4 5 6 7 8 9
+                do
+                        if [ -e "/tmp/sd$part$index" ]; then
+                                TEMP="/tmp/sd$part$index"
+				mounted=`mount | grep $TEMP |wc -l`
+				if [ $mounted -ge 1 -a -d /sys/block/sd$part/sd$part$index ]; then
+                                	if [ -e "/tmp/disktype.dump" ]; then
+                				disktype /dev/$MDEV >> /tmp/disktype.dump
+        				else
+               					disktype /dev/$MDEV > /tmp/disktype.dump
+       					fi
+					if [ $FOUND = 0 ]; then
+						FOUND=1
+						VALUE_N="/tmp/sd$part/$index"
+
+					fi
+				else
+					if [ "$VALUE" = "/tmp/sd$part$index" ]; then
+						 nvram set usb_mounted=0
+                                                 nvram set usb_storage=
+                                                 #kill -9 `pidof stupid-ftpd`
+						 killall -q stupid-ftpd
+                                                 kill -3 `pidof usb_syslog`
+                                                 MAKE=1
+
+					fi
+					fuser -k $MNTPOINT/*/*/*
+                                        fuser -k $MNTPOINT/*/*
+                                        fuser -k $MNTPOINT/*
+                                        fuser -k $MNtPOINT
+                                        umount -f /tmp/sd$part$index
+                                        #rm -r /tmp/sd$part$index
+				fi
+                        fi
+                done
+        done
+}
+
+restart_usb_app()
+{
+	if [ "$VALUE_N" != "" ]; then
+		nvram set usb_storage=$VALUE_N
+		nvram set usb_mounted=1
+
+		if [ "$USB_SYSLOG" = "2" ]; then
+			kill -3 `pidof usb_syslog`
+			/usr/sbin/usb_syslog&
+		fi
+		if [ "$FTP_EN" = "1" ]; then
+			#kill -9 `pidof stupid-ftpd`
+			killall -q stupid-ftpd
+			/usr/sbin/ftpd.startup&
+		fi
+        fi
+}
+
+if [ "$USB_EN" ]; then
+        if [ "$USB_EN" = "0" ]; then
+                exit 1
+        fi
+else
+        exit 1
+fi
+
+	killall lighttpd
+	killall nginx
+	umount /opt/www
+	umount /opt
+	umount /tmp/sda1
+	umount /tmp/sdb1
+for index in 1 2 3 4 5 6 7 8 9
+do
+        if [ -e "/tmp/$MDEV$index" ]; then
+                MNTPOINT="/tmp/$MDEV$index"
+		if [ "$VALUE" = "" -o "$VALUE" = "$MNTPOINT" ]; then
+			nvram set usb_mounted=0
+			nvram set usb_storage=
+			#kill -9 `pidof stupid-ftpd`
+			killall -q stupid-ftpd
+			kill -3 `pidof usb_syslog`
+			MAKE=1
+		fi
+
+		fuser -k $MNTPOINT/*/*/*
+                fuser -k $MNTPOINT/*/*
+                fuser -k $MNTPOINT/*
+               	fuser -k $MNtPOINT
+                umount -f $MNTPOINT
+                #rm -rf $MNTPOINT
+        fi
+done
+rm -f /tmp/disktype.dump
+setnvram
+if [ $MAKE = 1 ]; then
+	restart_usb_app
+fi

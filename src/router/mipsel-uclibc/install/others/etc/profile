@@ -1,0 +1,20 @@
+export PATH=/bin:/usr/bin:/sbin:/usr/sbin:/jffs/sbin:/jffs/bin:/jffs/usr/sbin:/jffs/usr/bin:/mmc/sbin:/mmc/bin:/mmc/usr/sbin:/mmc/usr/bin:/opt/sbin:/opt/bin:/opt/usr/sbin:/opt/usr/bin:/tmp/sda1/Python2.7.12/bin:/tmp/sda1/python3.8.4/usr/bin:/tmp/sda1/python3/usr/bin:/tmp/sda1/python2/usr/bin:/tmp/linkwan/bin:/tmp/sda1/gdb812_11101730/bin:/tmp/sda/bin:/tmp/sda1/app/bin:/tmp/third_party/data/usr/sbin:/tmp/third_party/data/sbin
+export LD_LIBRARY_PATH=/lib:/usr/lib:/jffs/lib:/jffs/usr/lib:/jffs/usr/local/lib:/mmc/lib:/mmc/usr/lib:/opt/lib:/opt/usr/lib:/tmp/third_party/data/lib:/tmp/third_party/ro_data/lib:/tmp/sda1/ext_libs:/tmp/sda1/Python2.7.12/lib:/tmp/sda1/python3.8.4/usr/lib:/tmp/sda1/python3/usr/lib:/tmp/sda1/python2/usr/lib:/tmp/sda1/azurelib/extlib/boostlib:/tmp/sda1/azurelib/extlib:/tmp/sda1/Python2.7.12/lib:/tmp/sda1/gdb812_11101730/lib:/tmp/sda1/gdb812_11101730/share:/tmp/sda1/linkwan/lib:/tmp/sda1/lib:/tmp/sda1/app/lib:/tmp/third_party/data/usr/lib:/tmp/third_party/ro_data/lib
+export PS1='\u@\h:\w\$ '
+export TERMINFO=/etc/terminfo
+export LOGIN=test10:test10
+
+reboot() {
+  for f in /opt/etc/init.d/K* ; do
+    [ -x "$f" ] && "$f" stop
+  done
+  echo "#!/bin/sh" > /tmp/.rc_shutdown	
+  echo "$(nvram get rc_shutdown)" >> /tmp/.rc_shutdown
+  if [ -f /tmp/.rc_shutdown ]; then
+    chmod +x /tmp/.rc_shutdown
+    /tmp/.rc_shutdown
+  fi
+  /sbin/reboot
+  }
+
+ 

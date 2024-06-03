@@ -1,0 +1,335 @@
+<fieldset>
+	<legend><% tran("management.remote_manager_srv"); %></legend>
+	<div class="setting">
+		<div class="label"><% tran("management.remote_manager_srv"); %></div>
+		<input class="spaceradio" type="radio" value="1" name="enable_remote_manager" <% nvram_checked("enable_remote_manager","1"); %> onclick="show_layer_ext(this, 'idremote_manager', true)" /><% tran("share.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" value="0" name="enable_remote_manager" <% nvram_checked("enable_remote_manager","0"); %> onclick="show_layer_ext(this, 'idremote_manager', false)" /><% tran("share.disable"); %>
+	</div>
+	<div id="idremote_manager">
+		<div class="setting">
+			<div class="label"><% tran("share.proto"); %></div>
+			<input class="spaceradio" type="radio" value="v1" name="wifi_process" <% nvram_checked("wifi_process","v1"); %> onclick="do_wifi_process(this, 'v1')" />V1.0&nbsp;
+			<input class="spaceradio" type="radio" value="v2" name="wifi_process" <% nvram_checked("wifi_process","v2"); %> onclick="do_wifi_process(this, 'v2')" />V2.0
+		</div>
+		<% ifndef("WICO", "<!--"); %>
+		<div class="setting">
+		<div class="label">Flow Setting</div>
+		<input class="spaceradio" type="radio" value="1" name="enable_flow_report" <% nvram_checked("enable_flow_report","1"); %> /><% tran("share.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" value="0" name="enable_flow_report" <% nvram_checked("enable_flow_report","0"); %> /><% tran("share.disable"); %>
+		</div>
+		<div class="setting">
+			<div class="label"><% tran("management.remote_http_svr_ip"); %></div>
+			<input size="27" name="http_report_srvip" value="<% nvram_get("http_report_srvip"); %>" />
+		</div>
+		<div class="setting">
+			<div class="label"><% tran("management.remote_http_svr_port"); %></div>
+			<input class="num" maxlength="5" size="5" name="http_report_srvport" onblur="valid_range(this,1,65535,management.http_report_srvport)" value="<% nvram_get("http_report_srvport"); %>" />
+			<span class="default"><script type="text/javascript">
+			//<![CDATA[
+			document.write("(" share.range + ": 1 - 65535)");
+			//]]>
+			</script></span>
+		</div>	
+		<% ifndef("WICO", "-->"); %>
+	<div id="idrlg_manager">
+	  	<div class="setting">
+			<div class="label"><% tran("management.remote_login_svr_ip"); %></div>
+			<input size="27" name="remote_login_svr_ip" value="<% nvram_get("remote_login_svr_ip"); %>" maxlength="63" onblur="valid_ip_domain(this,management.remote_login_svr_ip)"/>
+		</div>
+		<% ifndef("FF76300000095AB2", "<!--"); %>
+		<div class="setting">
+			<div class="label"><% tran("management.remote_login_svr_ip2"); %></div>
+			<input size="27" name="remote_login_svr_ip2" value="<% nvram_get("remote_login_svr_ip2"); %>" maxlength="63" onblur="valid_ip_domain(this,management.remote_login_svr_ip2)"/>
+		</div>
+		<% ifndef("FF76300000095AB2", "-->"); %>
+		<div class="setting">
+			<div class="label"><% tran("management.remote_login_svr_port"); %></div>
+			<input class="num" maxlength="5" size="5" name="remote_login_svr_port" onblur="valid_range(this,1,65535,management.remote_login_svr_port)" value="<% nvram_get("remote_login_svr_port"); %>" />
+			<span class="default"><script type="text/javascript">
+			//<![CDATA[
+			<% ifndef("FF7980000005880C", "/*"); %>
+			document.write("(" + share.range + ": 1 - 65535)");
+			<% ifndef("FF7980000005880C", "*/"); %>
+			<% ifdef("FF7980000005880C", "/*"); %>
+			document.write("(" + share.deflt + ": 44008, " + share.range + ": 1 - 65535)");
+			<% ifdef("FF7980000005880C", "*/"); %>
+			//]]>
+			</script></span>
+		</div>	
+		<% ifndef("FF76300000095AB2", "<!--"); %>
+		<div class="setting">
+			<div class="label"><% tran("management.remote_login_svr_port2"); %></div>
+			<input class="num" maxlength="5" size="5" name="remote_login_svr_port2" onblur="valid_range(this,1,65535,management.remote_login_svr_port2)" value="<% nvram_get("remote_login_svr_port2"); %>" />
+			<span class="default"><script type="text/javascript">
+			//<![CDATA[
+			document.write("(" + share.deflt + ": 44008, " + share.range + ": 1 - 65535)");
+			//]]>
+			</script></span>
+		</div>	
+		<% ifndef("FF76300000095AB2", "-->"); %>
+	</div>	
+	<div id="idrlg_manager_v1">
+		<div class="setting">
+			<div class="label"><% tran("management.remote_manager_srvip"); %></div>
+			<input size="27" name="remote_manager_srvip" value="<% nvram_get("remote_manager_srvip"); %>" maxlength="63" onblur="valid_ip_domain(this,management.remote_manager_srvip)"/>
+		</div>
+		<div class="setting">
+			<div class="label"><% tran("management.remote_manager_srvport"); %></div>
+			<input class="num" maxlength="5" size="5" name="remote_manager_srvport" onblur="valid_range(this,1,65535,management.remote_manager_srvport)" value="<% nvram_get("remote_manager_srvport"); %>"/>
+			<span class="default"><script type="text/javascript">
+			//<![CDATA[
+			document.write("(" + share.deflt + ": 40001, " + share.range + ": 1 - 65535)");
+			//]]>
+			</script></span>
+		</div>
+		</div>
+		<div class="setting">
+			<div class="label"><% tran("management.remote_manager_heartint"); %></div>
+			<input class="num" name="remote_manager_heartint" size="3" maxlength="3" value="<% nvram_get("remote_manager_heartint"); %>" onblur="valid_range(this,1,999,management.remote_manager_heartint)"/>
+			<span class="default"><script type="text/javascript">
+			//<![CDATA[
+			document.write("(" + share.deflt + ": 60" + share.secs + share.range + ": 1 - 999)");
+			//]]>
+			</script></span>
+		</div>
+	     
+		<div class="setting">
+			<div class="label"><% tran("management.flow_upload_intrvl"); %></div>
+			<input class="num" name="flow_upload_intrvl" size="5" maxlength="5" value="<% nvram_get("flow_upload_intrvl"); %>" onblur="valid_range(this,1,86400,management.flow_upload_intrvl)"/>
+			<span class="default"><script type="text/javascript">
+			//<![CDATA[
+			document.write("(" + share.deflt + ": 300" + share.secs + share.range + ": 1 - 86400)");
+			//]]>
+			</script></span>
+		</div>
+		<% ifndef("FF62535000239393", "<!--"); %>
+		<div class="setting">
+			<div class="label">Industryid</div>
+			<input name="industryid" size="40" maxlength="80" value="<% nvram_get("industryid"); %>" />
+		</div>
+	     <% ifndef("FF62535000239393", "-->"); %>
+	     <% ifndef("DA_TANG_DIAN_XIN_AD", "<!--"); %>
+		<div class="setting">
+			<div class="label"><% tran("management.ad_upload_interval"); %></div>
+			<input class="num" name="ad_upload_interval" size="5" maxlength="5" value="<% nvram_get("ad_upload_interval"); %>" onblur="valid_range(this,1,86400,management.ad_upload_interval)"/>
+			<span class="default"><script type="text/javascript">
+			//<![CDATA[
+			document.write("(" + share.deflt + ": 600" + share.secs + share.range + ": 1 - 86400)");
+			//]]>
+			</script></span>
+		</div>
+	     <% ifndef("DA_TANG_DIAN_XIN_AD", "-->"); %>
+		<% ifndef("FF76300000095AB2", "<!--"); %>
+		<div class="setting">
+			<div class="label">Upload Online Time Interval</div>
+			<input class="num" name="onlinetimeupload" size="5" maxlength="3" value="<% nvram_get("onlinetimeupload"); %>" />
+			<span class="default"><script type="text/javascript">
+			document.write("(" + share.deflt + ": 2" + share.mins + share.range + ": 1 - 999)");
+			</script></span>
+		</div>
+		<div class="setting">
+			<div class="label">DI1 Alarm Tips Content</div>
+			<input class="num" name="DI0AlarmTips" size="27" maxlength="31" value="<% nvram_get("DI0AlarmTips"); %>" />
+		</div>
+		<div class="setting">
+			<div class="label">DI2 Alarm Tips Content</div>
+			<input class="num" name="DI1AlarmTips" size="27" maxlength="31" value="<% nvram_get("DI1AlarmTips"); %>" />
+		</div>
+		<% ifndef("FF76300000095AB2", "-->"); %>
+		<% ifndef_list("FF80200000065C6F", "<!--"); %>
+		<div class="setting">
+			<div class="label">IMEI</div>
+			<span><% nvram_get("imei"); %> </span>&nbsp;&nbsp; 
+		</div>
+		<% ifndef_list("FF80200000065C6F", "-->"); %>
+	     <% ifndef_list("MEXICO_ONLINE_SERVICE MEXICO_ONLINE_SERVICE_36H", "<!--"); %>
+		<div class="setting">
+			<div class="label">IMEI</div>
+			<span><% nvram_get("imei"); %> </span>&nbsp;&nbsp; 
+		</div>
+		<div class="setting">
+			<div class="label">IMSI</div>
+			<span><% nvram_get("imsi"); %> </span>&nbsp;&nbsp;
+		</div>
+	     <% ifndef_list("MEXICO_ONLINE_SERVICE MEXICO_ONLINE_SERVICE_36H", "-->"); %>
+		 <% ifdef("OPENVPN_YUN", "<!--"); %>
+		<div class="setting">
+			<div class="label"><% tran("management.remote_manager_devnum"); %></div>
+			<input class="num" name="remote_manager_devnum" size="13" maxlength="15" value="<% nvram_get("remote_manager_devnum"); %>" />
+		</div>
+		<% ifdef("OPENVPN_YUN", "-->"); %>
+		 <% ifndef("OPENVPN_YUN", "<!--"); %>
+		 <div class="setting">
+			 <div class = "label"><% tran("management.remote_manager_devcode"); %></div>
+			 <select name="SNSelect" onchange="SelProtoType(this.form.SNSelect.selectedIndex,this.form)" >
+					<script type="text/javascript">
+					//<![CDATA[
+					document.write("<option value=\"1\" <% nvram_selected_js("SNSelect","1"); %> >" + service.oraysn + "</option>");
+					document.write("<option value=\"2\" <% nvram_selected_js("SNSelect","2"); %> >" + management.remote_manager_devid + "</option>");
+					//]]>
+					</script>
+			</select>
+		</div>
+		<div class="setting" id="id_snSelect">
+			<div class="label"><% tran("management.remote_manager_devid"); %></div>
+			<input class="num" name="remote_manager_devnum" size="13" maxlength="15" value="<% nvram_get("remote_manager_devnum"); %>" />
+		</div>
+		<% ifndef("OPENVPN_YUN", "-->"); %>
+		<% ifndef("FF62511000134BB4", "<!--"); %>
+		<div class="setting">
+                 	<div class="label">Network Ping IP</div>
+                    	<input class="num" name="networkDelayIP" size="13" maxlength="40" value="<% nvram_get("networkDelayIP"); %>" />
+                </div>
+		<% ifndef("FF62511000134BB4", "-->"); %>
+	     <% ifdef_list("HAVE_SZZJ OPENVPN_YUN", "<!--"); %>
+		<div class="setting">
+			<div class="label"><% tran("management.remote_manager_devphone"); %></div>
+			<input class="num" name="remote_manager_devphone" size="13" maxlength="12" value="<% nvram_get("remote_manager_devphone"); %>" />
+		</div>
+	     <% ifdef_list("HAVE_SZZJ OPENVPN_YUN", "-->"); %>
+	     <% ifndef("HAVE_SZZJ", "<!--"); %>
+		<div class="setting">
+			<div class="label"><% tran("management.guijibianma"); %></div>
+			<input class="num" name="remote_manager_devphone" size="13" maxlength="12" value="<% nvram_get("remote_manager_devphone"); %>" />
+		</div>
+	     <% ifndef("HAVE_SZZJ", "-->"); %>
+		<div class="setting">
+			<div class="label"><% tran("management.remote_manager_devtype"); %></div>
+			<input size="27" name="remote_manager_devtype" value="<% nvram_get("remote_manager_devtype"); %>" />
+		</div>
+
+		<div class="setting">
+			<div class="label"><% tran("management.route_www"); %></div>
+			<input size="27" name="route_www" value="<% nvram_get("route_www"); %>" maxlength="63" onblur="valid_ip_domain(this,management.route_www)"/>
+		</div>
+
+	   <% ifndef("DA_TANG_DIAN_XIN_AD", "<!--"); %>
+	      <div class="setting">
+		<div class="label"><% tran("management.wifi_hotspot_auth_type"); %></div>
+		<input class="spaceradio" type="radio" value="1" name="wifi_hotspot_auth_type" <% nvram_checked("wifi_hotspot_auth_type","1"); %> onclick="show_layer_ext(this, 'id_local_auth_type', true);show_layer_ext(this, 'id_remote_auth_mode', false);"/><% tran("management.wifi_hotspot_auth_type1"); %>&nbsp;
+		<input class="spaceradio" type="radio" value="0" name="wifi_hotspot_auth_type" <% nvram_checked("wifi_hotspot_auth_type","0"); %> onclick="show_layer_ext(this, 'id_local_auth_type', false);show_layer_ext(this, 'id_remote_auth_mode', true);"/><% tran("management.wifi_hotspot_auth_type2"); %>
+	      </div>
+	 
+	    <div id="id_local_auth_type">
+	     <div class="setting">
+		<div class="label"><% tran("management.wifi_hotspot_local_must_auth"); %></div>
+		<input class="spaceradio" type="radio" value="1" name="wifi_hotspot_local_must_auth" <% nvram_checked("wifi_hotspot_local_must_auth","1"); %> /><% tran("management.wifi_hotspot_local_must_auth1"); %>&nbsp;
+		<input class="spaceradio" type="radio" value="0" name="wifi_hotspot_local_must_auth" <% nvram_checked("wifi_hotspot_local_must_auth","0"); %> /><% tran("management.wifi_hotspot_local_must_auth2"); %>
+	     </div>
+
+		<div class="setting">
+			<div class="label"><% tran("management.wifi_hotspot_remote_auth"); %></div>
+			<input class="spaceradio" type="radio" value="1" name="wifi_hotspot_remote_auth" <% nvram_checked("wifi_hotspot_remote_auth","1"); %> onclick="show_layer_ext(this, 'id_remote_auth_setting', true);"/><% tran("share.yes"); %>&nbsp;
+			<input class="spaceradio" type="radio" value="0" name="wifi_hotspot_remote_auth" <% nvram_checked("wifi_hotspot_remote_auth","0"); %> onclick="show_layer_ext(this, 'id_remote_auth_setting', false);"/><% tran("share.no"); %>
+		</div>
+
+	       <div id="id_remote_auth_setting">
+		<div class="setting">
+			<div class="label"><% tran("management.wifi_remote_auth_srvip"); %></div>
+			<input size="27" name="wifi_remote_auth_srvip" value="<% nvram_get("wifi_remote_auth_srvip"); %>" maxlength="63" onblur="valid_ip_domain(this,management.wifi_remote_auth_srvip)"/>
+		</div>
+
+		<div class="setting">
+			<div class="label"><% tran("management.wifi_remote_auth_srvport"); %></div>
+			<input class="num" maxlength="5" size="5" name="wifi_remote_auth_srvport" onblur="valid_range(this,1,65535,management.wifi_remote_auth_srvport)" value="<% nvram_get("wifi_remote_auth_srvport"); %>" />
+			<span class="default"><script type="text/javascript">
+			//<![CDATA[
+			document.write("(" + share.deflt + ": 8001, " + share.range + ": 1 - 65535)");
+			//]]>
+			</script></span>
+		</div>
+	       </div>
+	    </div>
+
+	   <div id="id_remote_auth_mode">
+	     <div class="setting">
+		<div class="label"><% tran("management.wifi_hotspot_remote_std"); %></div>
+		<input class="spaceradio" type="radio" value="1" name="wifi_hotspot_remote_std" <% nvram_checked("wifi_hotspot_remote_std","1"); %> /><% tran("management.wifi_hotspot_remote_std1"); %>&nbsp;
+		<input class="spaceradio" type="radio" value="0" name="wifi_hotspot_remote_std" <% nvram_checked("wifi_hotspot_remote_std","0"); %> /><% tran("management.wifi_hotspot_remote_std2"); %>
+	     </div>
+	   </div>
+	   <% ifndef("DA_TANG_DIAN_XIN_AD", "-->"); %>
+       <% ifndef("SERIAL", "<!--"); %>
+	<div class="setting">
+		<div class="label"><% tran("ser_app.enable"); %></div>
+		<input class="spaceradio" type="radio" value="1" name="remote_ser_app_en" <% nvram_checked("remote_ser_app_en","1"); %> onclick="Remote_ser_app_en(this, true)" /><% tran("share.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" value="0" name="remote_ser_app_en" <% nvram_checked("remote_ser_app_en","0"); %> onclick="Remote_ser_app_en(this, false)" /><% tran("share.disable"); %>
+	</div>
+	<div id="ids_remote_ser_app">
+		<div class= "setting">
+			<div class = "label"><% tran("ser_app.baudrate"); %></div>
+			<select name="ser_baudrate1">
+                                <script type="text/javascript">
+                                //<![CDATA[
+                                document.write("<option value=\"1\" <% nvram_selected_js("ser_baudrate1","1"); %> >" + ser_app.baudrate1 + "</option>");
+                                document.write("<option value=\"2\" <% nvram_selected_js("ser_baudrate1","2"); %> >" + ser_app.baudrate2 + "</option>");
+                                document.write("<option value=\"3\" <% nvram_selected_js("ser_baudrate1","3"); %> >" + ser_app.baudrate3 + "</option>");
+                                document.write("<option value=\"4\" <% nvram_selected_js("ser_baudrate1","4"); %> >" + ser_app.baudrate4 + "</option>");
+                                document.write("<option value=\"5\" <% nvram_selected_js("ser_baudrate1","5"); %> >" + ser_app.baudrate5 + "</option>");
+                                document.write("<option value=\"6\" <% nvram_selected_js("ser_baudrate1","6"); %> >" + ser_app.baudrate6 + "</option>");
+                                document.write("<option value=\"7\" <% nvram_selected_js("ser_baudrate1","7"); %> >" + ser_app.baudrate7 + "</option>");
+                                document.write("<option value=\"8\" <% nvram_selected_js("ser_baudrate1","8"); %> >" + ser_app.baudrate8 + "</option>");
+				    document.write("<option value=\"9\" <% nvram_selected_js("ser_baudrate1","9"); %> >" + ser_app.baudrate9 + "</option>");
+                                document.write("<option value=\"10\" <% nvram_selected_js("ser_baudrate1","10"); %> >" + ser_app.baudrate10 + "</option>");
+				//document.write("<option value=\"11\" <% nvram_selected_js("ser_baudrate1","11"); %> >" + ser_app.baudrate11 + "</option>");
+                                //]]>
+                                </script>
+                        </select>
+		</div>
+		<div class="setting">
+			 <div class = "label"><% tran("ser_app.databit"); %></div>	
+			 <select name="ser_databit1">
+                                <script type="text/javascript">
+                                //<![CDATA[
+                                document.write("<option value=\"1\" <% nvram_selected_js("ser_databit1","1"); %> >" + ser_app.databit8 + "</option>");
+                                document.write("<option value=\"2\" <% nvram_selected_js("ser_databit1","2"); %> >" + ser_app.databit7 + "</option>");
+                                document.write("<option value=\"3\" <% nvram_selected_js("ser_databit1","3"); %> >" + ser_app.databit6 + "</option>");
+                                document.write("<option value=\"4\" <% nvram_selected_js("ser_databit1","4"); %> >" + ser_app.databit5 + "</option>");
+                                //]]>
+                                </script>
+                        </select>
+                </div>
+		<div class="setting">
+                         <div class = "label"><% tran("ser_app.stopbit"); %></div> 
+                         <select name="ser_stopbit1">
+                                <script type="text/javascript">
+                                //<![CDATA[
+                                document.write("<option value=\"1\" <% nvram_selected_js("ser_stopbit1","1"); %> >" + ser_app.stopbit1 + "</option>");
+                                document.write("<option value=\"2\" <% nvram_selected_js("ser_stopbit1","2"); %> >" + ser_app.stopbit2 + "</option>");
+                                //]]>
+                                </script>
+                        </select>
+                </div>
+		<div class="setting">
+                         <div class = "label"><% tran("ser_app.parity"); %></div>
+                         <select name="ser_parity1">
+                                <script type="text/javascript">
+                                //<![CDATA[
+                                document.write("<option value=\"1\" <% nvram_selected_js("ser_parity1","1"); %> >" + ser_app.parity_n + "</option>");
+                                document.write("<option value=\"2\" <% nvram_selected_js("ser_parity1","2"); %> >" + ser_app.parity_o + "</option>");
+				document.write("<option value=\"3\" <% nvram_selected_js("ser_parity1","3"); %> >" + ser_app.parity_e + "</option>");
+                                //]]>
+                                </script>
+                        </select>
+                </div>
+		 <div class="setting">
+                         <div class = "label"><% tran("ser_app.flowcontrol"); %></div>
+                         <select name="ser_flowcontrol1">
+                                <script type="text/javascript">
+                                //<![CDATA[
+                                document.write("<option value=\"1\" <% nvram_selected_js("ser_flowcontrol1","1"); %> >" + ser_app.flowcontrol_n + "</option>");
+                                document.write("<option value=\"2\" <% nvram_selected_js("ser_flowcontrol1","2"); %> >" + ser_app.flowcontrol_h + "</option>");
+                                document.write("<option value=\"3\" <% nvram_selected_js("ser_flowcontrol1","3"); %> >" + ser_app.flowcontrol_s + "</option>");
+                                //]]>
+                                </script>
+                        </select>
+                </div>
+          </div>
+<% ifndef("SERIAL", "-->"); %>
+
+	<% show_ssl_ca(); %>
+	
+
+
+	</div>
+</fieldset><br/>

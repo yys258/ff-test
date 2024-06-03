@@ -1,0 +1,324 @@
+main-opt.o: main-opt.c \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdc-predef.h \
+ cmdline.h ../config.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdio.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/features.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/glibc-types.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/cdefs.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/alltypes.h \
+ system.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/ctype.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdint.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/stdint.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdarg.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/string.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/strings.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/time.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stddef.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/unistd.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/posix.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdlib.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/alloca.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/errno.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/errno.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/netdb.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/netinet/in.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/inttypes.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/socket.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/socket.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/fcntl.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/fcntl.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/types.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/endian.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/select.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/sysmacros.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/stat.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/stat.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/time.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/ioctl.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/ioctl.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/ioctl_fix.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/ipc.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/ipc.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/msg.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/msg.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/wait.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/signal.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/signal.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/resource.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/resource.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/un.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/poll.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/poll.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/epoll.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/asm/types.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/asm-generic/types.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/asm-generic/int-ll64.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/asm/bitsperlong.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/asm-generic/bitsperlong.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/if.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/types.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/posix_types.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/stddef.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/asm/posix_types.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/asm/posix_types_64.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/asm-generic/posix_types.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/socket.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/hdlc/ioctl.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/if_packet.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/if_ether.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/if_tun.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/filter.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/netlink.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/rtnetlink.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/if_link.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/if_addr.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/neighbour.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/sysinfo.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/netinet/tcp.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/net/route.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/resolv.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/arpa/nameser.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/net/if_arp.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/param.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/limits.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/limits.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/libgen.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/pwd.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/grp.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/arpa/inet.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/dirent.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/regex.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/ifaddrs.h \
+ chilli.h debug.h chilli_limits.h tun.h pkt.h net.h ippool.h lookup.h \
+ radius.h radius_pkt.h radius_wispr.h radius_coovachilli.h redir.h \
+ session.h garden.h dhcp.h ../bstring/bstrlib.h conn.h options.h \
+ cmdsock.h md5.h dns.h
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdc-predef.h:
+
+cmdline.h:
+
+../config.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdio.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/features.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/glibc-types.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/cdefs.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/alltypes.h:
+
+system.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/ctype.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdint.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/stdint.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdarg.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/string.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/strings.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/time.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stddef.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/unistd.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/posix.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdlib.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/alloca.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/errno.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/errno.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/netdb.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/netinet/in.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/inttypes.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/socket.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/socket.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/fcntl.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/fcntl.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/types.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/endian.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/select.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/sysmacros.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/stat.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/stat.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/time.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/ioctl.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/ioctl.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/ioctl_fix.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/ipc.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/ipc.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/msg.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/msg.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/wait.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/signal.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/signal.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/resource.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/resource.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/un.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/poll.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/poll.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/epoll.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/asm/types.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/asm-generic/types.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/asm-generic/int-ll64.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/asm/bitsperlong.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/asm-generic/bitsperlong.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/if.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/types.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/posix_types.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/stddef.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/asm/posix_types.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/asm/posix_types_64.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/asm-generic/posix_types.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/socket.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/hdlc/ioctl.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/if_packet.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/if_ether.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/if_tun.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/filter.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/netlink.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/rtnetlink.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/if_link.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/if_addr.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/linux/neighbour.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/sysinfo.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/netinet/tcp.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/net/route.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/resolv.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/arpa/nameser.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/net/if_arp.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/param.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/limits.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/limits.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/libgen.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/pwd.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/grp.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/arpa/inet.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/dirent.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/regex.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/ifaddrs.h:
+
+chilli.h:
+
+debug.h:
+
+chilli_limits.h:
+
+tun.h:
+
+pkt.h:
+
+net.h:
+
+ippool.h:
+
+lookup.h:
+
+radius.h:
+
+radius_pkt.h:
+
+radius_wispr.h:
+
+radius_coovachilli.h:
+
+redir.h:
+
+session.h:
+
+garden.h:
+
+dhcp.h:
+
+../bstring/bstrlib.h:
+
+conn.h:
+
+options.h:
+
+cmdsock.h:
+
+md5.h:
+
+dns.h:

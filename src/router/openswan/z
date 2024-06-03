@@ -1,0 +1,18 @@
+./programs/pluto/kernel_netlink.c:80:extern char *pluto_listen;
+./programs/pluto/kernel_netlink.c:1864:    if(pluto_listen) {
+./programs/pluto/kernel_netlink.c:1866:	e = ttoaddr(pluto_listen,0,0,&lip);
+./programs/pluto/kernel_netlink.c:1869:		pluto_listen = NULL;
+./programs/pluto/kernel_netlink.c:1982:	if (pluto_listen!=NULL) {
+./programs/pluto/kernel_mast.c:58:extern char *pluto_listen;
+./programs/pluto/kernel_mast.c:200:    if(pluto_listen) {
+./programs/pluto/kernel_mast.c:202:	e = ttoaddr(pluto_listen,0,0,&lip);
+./programs/pluto/kernel_mast.c:205:		pluto_listen = NULL;
+./programs/pluto/kernel_mast.c:242:	if (pluto_listen!=NULL) {
+./programs/pluto/plutomain.c:120:char *pluto_listen = NULL;
+./programs/pluto/plutomain.c:581:		pluto_listen = clone_str(optarg, "pluto_listen");
+./programs/pluto/plutomain.c:582:		openswan_log("bind() will be filtered for %s\n",pluto_listen);
+./programs/pluto/kernel_klips.c:60:extern char *pluto_listen;
+./programs/pluto/kernel_klips.c:79:    if(pluto_listen) {
+./programs/pluto/kernel_klips.c:81:	e = ttoaddr(pluto_listen,0,0,&lip);
+./programs/pluto/kernel_klips.c:84:		pluto_listen = NULL;
+./programs/pluto/kernel_klips.c:183:	if (pluto_listen!=NULL) {

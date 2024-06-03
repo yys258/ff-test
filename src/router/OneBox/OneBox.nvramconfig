@@ -1,0 +1,7 @@
+"OneBox_register_addr" "OneBox_register_addr" "NAME"  "128" "TRUE" "0"
+"OneBox_access_addr" "OneBox_access_addr" "NAME"  "128" "TRUE" "0"
+"OneBox_report_cycle" "OneBox_report_cycle" "NAME"  "128" "TRUE" "0"
+"OneBox_conntype" "OneBox_conntype" "CHOICE" "2" "0" "1" "FALSE" "0"
+"OneBox_telnet_onoff" "OneBox telnet onoff" "CHOICE" "2" "0" "1" "FALSE" "0"
+"OneBox_server_addr" "OneBox_server_addr" "NAME"  "128" "TRUE" "0"
+"OneBox_imei_addr" "OneBox_imei_addr" "NAME"  "128" "TRUE" "0"

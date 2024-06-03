@@ -1,0 +1,263 @@
+#!/bin/sh
+VALUE=`nvram get usb_storage`
+EXIST=0
+VALUE_N=""
+TEMP=""
+mounted=
+USB_EN=`nvram get usb_storage_en`
+USB_SYSLOG=`nvram get syslogd_enable`
+FTP_EN=`nvram get ftp_en`
+USB_LOG_ID=`pidof usb_syslog`
+USB_PRI=`nvram get storage_enable`
+FOUND=0
+REAL=`nvram get real_dev`
+
+setnvram()
+{
+	RIGHT=1
+	for part in a b c d e f g h i j k l m n o p q r s t u v w x y z
+	do
+        	for index in 1 2 3 4 5 6 7 8 9
+        	do
+                	if [ -e "/tmp/sd$part$index" ]; then
+                        	TEMP="/tmp/sd$part$index"
+				mounted=`mount |grep $TEMP |wc -l`
+				if [ $mounted -ge 1  -a -d /sys/block/sd$part/sd$part$index ]; then
+                        		if [ -e "/tmp/disktype.dump" ]; then
+                				disktype /dev/$MDEV >> /tmp/disktype.dump
+        				else
+                				disktype /dev/$MDEV > /tmp/disktype.dump
+        				fi
+					if [ $FOUND = 0 ]; then
+						VLAUE_N="/tmp/sd$part$index"
+						FOUND=1
+					fi
+				else
+					RIGHT=0
+				fi
+                	fi
+			if [ $RIGHT = 0 ]; then
+				fuser -k /tmp/sd$part$index/*/*/*
+                                fuser -k /tmp/sd$part$index/*/*
+                                fuser -k /tmp/sd$part$index/*
+                                fuser -k /tmp/sd$part$index
+                                umount -f /tmp/sd$part$index
+                                #rm -rf /tmp/sd$part$index
+				RIGHT=1
+			fi
+        	done
+
+	done
+}
+
+isexist()
+{
+	for part in a b c d e f g h i j k l m n o p q r s t u v w x y z
+	do
+		for index in  1 2 3 4 5 6 7 8 9 
+		do
+			if [ "$VALUE" = "/tmp/sd$part$index" ]; then
+				mounted=`mount |grep $VALUE |wc -l`
+				if [ -e "/tmp/sd$part$index" -a -d /sys/block/sd$part/$part$index -a $mounted -ge 1 ]; then
+					EXIST=1
+				else
+					EXIST=0
+					nvram set usb_mounted=0
+					nvram set usb_storage=
+					#kill -9 `pidof stupid-ftpd`
+					killall -q stupid-ftpd
+					kill -3 `pidof usb_syslog`
+					umount /tmp/sd$part$index
+					#rm -rf /tmp/sd$part$index
+					nvram set usb_mounted=0
+                    nvram set usb_storage=
+					rm -f /tmp/disktmp.dump
+				fi
+				break;
+			fi
+		done
+	done
+}
+
+start_usb_app()
+{
+	if [ "$USB_SYSLOG" = "2" ]; then
+        	kill -3 `pidof usb_syslog`
+                /usr/sbin/usb_syslog&
+        fi
+        if [ "$FTP_EN" = "1" ]; then
+                #kill -9 `pidof stupid-ftpd`
+		killall -q stupid-ftpd
+                /usr/sbin/ftpd.startup&
+        fi
+}
+
+restart_usb_app()
+{
+	if [ "$VALUE_N" != "" ]; then
+		nvram set usb_storage=$VALUE_N
+		nvram set usb_mounted=1
+		start_usb_app
+	fi
+
+}
+
+if [ "$USB_EN" ]; then
+	if [ "$USB_EN" = "0" ]; then
+		exit 1
+	fi
+else
+	exit 1
+fi
+
+
+if [ -e "/sys/devices/platform/rt3xxx-ehci/usb1/1-1/1-1.3/1-1.3:1.0/" ]; then
+  a=`cd /sys/devices/platform/rt3xxx-ehci/usb1/1-1/1-1.3/1-1.3:1.0/ ; grep -nr "DEVNAME=sd" *`
+  d=`echo $a | cut -d'=' -f3 | cut -d' ' -f1`
+fi 
+
+if [ -e "/sys/devices/platform/rt3xxx-ehci/usb1/1-1/1-1.4/1-1.4:1.0/" ]; then
+  b=`cd /sys/devices/platform/rt3xxx-ehci/usb1/1-1/1-1.4/1-1.4:1.0/ ; grep -nr "DEVNAME=sd" *`
+  e=`echo $b | cut -d'=' -f3 | cut -d' ' -f1`
+fi 
+
+
+#echo -e "\033[32m usb $d \033[0m"
+#echo -e "\033[32m ssd $e \033[0m"
+
+
+if [ -d /sys/block/*/$MDEV ]; then
+	#mounted=`mount |grep /dev/$MDEV|wc -l`
+	#if [ $mounted -ge 1 ]; then
+	#	fuser -k /tmp/$MDEV
+	#	if ! umount /tmp/$MDEV; then
+	#		exit 1
+	#	fi
+	#fi
+
+	#if [ -e "/tmp/$MDEV" ]; then
+	#	fuser -k /tmp/$MDEV
+	#	rm -f /tmp/$MDEV
+	#fi
+
+
+	#show storage list
+	#/tmp/plugin_dev
+	cat NULL > /tmp/plugin_dev
+	if [ "$d" ]; then
+		echo -n "USB "  >> /tmp/plugin_dev
+	fi
+
+	if [ "$e" ]; then
+		echo -n  "SSD "  >> /tmp/plugin_dev
+	fi
+
+	if [ -e "/dev/mmcblk0p1" ]; then
+		echo -n  "TF "  >> /tmp/plugin_dev
+	fi
+
+
+
+
+#mount usb
+if [ "$d" ]; then
+	usb_dev=`mount |grep /tmp/sdb1 |wc -l`
+	if [ "$usb_dev" -ge 1 ]; then
+		echo "******"
+	else
+		U_MNT="/tmp/sdb1"
+		mkdir $U_MNT
+		mount -t vfat -o shortname=mixed /dev/$d $U_MNT
+	fi
+fi
+
+
+sto_dev=`mount |grep /tmp/sda1 |wc -l`
+if [ "$sto_dev" -ge "1" ]; then
+	echo "******"
+	exit 1
+else
+	#mkdir -p /tmp/$MDEV
+	#mount -t vfat /dev/$MDEV /tmp/$MDEV 
+	killall lighttpd
+	killall nginx
+	umount /opt/www
+	umount /opt
+	umount /tmp/sda1
+	mounted=`mount |grep /dev/$MDEV|wc -l`
+	if [ $mounted -ge 1 ]; then
+		fuser -k /tmp/sda1
+		if ! umount /tmp/sda1; then
+				exit 1
+		fi
+	fi
+
+	if [ -e "/tmp/sda1" ]; then
+		fuser -k /tmp/sda1
+		#rm -f /tmp/sda1
+	fi
+	dosfsck -v -a /dev/$MDEV > /dev/null&
+	nvram set usbtfinterface=$MDEV
+	mkdir -p /tmp/sda1
+	
+	
+	#sleep 5
+
+	if [ "$USB_PRI" -eq "0" ]; then
+		if [ -e "/dev/mmcblk0p1" ]; then
+			MDEV="mmcblk0p1"
+			mount -t vfat -o shortname=mixed /dev/$MDEV /tmp/sda1
+			disktype /dev/$MDEV > /tmp/disktype.dump
+		else
+			MDEV="$e"
+			mount -t vfat -o shortname=mixed /dev/$MDEV /tmp/sda1
+			disktype /dev/$MDEV > /tmp/disktype.dump
+		fi
+	elif [ "$USB_PRI" -eq "1" ]; then
+		if [ "$e" ]; then
+			MDEV="$e"
+			mount -t vfat -o shortname=mixed /dev/$MDEV /tmp/sda1
+			disktype /dev/$MDEV > /tmp/disktype.dump
+		else
+			MDEV="mmcblk0p1"
+			mount -t vfat -o shortname=mixed /dev/$MDEV /tmp/sda1
+			disktype /dev/$MDEV > /tmp/disktype.dump
+		fi
+	else
+		MDEV="mmcblk0p1"
+		mount -t vfat -o shortname=mixed /dev/$MDEV /tmp/sda1
+		disktype /dev/$MDEV > /tmp/disktype.dump
+	fi
+
+	nvram set real_dev=$MDEV
+fi
+
+	if [ -e "/tmp/sda1/file" ]; then
+		echo `du -s /tmp/sda1/file | cut -d'/' -f1`"KBytes"  > /tmp/filesize.dump &
+	else
+		echo "0 KBytes" > /tmp/filesize.dump
+	fi
+
+
+
+	#if [ -e "/tmp/disktype.dump" ]; then
+	#	disktype /dev/$MDEV >> /tmp/disktype.dump
+	#else
+	#	disktype /dev/$MDEV > /tmp/disktype.dump
+	#fi
+	#remove useless recovery files
+	rm -rf /tmp/sda1/FSCK*.REC  
+	if [ "$VALUE" = "" ]; then
+		#nvram set usb_storage=/tmp/$MDEV
+		nvram set usb_storage=/tmp/sda1
+                nvram set usb_mounted=1
+		start_usb_app
+	else
+		isexist
+		if [ $EXIST = 0 ]; then
+			setnvram
+			restart_usb_app
+		fi
+	fi
+
+fi

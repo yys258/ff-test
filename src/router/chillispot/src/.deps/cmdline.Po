@@ -1,0 +1,132 @@
+cmdline.o: cmdline.c ../config.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/stdio.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/features.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/uClibc_config.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/sys/cdefs.h \
+ /opt/gcc-4.9/lib/gcc/mips-buildroot-linux-uclibc/4.9.4/include/stddef.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/types.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/wordsize.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/typesizes.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/pthreadtypes.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/endian.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/endian.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/byteswap.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/byteswap.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/byteswap-common.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/sgidefs.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/uClibc_stdio.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/wchar.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/wchar.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/uClibc_mutex.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/pthread.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/sched.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/time.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/sched.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/time.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/uClibc_clk_tck.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/signal.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/sigset.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/setjmp.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/uClibc_pthread.h \
+ /opt/gcc-4.9/lib/gcc/mips-buildroot-linux-uclibc/4.9.4/include/stdarg.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/stdio_lim.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/stdlib.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/waitflags.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/waitstatus.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/sys/types.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/sys/select.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/select.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/sys/sysmacros.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/alloca.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/string.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/getopt.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/getopt.h \
+ cmdline.h
+
+../config.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/stdio.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/features.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/uClibc_config.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/sys/cdefs.h:
+
+/opt/gcc-4.9/lib/gcc/mips-buildroot-linux-uclibc/4.9.4/include/stddef.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/types.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/wordsize.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/typesizes.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/pthreadtypes.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/endian.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/endian.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/byteswap.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/byteswap.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/byteswap-common.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/sgidefs.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/uClibc_stdio.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/wchar.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/wchar.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/uClibc_mutex.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/pthread.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/sched.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/time.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/sched.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/time.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/uClibc_clk_tck.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/signal.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/sigset.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/setjmp.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/uClibc_pthread.h:
+
+/opt/gcc-4.9/lib/gcc/mips-buildroot-linux-uclibc/4.9.4/include/stdarg.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/stdio_lim.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/stdlib.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/waitflags.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/waitstatus.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/sys/types.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/sys/select.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/select.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/sys/sysmacros.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/alloca.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/string.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/getopt.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/getopt.h:
+
+cmdline.h:

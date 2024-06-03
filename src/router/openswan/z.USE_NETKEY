@@ -1,0 +1,27 @@
+./Makefile.inc:USE_NETKEY?=true
+./Makefile.inc:ifeq ($(USE_NETKEY),true)
+./Makefile.inc:USE_NETKEY=false
+./Makefile.top:export USE_KEYRR USE_KLIPS USE_NETKEY USE_VENDORID
+./session.vim:badd +0 z.USE_NETKEY
+./session.vim:args z.USE_NETKEY
+./session.vim:tabedit z.USE_NETKEY
+./programs/Makefile:ifeq ($(USE_NETKEY),true)
+./programs/pluto/kernel_netlink.c:		    if (kern_interface == USE_NETKEY)
+./programs/pluto/kernel_netlink.c:	if (kern_interface == USE_NETKEY)
+./programs/pluto/kernel_netlink.c:    type: USE_NETKEY,
+./programs/pluto/nat_traversal.c:		case USE_NETKEY:
+./programs/pluto/server.c:    if (kern_interface == USE_NETKEY)
+./programs/pluto/plutomain.c:	    kern_interface = USE_NETKEY;
+./programs/pluto/kernel.c:    case USE_NETKEY:
+./programs/pluto/kernel.c:	    kern_interface = USE_NETKEY;
+./programs/pluto/kernel.c:    case USE_NETKEY:
+./programs/pluto/kernel_klips.c:		    if (kern_interface == USE_NETKEY)
+./programs/pluto/kernel_klips.c:	if (kern_interface == USE_NETKEY)
+./programs/pluto/Makefile.options:ifeq ($(USE_NETKEY),true)
+./packaging/defaults/cygwin32-linux:USE_NETKEY=false
+./packaging/defaults/darwin:USE_NETKEY=false
+./packaging/defaults/cygwin_nt:USE_NETKEY=false
+./packaging/defaults/freebsd:USE_NETKEY=false
+./packaging/defaults/mingw32-linux:USE_NETKEY=false
+./z.netkey:./lib/libipsecconf/keywords.c:168:    { "netkey",       USE_NETKEY },
+./include/pluto_constants.h:  USE_NETKEY= 4,

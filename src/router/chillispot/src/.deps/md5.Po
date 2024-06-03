@@ -1,0 +1,19 @@
+md5.o: md5.c \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/string.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/features.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/uClibc_config.h \
+ /opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/sys/cdefs.h \
+ /opt/gcc-4.9/lib/gcc/mips-buildroot-linux-uclibc/4.9.4/include/stddef.h \
+ md5.h
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/string.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/features.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/bits/uClibc_config.h:
+
+/opt/gcc-4.9/mips-buildroot-linux-uclibc/sysroot/usr/include/sys/cdefs.h:
+
+/opt/gcc-4.9/lib/gcc/mips-buildroot-linux-uclibc/4.9.4/include/stddef.h:
+
+md5.h:

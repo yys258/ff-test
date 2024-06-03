@@ -1,0 +1,197 @@
+<div id="ct_2">
+
+<fieldset>
+	<legend><% tran("smtgw.trnspro"); %>2</legend>
+		<div class= "setting">
+		<div class = "label"><% tran("smtgw.proto"); %></div>
+		 <select name="trnspro2" onchange="mult_trnspro_change(this.form.trnspro2.selectedIndex,this.form, '2')">
+                            <script type="text/javascript">
+                            document.write("<option value=\"1\" <% nvram_selected_js("trnspro2","1"); %> >" + "PORT" + "</option>");
+                            document.write("<option value=\"5\" <% nvram_selected_js("trnspro2","5"); %> >" + smtgw.custom + "</option>");
+                            document.write("<option value=\"12\" <% nvram_selected_js("trnspro2","12"); %> >" + "DCTCP" + "</option>");
+                            </script>
+                  </select>
+	       </div>
+	
+	<div id="id_custom2">
+		<div class="setting">
+		     <div class = "label"><% tran("smtgw.pkgformt"); %></div> 
+		     <select name="pkgformt2">
+		            <script type="text/javascript">
+		            //<![CDATA[
+		            document.write("<option value=\"1\" <% nvram_selected_js("pkgformt2","1"); %> >" + "Text" + "</option>");
+		            document.write("<option value=\"2\" <% nvram_selected_js("pkgformt2","2"); %> >" + "Hex" + "</option>");
+		            //]]>
+		            </script>
+		    </select>
+		</div>
+	  	<div class="setting">
+			<div class="label"><% tran("smtgw.regstpkg"); %></div>
+			<input name="regstpkg2" size="20" maxlength="64" value="<% nvram_get("regstpkg2"); %>"/>
+		</div>
+	  	<div class="setting">
+			<div class="label"><% tran("smtgw.hrtpkg"); %></div>
+			<input name="hrtpkg2" size="20" maxlength="64" value="<% nvram_get("hrtpkg2"); %>"/>
+		</div>
+	</div>
+	<div id="id_port2">
+		<div class="setting">
+			<div class="label"><% tran("smtgw.devid"); %></div>
+			<input name="dtudeviceid2" size="13" maxlength="8" value="<% nvram_get("dtudeviceid2"); %>"/>
+		</div>
+		<div class="setting" >
+		    <div class="label"><% tran("smtgw.device_number"); %></div>
+		    <input name="device_number2" size="13" maxlength="11" value="<% nvram_get("device_number2"); %>"/>
+		</div>
+
+	</div>			 
+</fieldset>
+
+</div>
+<div id="ct_3">
+
+<fieldset>
+	<legend><% tran("smtgw.trnspro"); %>3</legend>
+		<div class= "setting">
+		<div class = "label"><% tran("smtgw.proto"); %></div>
+		 <select name="trnspro3" onchange="mult_trnspro_change(this.form.trnspro3.selectedIndex,this.form, '3')">
+                            <script type="text/javascript">
+                            document.write("<option value=\"1\" <% nvram_selected_js("trnspro3","1"); %> >" + "PORT" + "</option>");
+                            document.write("<option value=\"5\" <% nvram_selected_js("trnspro3","5"); %> >" + smtgw.custom + "</option>");
+                            document.write("<option value=\"12\" <% nvram_selected_js("trnspro3","12"); %> >" + "DCTCP" + "</option>");
+                            </script>
+                  </select>
+	       </div>
+	
+	<div id="id_custom3">
+		<div class="setting">
+		     <div class = "label"><% tran("smtgw.pkgformt"); %></div> 
+		     <select name="pkgformt3">
+		            <script type="text/javascript">
+		            //<![CDATA[
+		            document.write("<option value=\"1\" <% nvram_selected_js("pkgformt3","1"); %> >" + "Text" + "</option>");
+		            document.write("<option value=\"2\" <% nvram_selected_js("pkgformt3","2"); %> >" + "Hex" + "</option>");
+		            //]]>
+		            </script>
+		    </select>
+		</div>
+	  	<div class="setting">
+			<div class="label"><% tran("smtgw.regstpkg"); %></div>
+			<input name="regstpkg3" size="20" maxlength="64" value="<% nvram_get("regstpkg3"); %>"/>
+		</div>
+	  	<div class="setting">
+			<div class="label"><% tran("smtgw.hrtpkg"); %></div>
+			<input name="hrtpkg3" size="20" maxlength="64" value="<% nvram_get("hrtpkg3"); %>"/>
+		</div>
+	</div>
+	<div id="id_port3">
+		<div class="setting">
+			<div class="label"><% tran("smtgw.devid"); %></div>
+			<input name="dtudeviceid3" size="13" maxlength="8" value="<% nvram_get("dtudeviceid3"); %>"/>
+		</div>
+		<div class="setting" >
+		    <div class="label"><% tran("smtgw.device_number"); %></div>
+		    <input name="device_number3" size="13" maxlength="11" value="<% nvram_get("device_number3"); %>"/>
+		</div>
+
+	</div>			 
+</fieldset>
+
+</div>
+<div id="ct_4">
+<fieldset>
+	<legend><% tran("smtgw.trnspro"); %>4</legend>
+		<div class= "setting">
+		<div class = "label"><% tran("smtgw.proto"); %></div>
+		 <select name="trnspro4" onchange="mult_trnspro_change(this.form.trnspro4.selectedIndex,this.form, '4')">
+                            <script type="text/javascript">
+                            document.write("<option value=\"1\" <% nvram_selected_js("trnspro4","1"); %> >" + "PORT" + "</option>");
+                            document.write("<option value=\"5\" <% nvram_selected_js("trnspro4","5"); %> >" + smtgw.custom + "</option>");
+                            document.write("<option value=\"12\" <% nvram_selected_js("trnspro4","12"); %> >" + "DCTCP" + "</option>");
+                            </script>
+                  </select>
+	       </div>
+	
+	<div id="id_custom4">
+		<div class="setting">
+		     <div class = "label"><% tran("smtgw.pkgformt"); %></div> 
+		     <select name="pkgformt4">
+		            <script type="text/javascript">
+		            //<![CDATA[
+		            document.write("<option value=\"1\" <% nvram_selected_js("pkgformt4","1"); %> >" + "Text" + "</option>");
+		            document.write("<option value=\"2\" <% nvram_selected_js("pkgformt4","2"); %> >" + "Hex" + "</option>");
+		            //]]>
+		            </script>
+		    </select>
+		</div>
+	  	<div class="setting">
+			<div class="label"><% tran("smtgw.regstpkg"); %></div>
+			<input name="regstpkg4" size="20" maxlength="64" value="<% nvram_get("regstpkg4"); %>"/>
+		</div>
+	  	<div class="setting">
+			<div class="label"><% tran("smtgw.hrtpkg"); %></div>
+			<input name="hrtpkg4" size="20" maxlength="64" value="<% nvram_get("hrtpkg4"); %>"/>
+		</div>
+	</div>
+	<div id="id_port4">
+		<div class="setting">
+			<div class="label"><% tran("smtgw.devid"); %></div>
+			<input name="dtudeviceid4" size="13" maxlength="8" value="<% nvram_get("dtudeviceid4"); %>"/>
+		</div>
+		<div class="setting" >
+		    <div class="label"><% tran("smtgw.device_number"); %></div>
+		    <input name="device_number4" size="13" maxlength="11" value="<% nvram_get("device_number4"); %>"/>
+		</div>
+
+	</div>			 
+</fieldset>
+</div>
+<div id="ct_5">
+<fieldset>
+	<legend><% tran("smtgw.trnspro"); %>5</legend>
+		<div class= "setting">
+		<div class = "label"><% tran("smtgw.proto"); %></div>
+		 <select name="trnspro5" onchange="mult_trnspro_change(this.form.trnspro5.selectedIndex,this.form, '5')">
+                            <script type="text/javascript">
+                            document.write("<option value=\"1\" <% nvram_selected_js("trnspro5","1"); %> >" + "PORT" + "</option>");
+                            document.write("<option value=\"5\" <% nvram_selected_js("trnspro5","5"); %> >" + smtgw.custom + "</option>");
+                            document.write("<option value=\"12\" <% nvram_selected_js("trnspro5","12"); %> >" + "DCTCP" + "</option>");
+                            </script>
+                  </select>
+	       </div>
+	
+	<div id="id_custom5">
+		<div class="setting">
+		     <div class = "label"><% tran("smtgw.pkgformt"); %></div> 
+		     <select name="pkgformt5">
+		            <script type="text/javascript">
+		            //<![CDATA[
+		            document.write("<option value=\"1\" <% nvram_selected_js("pkgformt5","1"); %> >" + "Text" + "</option>");
+		            document.write("<option value=\"2\" <% nvram_selected_js("pkgformt5","2"); %> >" + "Hex" + "</option>");
+		            //]]>
+		            </script>
+		    </select>
+		</div>
+	  	<div class="setting">
+			<div class="label"><% tran("smtgw.regstpkg"); %></div>
+			<input name="regstpkg5" size="20" maxlength="64" value="<% nvram_get("regstpkg5"); %>"/>
+		</div>
+	  	<div class="setting">
+			<div class="label"><% tran("smtgw.hrtpkg"); %></div>
+			<input name="hrtpkg5" size="20" maxlength="64" value="<% nvram_get("hrtpkg5"); %>"/>
+		</div>
+	</div>
+	<div id="id_port5">
+		<div class="setting">
+			<div class="label"><% tran("smtgw.devid"); %></div>
+			<input name="dtudeviceid5" size="13" maxlength="8" value="<% nvram_get("dtudeviceid5"); %>"/>
+		</div>
+		<div class="setting" >
+		    <div class="label"><% tran("smtgw.device_number"); %></div>
+		    <input name="device_number5" size="13" maxlength="11" value="<% nvram_get("device_number5"); %>"/>
+		</div>
+
+	</div>			 
+</fieldset>
+</div>
+

@@ -1,0 +1,87 @@
+		<div class="setting" id="id_io_in1">
+        <div class="label">DI1</div>
+                <input name="io_in1_id" size="10" maxlength="32" value="<% nvram_get("io_in1_id"); %>"/>
+        </div>
+        <div class="setting" id="id_io_in2">
+                <div class="label">DI2</div>
+                <input name="io_in2_id" size="10" maxlength="32" value="<% nvram_get("io_in2_id"); %>"/>
+        </div>
+		
+        <div class="setting" id="id_io_in3">
+                <div class="label">DI3</div>
+                <input name="io_in3_id" size="10" maxlength="32" value="<% nvram_get("io_in3_id"); %>"/>
+        </div>
+        <div class="setting" id="id_io_in4">
+                <div class="label">DI4</div>
+                <input name="io_in4_id" size="10" maxlength="32" value="<% nvram_get("io_in4_id"); %>"/>
+        </div>
+        <div class="setting" id="id_io_out1">
+                <div class="label">DO1</div>
+                <input name="io_out1_id" size="10" maxlength="32" value="<% nvram_get("io_out1_id"); %>"/>
+        </div>
+        <div class="setting" id="id_io_out2">
+                <div class="label">DO2</div>
+                <input name="io_out2_id" size="10" maxlength="32" value="<% nvram_get("io_out2_id"); %>"/>
+        </div>
+        <div class="setting" id="relay1_id">
+                <div class="label">RLY1</div>
+                <input name="relay1_id" size="10" maxlength="32" value="<% nvram_get("relay1_id"); %>"/>
+        </div>
+        <div class="setting" id="relay2_id">
+                <div class="label">RLY2</div>
+                <input name="relay2_id" size="10" maxlength="32" value="<% nvram_get("relay2_id"); %>"/>
+        </div>
+	    <div class="setting" id="lightpole_uploadtime">
+                <div class="label"><% tran("smtgw.lightpole_uploadtime"); %></div>
+                <input name="lightpole_uploadtime" size="10" maxlength="32" value="<% nvram_get("lightpole_uploadtime"); %>"/>
+        </div>
+		<% ifdef("FF0320220416J8QP", "<!--"); %>
+		<div class="setting">
+		<div class="label"><% tran("smtgw.lightpole_AC_switch1"); %></div>
+		<input class="spaceradio" type="radio" value="1" name="ac_enabled1" <% nvram_checked("ac_enabled1", "1"); %> /><% tran("smtgw.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" value="0" name="ac_enabled1" <% nvram_checked("ac_enabled1", "0"); %> /><% tran("smtgw.disable"); %>
+		</div>
+		<div class="setting">
+		<div class="label"><% tran("smtgw.lightpole_AC_switch2"); %></div>
+		<input class="spaceradio" type="radio" value="1" name="ac_enabled2" <% nvram_checked("ac_enabled2", "1"); %> /><% tran("smtgw.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" value="0" name="ac_enabled2" <% nvram_checked("ac_enabled2", "0"); %> /><% tran("smtgw.disable"); %>
+		</div>
+		<% ifdef("FF0320220416J8QP", "-->"); %>
+		<div class="setting">
+		<div class="label"><% tran("smtgw.lightpole_AC_switch3"); %></div>
+		<input class="spaceradio" type="radio" value="1" name="ac_enabled3" <% nvram_checked("ac_enabled3", "1"); %> /><% tran("smtgw.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" value="0" name="ac_enabled3" <% nvram_checked("ac_enabled3", "0"); %> /><% tran("smtgw.disable"); %>
+		</div>
+		<% ifdef("FF0320220416J8QP", "<!--"); %>
+		<div class="setting">
+		<div class="label"><% tran("smtgw.lightpole_dcchnnum1"); %></div>
+		<input class="spaceradio" type="radio" value="1" name="dc_enabled1" <% nvram_checked("dc_enabled1", "1"); %> /><% tran("smtgw.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" value="0" name="dc_enabled1" <% nvram_checked("dc_enabled1", "0"); %> /><% tran("smtgw.disable"); %>
+		</div>
+		<div class="setting">
+		<div class="label"><% tran("smtgw.lightpole_dcchnnum2"); %></div>
+		<input class="spaceradio" type="radio" value="1" name="dc_enabled2" <% nvram_checked("dc_enabled2", "1"); %> /><% tran("smtgw.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" value="0" name="dc_enabled2" <% nvram_checked("dc_enabled2", "0"); %> /><% tran("smtgw.disable"); %>
+		</div>
+		<% ifdef("FF0320220416J8QP", "-->"); %>
+		<% ifndef("FF34202004046WBY", "<!--"); %>
+		<div class="setting">
+		<div class="label"><% tran("smtgw.totaldata_clean_switch"); %></div>
+		<script type="text/javascript">
+		  //<![CDATA[
+		  document.write("<input class=\"button\" type=\"button\" value=\"" + smtgw.totaldata_clean + "\" onclick=\"do_data_clean_(this.form);\" />");
+		  //]]>
+        </script>
+		</div>
+		<div class="setting">
+	    <div class="label"><% tran("smtgw.clean_command"); %></div>
+        <input name="totaldataclean_command" size="10" maxlength="32" value="<% nvram_get("totaldataclean_command"); %>"/>
+		</div>
+		<% ifndef("FF34202004046WBY", "-->"); %>
+<div class="submitFooter">
+	<script type="text/javascript">
+	//<![CDATA[
+		document.write("<input class=\"button\" type=\"button\" name=\"lightpoleupdate\" value=\"" + smtgw.updatelightpole + "\" onclick=\"window.location.href ='/smtgw_lightpole_firmware.asp';\" />");
+	//]]>
+	</script>
+</div>

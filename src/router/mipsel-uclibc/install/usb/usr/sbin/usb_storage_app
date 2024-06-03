@@ -1,0 +1,144 @@
+#!/bin/sh
+mounted=""
+VALUE_N=""
+USB_EN=`nvram get usb_storage_en`
+FTP_EN=`nvram get ftp_en`
+USB_SYSLOG=`nvram get syslogd_enable`
+USB_PRI=`nvram get storage_enable`
+setnvram()
+{
+	for part in a b c d e f g h i j k l m n o p q r s t u v w x y z
+	do
+        	for index in 1 2 3 4 5 6 7 8 9
+        	do
+                	if [ -e "/tmp/sd$part$index" ]; then
+                        	VALUE_N="/tmp/sd$part$index"
+				mounted=`mount |grep $VALUE_N |wc -l`
+				if [ $mounted -ge 1 ]; then
+                        		break;
+				fi
+                	fi
+        	done
+        	if [ "$VALUE_N" != "" ]; then
+			nvram set usb_storage=$VALUE_N
+			nvram set usb_mounted=1
+			nvram commit
+			#kill -9 `pidof stupid-ftpd`
+			killall -q stupid-ftpd
+			if [ "$USB_SYSLOG" = "2" ]; then
+				kill -3 `pidof usb_syslog`
+				/usr/sbin/usb_syslog&
+			fi
+
+
+			if [ "$USB_PRI" -eq "0" ]; then
+				if [ -e "/dev/mmcblk0p1" ]; then
+					disktype /dev/mmcblk0p1 > /tmp/disktype.dump
+				else
+					disktype /dev/$e > /tmp/disktype.dump
+				fi
+			elif [ "$USB_PRI" -eq "1" ]; then
+				if [ "$e" ]; then
+					disktype /dev/$e > /tmp/disktype.dump
+				else
+					disktype /dev/mmcblk0p1 > /tmp/disktype.dump
+				fi
+			fi
+
+
+                	break;
+        	fi
+	done
+}
+
+if [ "$USB_EN" = "0" ]; then
+	exit 1
+fi
+
+
+if [ -e "/sys/devices/platform/rt3xxx-ehci/usb1/1-1/1-1.3/1-1.3:1.0/" ]; then
+  a=`cd /sys/devices/platform/rt3xxx-ehci/usb1/1-1/1-1.3/1-1.3:1.0/ ; grep -nr "DEVNAME=sd" *`
+  d=`echo $a | cut -d'=' -f3 | cut -d' ' -f1`
+fi 
+
+if [ -e "/sys/devices/platform/rt3xxx-ehci/usb1/1-1/1-1.4/1-1.4:1.0/" ]; then
+  b=`cd /sys/devices/platform/rt3xxx-ehci/usb1/1-1/1-1.4/1-1.4:1.0/ ; grep -nr "DEVNAME=sd" *`
+  e=`echo $b | cut -d'=' -f3 | cut -d' ' -f1`
+fi 
+
+
+#echo -e "\033[32m usb $d \033[0m"
+#echo -e "\033[32m ssd $e \033[0m"
+
+	#show storage list
+	#/tmp/plugin_dev
+	cat NULL > /tmp/plugin_dev
+	if [ "$d" ]; then
+		echo -n "USB "  >> /tmp/plugin_dev
+	fi
+
+	if [ "$e" ]; then
+		echo -n  "SSD "  >> /tmp/plugin_dev
+	fi
+
+	if [ -e "/dev/mmcblk0p1" ]; then
+		echo -n  "TF "  >> /tmp/plugin_dev
+	fi
+
+for part in a b c d e f g h i j k l m n o p q r s t u v w x y z
+do
+	for index in 1 2 3 4 5 6 7 8 9
+        do
+        	if [ -d /tmp/sd$part$index ]; then
+               		#MNT="/tmp/sd$part$index"
+               		MNT="/tmp/sda1"
+               		U_MNT="/tmp/sdb1"
+                       mounted=`mount |grep $MNT |wc -l`
+                        if [ $mounted -ge 1 ]; then
+                        	umount $MNT
+                        	umount $MNT
+                        	umount $MNT
+				#rm -rf $MNT
+			fi
+			mkdir $MNT
+			
+			#mount -t vfat /dev/sd$part$index $MNT
+			
+			if [ "$d" ]; then
+				mkdir $U_MNT
+				mount -t vfat -o shortname=mixed /dev/$d $U_MNT
+			fi
+			
+			if [ "$USB_PRI" -eq "0" ]; then
+				if [ -e "/dev/mmcblk0p1" ]; then
+					mount -t vfat -o shortname=mixed /dev/mmcblk0p1 /tmp/sda1
+				else
+					MDEV=$e
+					mount -t vfat -o shortname=mixed /dev/$MDEV /tmp/sda1
+				fi
+			elif [ "$USB_PRI" -eq "1" ]; then
+				if [ "$e" ]; then
+				mount -t vfat -o shortname=mixed /dev/$e /tmp/sda1
+				else
+				MDEV="mmcblk0p1"
+				mount -t vfat -o shortname=mixed /dev/$MDEV /tmp/sda1
+				fi
+			else
+				MDEV="mmcblk0p1"
+				mount -t vfat -o shortname=mixed /dev/$MDEV /tmp/sda1
+			fi
+
+			if [ -e "/tmp/disktype.dump" ];then
+				if [ "$e" ]; then
+				disktype /dev/$e > /tmp/disktype.dump
+				fi
+			else
+				if [ "$e" ]; then
+				disktype /dev/mmcblk0p1 > /tmp/disktype.dump
+				fi
+			fi
+		fi
+	done
+done
+
+setnvram

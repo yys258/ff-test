@@ -1,0 +1,77 @@
+#!/bin/sh
+#######################################################################
+# L2TP script Created by rcalvert                                      #
+# L2TP Script and Related Scripts Modify by PF				           #
+#######################################################################
+
+RESP=0
+L2TPSERVER=$(nvram get l2tp_client_servername)
+
+case $1 in
+ "start" )
+#  echo "Launching VPN process"
+  $0 go &
+#  echo "Process launched"
+;;
+
+ "go"  )
+#  echo "Waiting......."
+  sleep 10
+  VPNPID="/var/run/l2tpvpn.pid"
+  if [ -f "${VPNPID}" ];
+  then
+   PID="`cat ${VPNPID}`"
+   if egrep vpn "/proc/${PID}/cmdline" 2>&1 > /dev/null;
+   then
+#    echo "Already active!"
+    exit 16
+   fi
+#   echo "Removing PID file"
+   rm -f "${VPNPID}"
+  fi
+  echo -n $$ > "${VPNPID}"
+#  echo "PID file created"
+#  echo "Attempting initial connect"
+  xl2tpd -D
+#  echo "Initial connection dropped"
+  while [ 1 ];
+  do
+#   echo "Attempting connect... "
+   killall xl2tpd 2>/dev/null
+   sleep 2
+   killall -9 xl2tpd 2>/dev/null
+   sleep 1
+   xl2tpd -D
+#   echo "Connection dropped... "
+   sleep 30
+  done;
+ ;;
+"stop"   )
+
+  VPNPID=`cat /var/run/l2tpvpn.pid`
+#  echo "Killing VPN PID $VPNPID"
+  kill $VPNPID
+  sleep 2
+  kill -9 $VPNPID 2>/dev/null
+
+  L2TPPID=`pidof -s xl2tpd`
+#  echo "Killing L2TP PID $L2TPPID"
+  kill $L2TPPID
+  sleep 2
+  kill -9 $L2TPPID
+  sleep 2
+  rm /var/run/l2tpvpn.pid
+#  echo "L2TP Stopped"
+ ;; 
+* ) 
+  echo " "
+  echo "  L2TP VPN CLIENT" 
+  echo "  --------" 
+  echo " " 
+  echo "   start  -  Starts the Client" 
+  echo "   stop   -  Stops the Client" 
+  echo "   go     -  Run the Client interactively (for debugging)" 
+  echo " " 
+ ;; 
+esac
+return $RESP

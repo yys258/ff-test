@@ -1,0 +1,2843 @@
+
+include $(TOP)/.config
+
+ifneq ($(wildcard $(SRCBASE)/cy_conf.mak),)
+  include $(SRCBASE)/cy_conf.mak
+endif
+
+ifeq ($(CONFIG_MSSID),y)
+ifeq ($(CONFIG_BUFFALO),y)
+CFLAGS	= -I. -I$(TOP)/shared -I$(SRCBASE)/include.bcm -Wall -I$(SRCBASE)/ 
+else
+CFLAGS	= -I. -I$(TOP)/shared -I$(SRCBASE)/include.v24 -Wall -I$(SRCBASE)/ 
+endif
+else
+CFLAGS	= -I. -I$(TOP)/shared -I$(SRCBASE)/include.v23 -Wall -I$(SRCBASE)/ 
+endif
+CFLAGS  += -I$(TOP)/iptables/include -I$(TOP)/iptables/include/libipq -I$(TOP)/libnet/include -DL_ENDIAN -DLIBNET_LIL_ENDIAN -DLIB1X_LIL_ENDIAN
+CFLAGS  += $(COPTS)
+ifeq ($(ARCH),i386)
+LDFLAGS	+= -L$(TOP)/nvram -I$(LINUXDIR) -L$(INSTALLDIR)/nvram/usr/lib -lnvram -L$(TOP)/libutils -lutils -ldl
+CFLAGS += -I$(LINUXDIR)
+else
+LDFLAGS	+= -L$(TOP)/nvram -I$(LINUXDIR) -L$(INSTALLDIR)/nvram/usr/lib -lnvram -L$(TOP)/libutils -lutils -ldl -lcrypt -lpthread
+CFLAGS += -I$(LINUXDIR)  -I$(TOP)/libutils -fPIC
+
+
+ifeq ($(CONFIG_MTK7622),y)
+CFLAGS += -I$(TOP)/nvram_new
+endif
+#ifneq ($(ARCHITECTURE),lsx)
+CFLAGS += -ffunction-sections -fdata-sections -Wl,--gc-sections
+#endif
+#ifeq ($(ARCHITECTURE),lsx)
+#CFLAGS += -fomit-frame-pointer 
+#endif
+endif
+CFLAGS +=-I$(TOP)/log/
+#CXX=$(ARCH)-linux-g++
+#CFLAGS += -I$(TOP)/libxls/include -I$(TOP)/xlslib/src
+#LDFLAGS += -L$(TOP)/libxls/src/.libs -L$(TOP)/xlslib/src/.libs -lxlsreader -lxls
+#CFLAGS += -I$(TOP)/xlslib/src
+#LDFLAGS += -L$(TOP)/xlslib/src/.libs -lxls
+
+ifeq ($(CONFIG_OPENSSL),y)
+CFLAGS += -I$(TOP)/$(OPENSSL_PATH_DDWRT)/include  -I$(TOP)/$(OPENSSL_PATH_DDWRT)/include/openssl
+LDFLAGS += -L$(TOP)/$(OPENSSL_PATH_DDWRT) -L$(TOP)/$(OPENSSL_PATH_DDWRT) -L$(TOP)/ddwrtlog/ -lddwrtlog -lcrypto -lssl
+endif
+ifeq ($(CONFIG_IPQ4019),y)
+LDFLAGS += -L$(TOP)/ipq_4019/ext_files/lib/# -lcrypto -lssl
+endif
+ifeq ($(CONFIG_FF772000000629B4),y)
+CFLAGS += -I$(TOP)/curl/include
+LDFLAGS += -L$(TOP)/curl/lib/.libs -lcurl -L$(TOP)/c-ares/.libs -lcares
+endif
+cc-option = $(shell if $(CC) $(CFLAGS) $(1) -S -o /dev/null -xc /dev/null \
+             > /dev/null 2>&1; then echo "$(1)"; else echo "$(2)"; fi ;)
+
+
+
+INITCFLAGS = $(call cc-option,-Os -ffunction-sections -fdata-sections,)
+# -fno-guess-branch-probability: prohibit pseudo-random guessing
+# of branch probabilities (hopefully makes bloatcheck more stable):
+#INITCFLAGS += $(call cc-option,-fno-guess-branch-probability,)
+#INITCFLAGS += $(call cc-option,-funsigned-char -static-libgcc,)
+#INITCFLAGS += $(call cc-option,-falign-functions=1 -falign-jumps=1 -falign-labels=1 -falign-loops=1,)
+
+#LDFLAGS += -ffunction-sections -fdata-sections -Wl,--gc-sections
+
+ifeq ($(CONFIG_FF62511000882C47),y)
+ifeq ($(CONFIG_PING_OK_CHANGE_ROUTE),y)
+OBJS := rc.o servicemanager.o event.o
+else ifeq ($(CONFIG_MQTT_CGY),y)
+OBJS := rc.o servicemanager.o event.o
+else ifeq ($(CONFIG_FF0520240108W6VU),y)
+OBJS := rc_FF0520240108W6VU.o servicemanager.o event.o
+else
+#OBJS := rc_20230811.o servicemanager.o event.o
+OBJS := rc.o servicemanager.o event.o
+endif
+else ifeq ($(CONFIG_VERSION_OPTIMIZE),y)
+OBJS := rc_20230811.o servicemanager.o event.o
+else
+OBJS := rc.o servicemanager.o event.o
+endif
+
+#http.o stats.o
+#OBJS += watchdog.o services.o mtd_main.o
+OBJS += rtc_tm.o ff_watchdog.o watchdog.o services.o mtd_main.o checksignal.o tracert.o ping.o
+ifeq ($(CONFIG_TCP_KPONLINE),y)
+OBJS += kpline_tcp.o
+endif
+REWRITE_REVISION_H1 := $(shell echo -n '\#define SVN_REVISION "' > revision.h)
+REWRITE_REVISION_H2 := $(shell svnversion -n . >> revision.h)
+REWRITE_REVISION_H3 := $(shell echo '"' >> revision.h)
+
+#ifdef $(CONFIG_DIST)
+CFLAGS += -DDIST=\"$(CONFIG_DIST)\"
+#endif
+
+CFLAGS += -DARCHITECTURE="\"$(ARCHITECTURE)\""
+
+ifneq ($(CONFIG_RB500),y)
+ifneq ($(CONFIG_X86),y)
+OBJS += mtd.o
+endif
+endif
+ifneq ($(CONFIG_TW6600),y)
+ifeq ($(CONFIG_DIST),"micro")
+CFLAGS += -DHAVE_MICRO
+endif
+endif
+ifeq ($(CONFIG_DIST),"micro-special")
+CFLAGS += -DHAVE_MICRO
+endif
+ifeq ($(CONFIG_DNSMASQ),y)
+CFLAGS += -DHAVE_DNSMASQ
+endif
+ifeq ($(CONFIG_RSTATS),y)
+CFLAGS += -DHAVE_RSTATS
+endif
+ifeq ($(CONFIG_ECB9750),y)
+CFLAGS += -DHAVE_ECB9750
+endif
+ifeq ($(CONFIG_SYSLOG),y)
+CFLAGS += -DHAVE_SYSLOG
+endif
+ifeq ($(CONFIG_OVERCLOCKING),y)
+CFLAGS += -DHAVE_OVERCLOCKING
+endif
+ifeq ($(CONFIG_FPING),y)
+CFLAGS += -DHAVE_FPING
+endif
+ifeq ($(CONFIG_FF62544000149B8B),y)
+CFLAGS += -DHAVE_FF62544000149B8B
+endif
+ifeq ($(CONFIG_ACK),y)
+CFLAGS += -DHAVE_ACK
+endif
+ifeq ($(CONFIG_LORA_LABEL),y)
+CFLAGS += -DHAVE_LORA_LABEL
+endif
+ifeq ($(CONFIG_FF872023082335GD),y)
+CFLAGS += -DHAVE_FF872023082335GD
+endif
+ifeq ($(CONFIG_FF8020231103KA7K),y)
+CFLAGS += -DHAVE_FF8020231103KA7K
+endif
+ifeq ($(CONFIG_FF62511000834FCA),y)
+CFLAGS += -DHAVE_FF62511000834FCA
+endif
+ifeq ($(CONFIG_FF3820220210PBUQ),y)
+CFLAGS += -DHAVE_FF3820220210PBUQ
+endif
+ifeq ($(CONFIG_FF62535000286645),y)
+CFLAGS += -DHAVE_FF62535000286645
+endif
+ifeq ($(CONFIG_FF7150000008396A),y)
+CFLAGS += -DHAVE_FF7150000008396A
+endif
+ifeq ($(CONFIG_MQTT_CGY),y)
+CFLAGS += -DHAVE_MQTT_CGY
+OBJS += cgy_snmp.o
+endif
+ifeq ($(CONFIG_IPQ4019),y)
+CFLAGS += -DHAVE_IPQ4019
+endif
+ifeq ($(CONFIG_ENABLE_IPQ4019_DFS),y)
+CFLAGS += -DHAVE_ENABLE_IPQ4019_DFS
+endif
+
+ifeq ($(CONFIG_FOR_AGV_PING),y)
+CFLAGS += -DHAVE_FOR_AGV_PING
+endif
+
+ifeq ($(CONFIG_FF_TX_THREE_OPER_SWITCH),y)
+CFLAGS += -DHAVE_FF_TX_THREE_OPER_SWITCH
+endif
+
+ifeq ($(CONFIG_FORCE_VERSION_INFO),y)
+CFLAGS += -DFORCE_VERSION_INFO
+endif
+
+ifeq ($(CONFIG_FF0520240108W6VU),y)
+CFLAGS += -DHAVE_FF0520240108W6VU
+endif
+ifeq ($(CONFIG_FF3920230828PADJ),y)
+CFLAGS += -DHAVE_FF3920230828PADJ
+endif
+ifeq ($(CONFIG_FF1120230803IAGT),y)
+CFLAGS += -DHAVE_FF1120230803IAGT
+endif
+ifeq ($(CONFIG_FF625310015053EB),y)
+CFLAGS += -DHAVE_FF625310015053EB -I$(TOP)/curl/include -I$(TOP)/cJSON/
+LDFLAGS += -L$(TOP)/curl/lib/.libs -lcurl -L$(TOP)/c-ares/.libs -lcares -L$(TOP)/zlib -lz -lm
+OBJS += $(TOP)/cJSON/cJSON.o self_registration.o
+endif
+ifeq ($(CONFIG_FF62511000835C60),y)
+CFLAGS += -DHAVE_FF62511000835C60
+LDFLAGS += -L$(TOP)/sqlite/.libs -lsqlite3
+endif
+ifeq ($(CONFIG_FF79100000097691),y)
+CFLAGS += -DHAVE_FF79100000097691
+endif
+ifeq ($(CONFIG_FF625440003347CB),y)
+CFLAGS += -DHAVE_FF625440003347CB
+endif
+ifeq ($(CONFIG_FF62511000882AE7_log),y)
+CFLAGS += -DHAVE_FF62511000882AE7_log
+OBJS+=check_lan_status.o
+endif
+ifeq ($(CONFIG_FF62511000187C5F),y)
+CFLAGS += -DHAVE_FF62511000187C5F
+OBJS+=check_lan_status.o
+endif
+ifeq ($(CONFIG_FF62532000191162_GPS),y)
+CFLAGS += -DHAVE_FF62532000191162_GPS
+endif
+ifeq ($(CONFIG_FF7910000009822A),y)
+CFLAGS += -DHAVE_FF7910000009822A
+endif
+ifeq ($(CONFIG_FF849000000170CE),y)
+CFLAGS += -DHAVE_FF849000000170CE
+endif
+ifeq ($(CONFIG_FF62535000171D01_ping),y)
+CFLAGS += -DHAVE_FF62535000171D01_ping
+endif
+ifeq ($(CONFIG_FF71202112303LEH),y)
+CFLAGS += -DHAVE_FF71202112303LEH
+endif
+ifeq ($(CONFIG_FF5920230613KDLY),y)
+CFLAGS += -DHAVE_FF5920230613KDLY
+endif
+ifeq ($(CONFIG_JFFS2),y)
+CFLAGS += -DHAVE_JFFS2
+endif
+ifeq ($(CONFIG_MI424WR),y)
+CFLAGS += -DHAVE_MI424WR
+endif
+ifeq ($(CONFIG_FF625460001586FE),y)
+CFLAGS += -DHAVE_FF625460001586FE
+endif
+ifeq ($(CONFIG_FF62581000395193),y)
+CFLAGS += -DHAVE_FF62581000395193
+endif
+ifeq ($(CONFIG_FF9190000005534E),y)
+CFLAGS += -DHAVE_FF9190000005534E
+endif
+ifeq ($(CONFIG_TRAFFIC_LIMIT),y)
+CFLAGS += -DHAVE_TRAFFIC_LIMIT
+endif
+ifeq ($(CONFIG_DaHua),y)
+CFLAGS += -DHAVE_DaHua
+endif
+ifeq ($(CONFIG_NP25G),y)
+  CFLAGS += -DHAVE_NP25G
+endif
+ifeq ($(CONFIG_FF84700000091EA0),y)
+CFLAGS += -DHAVE_FF84700000091EA0
+endif
+ifeq ($(CONFIG_FF6251100126981D),y)
+CFLAGS += -DHAVE_FF6251100126981D
+endif
+ifeq ($(CONFIG_FF62544000381E6D),y)
+CFLAGS += -DHAVE_FF62544000381E6D
+endif
+ifeq ($(CONFIG_COMNET_APP),y)
+CFLAGS += -DHAVE_COMNET_APP
+endif
+ifeq ($(CONFIG_RTC_I2C),y)
+CFLAGS += -DHAVE_RTC_I2C
+endif
+ifeq ($(CONFIG_WPE53G),y)
+  CFLAGS += -DHAVE_WPE53G
+endif
+ifeq ($(CONFIG_REMOTE_MANAGER),y)
+  CFLAGS += -DHAVE_REMOTE_MANAGER
+endif
+ifeq ($(CONFIG_CANCONFIG_APP),y)
+CFLAGS += -DHAVE_CANCONFIG_APP
+endif
+ifeq ($(CONFIG_CANTOOL_TEST),y)
+CFLAGS += -DHAVE_CANTOOL_TEST
+endif
+ifeq ($(CONFIG_HART_APP),y)
+CFLAGS += -DHAVE_HART_APP
+endif
+ifeq ($(CONFIG_MQTT_CLI_APP),y)
+CFLAGS += -DHAVE_MQTT_CLI_APP
+endif
+ifeq ($(CONFIG_SIGNAL_APP),y)
+CFLAGS += -DHAVE_SIGNAL_APP
+endif
+ifeq ($(CONFIG_ZEPLUG),y)
+CFLAGS += -DHAVE_ZEPLUG
+endif
+ifeq ($(CONFIG_NETWORK_APP),y)
+CFLAGS += -DHAVE_NETWORK_APP
+endif
+ifeq ($(CONFIG_FF74400000065A4F_Led_Control),y)
+CFLAGS += -DHAVE_FF74400000065A4F_Led_Control
+endif
+ifeq ($(CONFIG_FF11202401052GL2),y)
+CFLAGS += -DHAVE_FF11202401052GL2
+endif
+ifeq ($(CONFIG_FF625110008495D0_http),y)
+CFLAGS += -DHAVE_FF625110008495D0_http
+endif
+ifeq ($(CONFIG_ROUTER_2_RK),y)
+CFLAGS += -DHAVE_ROUTER_2_RK
+endif
+ifeq ($(CONFIG_PROTOCOL_V1_1),y)
+  CFLAGS += -DHAVE_PROTOCOL_V1_1
+endif
+ifeq ($(CONFIG_FF13202101077F5Z),y)
+CFLAGS += -DHAVE_FF13202101077F5Z
+endif
+ifeq ($(CONFIG_SUICAI),y)
+  CFLAGS += -DHAVE_SUICAI
+endif
+ifeq ($(CONFIG_FF3320210407ZEPX),y)
+CFLAGS += -DHAVE_FF3320210407ZEPX
+endif
+ifeq ($(CONFIG_JQMKJ),y)
+CFLAGS += -DHAVE_JQMKJ
+endif
+ifeq ($(CONFIG_FF787000000909B3),y)
+CFLAGS += -DHAVE_FF787000000909B3
+endif
+ifeq ($(CONFIG_NWYFTP),y)
+CFLAGS += -DHAVE_NWYFTP
+endif
+ifeq ($(CONFIG_DONT_DEL_PING_ROUTE),y)
+CFLAGS += -DHAVE_DONT_DEL_PING_ROUTE
+endif
+ifeq ($(CONFIG_FEIXIN_L2TP),y)
+ifeq ($(CONFIG_FEIXIN_L2TP_NEW),y)
+CFLAGS += -DHAVE_FEIXIN_L2TP_NEW
+endif
+CFLAGS += -DHAVE_FEIXIN_L2TP
+endif
+ifeq ($(CONFIG_FF47202107143SSC),y)
+CFLAGS += -DHAVE_FF47202107143SSC
+endif
+ifeq ($(CONFIG_Finland_FF716000000265C0),y)
+CFLAGS += -DHAVE_Finland_FF716000000265C0
+endif
+ifeq ($(CONFIG_FF3920210719SZRW),y)
+CFLAGS += -DHAVE_FF3920210719SZRW
+endif
+ifeq ($(CONFIG_Roam_Mobile),y)
+CFLAGS += -DHAVE_Roam_Mobile
+endif
+ifeq ($(CONFIG_SanTelequip),y)
+CFLAGS += -DHAVE_SanTelequip
+endif
+ifeq ($(CONFIG_NGINX),y)
+  CFLAGS += -DHAVE_NGINX
+endif
+ifeq ($(CONFIG_EMBED_HTML),y)
+  CFLAGS += -DHAVE_EMBED_HTML
+endif
+ifeq ($(CONFIG_WEON_V2),y)
+  CFLAGS += -DHAVE_WEON_V2
+endif
+ifeq ($(CONFIG_POWER_AUTOMATIO),y)
+  CFLAGS += -DHAVE_POWER_AUTOMATIO
+endif
+ifeq ($(CONFIG_SZXR),y)
+  CFLAGS += -DHAVE_SZXR
+endif
+ifeq ($(CONFIG_ZIFF),y)
+CFLAGS += -DHAVE_ZIFF
+endif
+ifeq ($(CONFIG_CEIT),y)
+CFLAGS += -DHAVE_CEIT
+endif
+ifeq ($(CONFIG_TCP_KPONLINE),y)
+  CFLAGS += -DHAVE_TCP_KPONLINE
+endif
+ifeq ($(CONFIG_READ_WIFI_STATUS),y)
+  CFLAGS += -DREAD_WIFI_STATUS
+endif
+ifeq ($(CONFIG_VNCREPEATER),y)
+CFLAGS += -DHAVE_VNCREPEATER
+endif
+ifeq ($(CONFIG_3G),y)
+ifneq ($(CONFIG_F5934),y)
+CFLAGS += -DHAVE_3G
+ifeq ($(CONFIG_3GADVANCED),y)
+CFLAGS += -DHAVE_3GADVANCED
+endif
+endif
+endif
+ifeq ($(CONFIG_NORBULK),y)
+CFLAGS += -DHAVE_NORBULK
+endif
+ifeq ($(CONFIG_TIANFU),y)
+CFLAGS += -DHAVE_TIANFU
+endif
+ifeq ($(CONFIG_NTPD),y)
+CFLAGS += -DHAVE_NTPD
+endif
+ifeq ($(CONFIG_OEM_VERSION),y)
+CFLAGS += -DHAVE_OEM_VERSION
+endif
+ifeq ($(CONFIG_DUALSIM),y)
+CFLAGS += -DHAVE_DUALSIM
+ifeq ($(CONFIG_XCYLOADSET),y)
+CFLAGS += -DHAVE_XCYLOADSET
+endif
+endif
+ifeq ($(CONFIG_Pacific_Online),y)
+CFLAGS += -DHAVE_PACIFIC_ONLINE
+endif
+ifeq ($(CONFIG_TDLTE_MANAGE),y)
+CFLAGS += -DHAVE_TDLTE_MANAGE
+endif
+ifeq ($(CONFIG_CURL),y)
+CFLAGS += -DHAVE_CURL
+endif
+ifeq ($(CONFIG_WGETS),y)
+CFLAGS += -DHAVE_WGETS
+endif
+ifeq ($(CONFIG_FF422023030919LK),y)
+CFLAGS += -DHAVE_FF422023030919LK
+endif
+ifeq ($(CONFIG_FF6253300012375BF86),y)
+CFLAGS += -DHAVE_FF6253300012375BF86
+endif
+
+ifeq ($(CONFIG_SW),y)
+CFLAGS += -DHAVE_SW
+endif
+
+
+ifeq ($(CONFIG_SMTGW_V25),y)
+CFLAGS += -DHAVE_SMTGW_V25
+endif
+
+
+ifeq ($(CONFIG_FF7980000009287F),y)
+CFLAGS += -DHAVE_FF7980000009287F
+endif
+
+ifeq ($(CONFIG_DUALLINK),y)
+CFLAGS += -DHAVE_DUALLINK
+endif
+ifeq ($(CONFIG_CHECK_STORAGE),y)
+CFLAGS += -DHAVE_CHECK_STORAGE
+endif
+ifeq ($(CONFIG_MEXICO_STD_NEW),y)
+CFLAGS += -DHAVE_MEXICO_STD_NEW
+ifeq ($(CONFIG_MEXICO_ALTAN),y)
+CFLAGS += -DHAVE_MEXICO_ALTAN
+endif
+else
+ifeq ($(CONFIG_MEXICO_ONLINE_SERVICE),y)
+ifeq ($(CONFIG_MEXICO_STD),y)
+	CFLAGS += -DHAVE_MEXICO_STD
+endif
+ifneq ($(CONFIG_MEXICO_ONLINE_SERVICE_36H),y)
+CFLAGS += -DHAVE_MEXICO_ONLINE_SERVICE
+endif
+ifeq ($(CONFIG_TRANSPAIS),y)
+CFLAGS += -DHAVE_TRANSPAIS
+endif
+ifeq ($(CONFIG_MEXICO_STD_NEW),y)
+CFLAGS += -DHAVE_MEXICO_STD_NEW
+endif
+endif
+endif
+ifeq ($(CONFIG_MEXICO_GENERAL),y)
+CFLAGS += -DHAVE_MEXICO_GENERAL
+endif
+ifeq ($(CONFIG_MEXICO_GENERAL_2HOUR),y)
+CFLAGS += -DHAVE_MEXICO_GENERAL_2HOUR
+endif
+ifeq ($(CONFIG_TDLTE),y)
+CFLAGS += -DHAVE_TDLTE_MANAGE
+endif
+ifeq ($(CONFIG_DATA_FOR_HOUR),y)
+CFLAGS += -DHAVE_DATA_FOR_HOUR
+endif
+ifeq ($(CONFIG_VPN_PING_CHECK),y)
+CFLAGS += -DHAVE_VPN_PING_CHECK
+endif
+ifeq ($(CONFIG_IPQ4019_CLAT),y)
+CFLAGS += -DHAVE_IPQ4019_CLAT
+endif
+ifeq ($(CONFIG_FF9920200616IXVV),y)
+CFLAGS += -DHAVE_FF9920200616IXVV
+endif
+ifeq ($(CONFIG_PORTIT),y)
+CFLAGS += -DHAVE_PORTIT
+endif
+ifeq ($(CONFIG_HUAWEI),y)
+CFLAGS += -DHAVE_HUAWEI
+endif
+ifeq ($(CONFIG_HUAWEI_AUTH),y)
+CFLAGS += -DHAVE_HUAWEI_AUTH
+endif
+ifeq ($(CONFIG_SPYZ),y)
+CFLAGS += -DHAVE_SPYZ
+endif
+ifeq ($(CONFIG_LPS),y)
+CFLAGS += -DHAVE_LPS
+endif
+ifeq ($(CONFIG_SHANGHAI_FEIXIN),y)
+CFLAGS += -DHAVE_SHANGHAI_FEIXIN
+endif
+ifeq ($(CONFIG_CLIENT_WWW_MONITOR_APP),y)
+CFLAGS += -DHAVE_CLIENT_WWW_MONITOR_APP
+endif
+ifeq ($(CONFIG_SHANGHAI_HANPING),y)
+CFLAGS += -DHAVE_SHANGHAI_HANPING
+endif
+ifeq ($(CONFIG_MC7750),y)
+CFLAGS += -DHAVE_MC7750
+endif
+ifeq ($(CONFIG_HAN_WEI_DA),y)
+CFLAGS += -DHAVE_HAN_WEI_DA
+endif
+ifeq ($(CONFIG_FF_DATA_STORE),y)
+CFLAGS += -DHAVE_FF_DATA_STORE
+endif
+ifeq ($(CONFIG_DA_TANG_DIAN_XIN),y)
+CFLAGS += -DHAVE_DA_TANG_DIAN_XIN
+endif
+ifeq ($(CONFIG_WIFI_CLIENT_DETECT),y)
+CFLAGS += -DHAVE_WIFI_CLIENT_DETECT
+endif
+ifeq ($(CONFIG_ONEDUAL_VERSION),y)
+CFLAGS += -DHAVE_ONEDUAL_VERSION
+endif
+ifeq ($(CONFIG_SMS_CTRL),y)
+CFLAGS += -DHAVE_SMS_CTRL
+endif
+ifeq ($(CONFIG_ONLINE_CTRL),y)
+CFLAGS += -DHAVE_ONLINE_CTRL
+endif
+ifeq ($(CONFIG_MT7915),y)
+CFLAGS += -DHAVE_MT7915
+endif
+ifeq ($(CONFIG_MT7615D),y)
+CFLAGS += -DHAVE_MT7615D
+endif
+ifeq ($(CONFIG_FF6254400033503E),y)
+CFLAGS += -DHAVE_FF6254400033503E
+endif
+ifeq ($(CONFIG_FF62532000529267_switch_link),y)
+CFLAGS += -DHAVE_FF62532000529267_switch_link
+endif
+ifeq ($(CONFIG_MTK7621),y)
+CFLAGS += -DHAVE_MTK7621
+endif
+ifeq ($(CONFIG_MTK7622),y)
+CFLAGS += -DHAVE_MTK7622
+endif
+ifeq ($(CONFIG_MTK7622_7531_NOR),y)
+CFLAGS += -DHAVE_MTK7622_7531_NOR
+endif
+ifeq ($(CONFIG_MTK7622_7531_SD),y)
+CFLAGS += -DHAVE_MTK7622_7531_SD
+endif
+ifeq ($(CONFIG_MTK7622_7531_EMMC),y)
+CFLAGS += -DHAVE_MTK7622_7531_EMMC
+endif
+ifeq ($(CONFIG_FF0320220416J8QP),y)
+CFLAGS += -DHAVE_FF0320220416J8QP
+endif
+ifeq ($(CONFIG_FF62513000121c13),y)
+CFLAGS += -DHAVE_FF62513000121c13
+endif
+ifeq ($(CONFIG_MTK7628),y)
+CFLAGS += -DHAVE_MTK7628
+ifeq ($(CONFIG_STATE_RECORD),y)
+CFLAGS += -DHAVE_STATE_RECORD
+endif
+endif
+ifeq ($(CONFIG_MTK7620),y)
+CFLAGS += -DHAVE_MTK7620
+endif
+ifeq ($(CONFIG_BUS_WIFI_V2),y)
+CFLAGS += -DHAVE_BUS_WIFI_V2
+endif
+ifeq ($(CONFIG_LOADBALANCER),y)
+CFLAGS += -DHAVE_LOADBALANCER
+endif
+ifeq ($(CONFIG_GPS_APP),y)
+CFLAGS += -DHAVE_GPS_APP
+endif
+ifeq ($(CONFIG_RELAY),y)
+CFLAGS += -DHAVE_RELAY
+endif
+ifeq ($(CONFIG_SZHWLKJ),y)
+CFLAGS += -DHAVE_SZHWLKJ
+endif
+ifeq ($(CONFIG_ESIM_PLATFORM),y)
+CFLAGS += -DHAVE_ESIM_PLATFORM
+OBJS += $(TOP)/esim/signalcheck.o
+
+IDUDIR=$(TOP)/esim/IDU_SDK
+IDUSRC=$(TOP)/esim/IDU_SDK_NEW
+CFLAGS+=-I$(IDUDIR)/test_sdk -I$(IDUDIR)/lib
+#OBJS+=$(IDUDIR)/test_sdk/rt_sdk.o $(IDUDIR)/test_sdk/rt_ipc_client.o $(IDUDIR)/test_sdk/rt_sdk_socket.o
+#LDFLAGS += -L$(IDUSRC) -lcomm  -lport  -lmbedcrypto -lmbedx509 -lmbedtls
+endif
+
+ifeq ($(CONFIG_NBAT_APP),y)
+CFLAGS += -DHAVE_NBAT_APP
+endif
+ifeq ($(CONFIG_TELEMETRI_APP),y)
+CFLAGS += -DHAVE_TELEMETRI_APP
+endif
+ifeq ($(CONFIG_PHP5),y)
+CFLAGS += -DHAVE_PHP5
+endif
+ifeq ($(CONFIG_M2M),y)
+CFLAGS += -DHAVE_M2M
+endif
+ifeq ($(CONFIG_ZIGBEE_APP),y)
+CFLAGS += -DHAVE_ZIGBEE_APP
+endif
+ifeq ($(CONFIG_TCP_FORWORD),y)
+CFLAGS += -DHAVE_TCP_FORWORD
+endif
+ifeq ($(CONFIG_LORA_APP),y)
+CFLAGS += -DHAVE_LORA
+endif
+ifeq ($(CONFIG_FF1020231101OY99),y)
+CFLAGS += -DHAVE_FF1020231101OY99
+endif
+ifeq ($(CONFIG_FF62515002591272),y)
+CFLAGS += -DHAVE_FF62515002591272
+endif
+ifeq ($(CONFIG_CHECK_SMS_ALARM),y)
+CFLAGS += -DHAVE_CHECK_SMS_ALARM
+endif
+
+ifeq ($(CONFIG_ZHGL),y)
+CFLAGS += -DHAVE_ZHGL
+CFLAGS += -DHAVE_SZ_YLX
+endif
+ifeq ($(CONFIG_FF862000000905),y)
+CFLAGS += -DHAVE_FF862000000905
+endif
+ifeq ($(CONFIG_QX_NTRIP),y)
+CFLAGS += -DHAVE_QX_NTRIP
+endif
+
+ifeq ($(CONFIG_AZURE),y)
+CFLAGS += -DHAVE_AZURE
+endif
+
+ifeq ($(CONFIG_FF78400000024143),y)
+CFLAGS += -DHAVE_FF78400000024143
+endif
+
+ifeq ($(CONFIG_FF7020210922R6DY),y)
+CFLAGS += -DHAVE_FF7020210922R6DY
+endif
+
+ifeq ($(CONFIG_FF625410001851A1_SECOND),y)
+CFLAGS += -DHAVE_FF625410001851A1_SECOND
+endif
+
+ifeq ($(CONFIG_MQTT_CPE_MANAGE),y)
+CFLAGS += -DHAVE_MQTT_CPE_MANAGE
+endif
+
+ifeq ($(CONFIG_SMTGW_SECONDARY_DEVELOPMENT2), y)
+CFLAGS += -DHAVE_SMTGW_SECONDARY_DEVELOPMENT2
+endif
+
+ifeq ($(CONFIG_SOCKET_SERVER),y)
+CFLAGS += -DHAVE_SOCKET_SERVER
+endif
+
+ifeq ($(CONFIG_FF07202110116E0S),y)
+CFLAGS += -DHAVE_FF07202110116E0S
+endif
+ifeq ($(CONFIG_NORMAL_5G),y)
+CFLAGS += -DHAVE_NORMAL_5G
+endif
+ifeq ($(CONFIG_FF622021081811NH),y)
+CFLAGS += -DHAVE_FF622021081811NH
+endif
+
+ifeq ($(CONFIG_SHJYKJ),y)
+CFLAGS += -DHAVE_SHJYKJ
+endif
+ifeq ($(CONFIG_SZ_YLX),y)
+CFLAGS += -DHAVE_SZ_YLX
+endif
+ifeq ($(CONFIG_YG_SMS_CUSTOMIZED),y)
+CFLAGS += -DHAVE_YG_SMS_CUSTOMIZED
+endif
+ifeq ($(CONFIG_MQTT_SQ),y)
+CFLAGS += -DHAVE_MQTT_SQ
+endif
+
+ifeq ($(CONFIG_FF62536000118051_XF),y)
+CFLAGS += -DHAVE_FF62536000118051_XF
+endif
+
+ifeq ($(CONFIG_FF62532000579B65),y)
+CFLAGS += -DHAVE_FF62532000579B65
+endif
+
+ifeq ($(CONFIG_MQTT_UNICOM),y)
+CFLAGS += -DHAVE_MQTT_UNICOM
+endif
+ifeq ($(CONFIG_IPSEC_RESTART),y)
+CFLAGS += -DHAVE_IPSEC_RESTART
+endif
+ifeq ($(CONFIG_BAIDU_MODBUS),y)
+CFLAGS += -DHAVE_BAIDU_MODBUS
+endif
+ifeq ($(CONFIG_FF62533000172974),y)
+CFLAGS += -DHAVE_FF62533000172974
+endif
+
+ifeq ($(CONFIG_RC_D),y)
+CFLAGS += -DHAVE_RC_D
+endif
+ifeq ($(CONFIG_NORMAL_5G),y)
+CFLAGS += -DHAVE_NORMAL_5G
+endif
+ifeq ($(CONFIG_LIBPREALLOC),y)
+CFLAGS += -DHAVE_LIBPREALLOC
+LDFLAGS += -L$(TOP)/sqlite/.libs/ -lsqlite3
+endif
+
+ifeq ($(CONFIG_TELIT),y)
+CFLAGS += -DHAVE_TELIT
+endif
+
+ifeq ($(CONFIG_PYTHON),y)
+CFLAGS += -DHAVE_PYTHON
+endif
+
+ifeq ($(CONFIG_LORA_METER),y)
+CFLAGS += -DHAVE_LORA_METER
+endif
+
+ifeq ($(CONFIG_ALI_AGENT),y)
+CFLAGS += -DHAVE_ALI_AGENT
+endif
+
+ifeq ($(CONFIG_ALI_IOT),y)
+CFLAGS += -DHAVE_ALI_IOT
+endif
+
+ifeq ($(CONFIG_CLOUD_APP),y)
+CFLAGS += -DHAVE_CLOUD_APP
+endif
+
+ifeq ($(CONFIG_BAIDU_IOT),y)
+CFLAGS += -DHAVE_BAIDU_IOT
+endif
+
+ifeq ($(CONFIG_SWITCH_SET_FUNC),y)
+CFLAGS += -DHAVE_SWITCH_SET_FUNC
+endif
+
+ifeq ($(CONFIG_ZM100),y)
+CFLAGS += -DHAVE_ZM100
+endif
+
+ifeq ($(CONFIG_FV400),y)
+CFLAGS += -DHAVE_FV400
+endif
+
+ifeq ($(CONFIG_FF62511000804CB2),y)
+CFLAGS += -DHAVE_FF62511000804CB2
+endif
+
+ifeq ($(CONFIG_FAULT_INDC_MDBS),y)
+CFLAGS += -DHAVE_FAULT_INDC_MDBS
+endif
+
+ifeq ($(CONFIG_ANHHIEU_TECH),y)
+CFLAGS += -DHAVE_ANHHIEU_TECH
+endif
+ifeq ($(CONFIG_NORWAY_EMIT),y)
+CFLAGS += -DHAVE_NORWAY_EMIT
+endif
+ifeq ($(CONFIG_PACEMAKER),y)
+CFLAGS += -DHAVE_PACEMAKER
+endif
+ifeq ($(CONFIG_THREE_CENTER),y)
+CFLAGS += -DHAVE_THREE_CENTER
+endif
+ifeq ($(CONFIG_ENCSC1161Y),y)
+CFLAGS += -DHAVE_ENCSC1161Y
+endif
+ifeq ($(CONFIG_SER_DEAMON),y)
+CFLAGS += -DHAVE_DEAMON
+endif
+ifeq ($(CONFIG_MBUS),y)
+CFLAGS += -DHAVE_MBUS
+endif
+ifeq ($(CONFIG_YK),y)
+CFLAGS += -DHAVE_YK
+endif
+ifeq ($(CONFIG_BKUP_ROUTER_MODE),y)
+CFLAGS += -DHAVE_BKUP_ROUTER_MODE
+endif
+ifeq ($(CONFIG_DATA_PAGING),y)
+CFLAGS += -DHAVE_DATA_PAGING
+endif
+ifeq ($(CONFIG_PCAP_FILE),y)
+CFLAGS += -DHAVE_PCAP_FILE
+endif
+ifeq ($(CONFIG_KONE),y)
+CFLAGS += -DHAVE_KONE
+endif
+ifeq ($(CONFIG_XDJA),y)
+CFLAGS += -DHAVE_XDJA
+endif
+ifeq ($(CONFIG_PKGFWD),y)
+CFLAGS += -DHAVE_PKGFWD
+endif
+ifeq ($(CONFIG_SOCKET_FORWARD),y)
+CFLAGS += -DHAVE_SOCKET_FORWARD
+endif
+ifeq ($(CONFIG_DUAL_SMS),y)
+CFLAGS += -DHAVE_DUAL_SMS
+endif
+ifeq ($(CONFIG_FF62511000187C5F),y)
+CFLAGS += -DHAVE_FF62511000187C5F
+endif
+ifeq ($(CONFIG_DPU100),y)
+CFLAGS += -DHAVE_DPU100
+endif
+ifeq ($(CONFIG_SMTGW_V25),y)
+CFLAGS += -DHAVE_SMTGW_V25
+endif
+ifeq ($(CONFIG_SMTGW),y)
+CONFIG_FF62536000162198_2=y
+CFLAGS += -DHAVE_SMTGW
+CFLAGS += -DHAVE_FF62536000162198_2
+CONFIG_RC_D=y
+CFLAGS += -DHAVE_RC_D
+endif
+ifeq ($(CONFIG_SMTGW3),y)
+CFLAGS += -DHAVE_SMTGW3
+endif
+ifeq ($(CONFIG_FFHTTPD),y)
+CFLAGS += -DHAVE_FFHTTPD
+endif
+ifeq ($(CONFIG_SMTGW_SECONDARY_DEVELOPMENT),y)
+CFLAGS += -DHAVE_SMTGW_SECONDARY_DEVELOPMENT
+ifeq ($(CONFIG_SMTGW_SECONDARY_DEVELOPMENT_JFFS2),y)
+CFLAGS += -DHAVE_SMTGW_SECONDARY_DEVELOPMENT_JFFS2
+endif
+endif
+
+ifeq ($(CONFIG_INSTALL_BIN),y)
+CFLAGS += -DHAVE_INSTALL_BIN
+endif
+ifeq ($(CONFIG_COMMU_GW),y)
+ifeq ($(CONFIG_SMTGW),y)
+#echo no COMMU_GW
+else
+CFLAGS += -DHAVE_COMMU_GW
+endif
+endif
+ifeq ($(CONFIG_HUAWEI_UPDATE),y)
+CFLAGS += -DHAVE_HUAWEI_UPDATE
+endif
+ifeq ($(CONFIG_ZTELEMETRY),y)
+CFLAGS += -DHAVE_ZTELEMETRY
+endif
+ifeq ($(CONFIG_NAND_FLASH),y)
+CFLAGS += -DHAVE_NAND_FLASH
+endif
+ifeq ($(CONFIG_NVRAM_1M),y)
+CFLAGS += -DHAVE_NVRAM_1M
+endif
+ifeq ($(CONFIG_NVRAM_512K),y)
+CFLAGS += -DHAVE_NVRAM_512K
+endif
+ifeq ($(CONFIG_NVRAM_256K),y)
+CFLAGS += -DHAVE_NVRAM_256K
+endif
+ifeq ($(CONFIG_NVRAM_1M),y)
+CFLAGS += -DHAVE_NVRAM_1M
+endif
+ifeq ($(CONFIG_NFCC),y)
+CFLAGS += -DHAVE_NFCC
+endif
+ifeq ($(CONFIG_MALAYSIA_PEGASUS),y)
+CFLAGS += -DHAVE_MALAYSIA_PEGASUS
+endif
+
+ifeq ($(CONFIG_COM_NOLOG),y)
+CFLAGS += -DHAVE_COM_NOLOG
+endif
+
+ifeq ($(CONFIG_RTU_PARAM),y)
+CFLAGS += -DHAVE_RTU_PARAM
+endif
+ifeq ($(CONFIG_LISHI),y)
+CFLAGS += -DHAVE_LISHI
+endif
+ifeq ($(CONFIG_7304_SMS),y)
+CFLAGS += -DHAVE_7304_SMS
+endif
+ifeq ($(CONFIG_FF625350002344A8),y)
+CFLAGS += -DHAVE_FF625350002344A8
+else ifeq ($(CONFIG_ORAY_NEW),y)
+CFLAGS += -DHAVE_ORAY_NEW
+else
+ifeq ($(CONFIG_ORAY),y)
+CFLAGS += -DHAVE_ORAY
+endif
+endif
+ifeq ($(CONFIG_B4COM_TECH),y)
+CFLAGS += -DHAVE_B4COM_TECH
+endif
+ifeq ($(CONFIG_HOST_LINK),y)
+CFLAGS += -DHAVE_HOST_LINK
+endif
+ifeq ($(CONFIG_WAN_BALANCER),y)
+CFLAGS += -DHAVE_WAN_BALANCER
+endif
+ifeq ($(CONFIG_HANGZHOUDONGCHENG),y)
+CFLAGS += -DHAVE_HANGZHOUDONGCHENG
+endif
+ifeq ($(CONFIG_SERIAL),y)
+CFLAGS += -DHAVE_SERIAL
+endif
+ifeq ($(CONFIG_HAI_NENG_DA),y)
+CFLAGS += -DHAVE_HAI_NENG_DA
+endif
+ifeq ($(CONFIG_PHILIPPINES_BM806),y)
+CFLAGS += -DHAVE_PHILIPPINES_BM806
+endif
+ifeq ($(CONFIG_SUZHOUDIANXIN),y)
+CFLAGS += -DHAVE_SUZHOUDIANXIN
+endif
+ifeq ($(CONFIG_MAXTI_NET_LED_TIP),y)
+CFLAGS += -DHAVE_MAXTI_NET_LED_TIP
+endif
+ifeq ($(CONFIG_MAXON),y)
+CFLAGS += -DHAVE_MAXON
+endif
+ifeq ($(CONFIG_MAXON_MODBUS),y)
+CFLAGS += -DHAVE_MAXON_MODBUS
+endif
+ifeq ($(CONFIG_MAXTI_SMS_NOTIFY),y)
+CFLAGS += -DHAVE_MAXTI_SMS_NOTIFY
+endif
+ifeq ($(CONFIG_MAXTI_MAC_SCANF),y)
+CFLAGS += -DHAVE_MATRIX_MAC_SCANF
+endif
+ifeq ($(CONFIG_OPER),y)
+CFLAGS += -DHAVE_OPER
+endif
+ifeq ($(CONFIG_CHECK_NET),y)
+CFLAGS += -DHAVE_CHECK_NET
+endif
+ifeq ($(CONFIG_FTP_UP_LOG),y)
+CFLAGS += -DHAVE_FTP_UP_LOG
+endif
+ifeq ($(CONFIG_ZJPUBINFO),y)
+CFLAGS += -DHAVE_ZJPUBINFO
+endif
+ifeq ($(CONFIG_WICO),y)
+CFLAGS += -DHAVE_WICO
+endif
+ifeq ($(CONFIG_FENGCAO),y)
+CFLAGS += -DHAVE_FENGCAO
+endif
+ifeq ($(CONFIG_GW),y)
+CFLAGS += -DHAVE_GW
+endif
+ifeq ($(CONFIG_USB_TF_CHECK),y)
+CFLAGS += -DHAVE_USB_TF_CHECK
+endif
+ifeq ($(CONFIG_AS_WDOWN),y)
+CFLAGS += -DHAVE_WDOWN
+endif
+ifeq ($(CONFIG_GRE_APP),y)
+CFLAGS += -DHAVE_GRE
+endif
+ifeq ($(CONFIG_GRETAP),y)
+CFLAGS += -DHAVE_GRETAP
+endif
+ifeq ($(CONFIG_ZEROTIER),y)
+CFLAGS += -DHAVE_ZEROTIER
+endif
+ifeq ($(CONFIG_SER_APP),y)
+CFLAGS += -DHAVE_SER_APP
+endif
+ifeq ($(CONFIG_TIANBANG),y)
+CFLAGS += -DHAVE_TIANBANG
+endif
+ifeq ($(CONFIG_SHALK),y)
+CFLAGS += -DHAVE_SHALK
+endif
+ifeq ($(CONFIG_SOLO51),y)
+CFLAGS += -DHAVE_SOLO51
+endif
+ifeq ($(CONFIG_SDCC),y)
+CFLAGS += -DHAVE_SDCC
+endif
+ifeq ($(CONFIG_KAID),y)
+CFLAGS += -DHAVE_KAID
+endif
+ifeq ($(CONFIG_VLANTAGGING),y)
+CFLAGS += -DHAVE_VLANTAGGING
+endif
+ifeq ($(CONFIG_NSTX),y)
+CFLAGS += -DHAVE_NSTX
+endif
+ifeq ($(CONFIG_GLAUCO),y)
+CFLAGS += -DHAVE_GLAUCO
+endif
+ifeq ($(CONFIG_USB),y)
+CFLAGS += -DHAVE_USB
+endif
+ifeq ($(CONFIG_WZRG300NH),y)
+CFLAGS += -DHAVE_WZRG300NH
+endif
+ifeq ($(CONFIG_WHRHPGN),y)
+CFLAGS += -DHAVE_WHRHPGN
+endif
+ifeq ($(CONFIG_REGISTER),y)
+CFLAGS += -DHAVE_REGISTER
+endif
+
+ifeq ($(CONFIG_GEMTEK),y)
+CFLAGS += -DHAVE_GEMTEK
+endif
+ifeq ($(CONFIG_BUFFALO),y)
+CFLAGS += -DHAVE_BUFFALO -DDEFAULT_COUNTRY_CODE=\"$(CONFIG_DEFAULT_COUNTRYCODE)\"
+endif
+ifeq ($(CONFIG_OLSRD),y)
+CFLAGS += -DHAVE_OLSRD
+endif
+ifeq ($(CONFIG_FAST_REBOOT),y)
+CFLAGS += -DHAVE_FAST_REBOOT
+endif
+ifeq ($(CONFIG_DIR600),y)
+CFLAGS += -DHAVE_DIR600
+endif
+ifeq ($(CONFIG_RT10N),y)
+CFLAGS += -DHAVE_RT10N
+endif
+ifeq ($(CONFIG_VF803),y)
+CFLAGS += -DHAVE_VF803
+endif
+ifeq ($(CONFIG_RT15N),y)
+CFLAGS += -DHAVE_RT15N
+endif
+ifeq ($(CONFIG_FF9520220310OBYW_2),y)
+CFLAGS += -DHAVE_FF9520220310OBYW_2
+endif
+ifeq ($(CONFIG_OUT_HISTORY_LOG),y)
+CFLAGS += -DHAVE_OUT_HISTORY_LOG
+LDFLAGS	+= -L$(TOP)/log/ -llog
+endif
+ifeq ($(CONFIG_SQLITE),y)
+CFLAGS += -DHAVE_SQLITE
+LDFLAGS	+= -L$(TOP)/sqlite/.libs -lsqlite3
+OBJS += sqlite_save_syslog.o
+endif
+ifeq ($(CONFIG_LAGUNA),y)
+CFLAGS += -DHAVE_LAGUNA
+endif
+ifeq ($(CONFIG_NEPTUNE),y)
+CFLAGS += -DHAVE_NEPTUNE
+endif
+ifeq ($(CONFIG_RT3352),y)
+CFLAGS += -DHAVE_RT3352
+endif
+ifeq ($(CONFIG_PPPOE),y)
+CFLAGS += -DHAVE_PPPOE
+endif
+ifeq ($(CONFIG_PPPOATM),y)
+CFLAGS += -DHAVE_PPPOATM
+endif
+ifeq ($(CONFIG_FF62542000144EE3),y)
+CFLAGS += -DHAVE_FF62511000882C47
+endif
+ifeq ($(CONFIG_PPPOA),y)
+CFLAGS += -DHAVE_PPPOA
+endif
+ifeq ($(CONFIG_IGMP_VPN),y)
+CFLAGS += -DHAVE_IGMP_VPN
+endif
+ifeq ($(CONFIG_WMBR_G300NH),y)
+CFLAGS += -DHAVE_WMBR_G300NH
+endif
+ifeq ($(CONFIG_BUFFALO),y)
+CFLAGS += -DHAVE_BUFFALO
+endif
+ifeq ($(CONFIG_SPOTPASS),y)
+CFLAGS += -DHAVE_SPOTPASS
+endif
+ifeq ($(CONFIG_WNDR3700),y)
+CFLAGS += -DHAVE_WNDR3700
+endif
+ifeq ($(CONFIG_USR8200),y)
+CFLAGS += -DHAVE_USR8200
+endif
+ifeq ($(CONFIG_OLED),y)
+CFLAGS += -DHAVE_OLED
+endif
+ifeq ($(CONFIG_RB600),y)
+CFLAGS += -DHAVE_RB600
+endif
+ifeq ($(CONFIG_WZRG300NH),y)
+  CFLAGS += -DHAVE_WZRG300NH
+endif
+ifeq ($(CONFIG_AOSS),y)
+  CFLAGS += -DHAVE_AOSS
+endif
+ifeq ($(CONFIG_AP_SERV),y)
+  CFLAGS += -DHAVE_AP_SERV
+endif
+ifeq ($(CONFIG_DNN_FM150),y)
+CFLAGS += -DHAVE_DNN_FM150
+endif
+ifeq ($(CONFIG_BONDING),y)
+CFLAGS += -DHAVE_BONDING
+endif
+ifeq ($(CONFIG_WIKINGS),y)
+CFLAGS += -DHAVE_WIKINGS
+endif
+ifeq ($(CONFIG_ESPOD),y)
+CFLAGS += -DHAVE_ESPOD
+endif
+ifeq ($(CONFIG_NEXTMEDIA),y)
+CFLAGS += -DHAVE_NEXTMEDIA
+endif
+ifeq ($(CONFIG_CARLSONWIRELESS),y)
+CFLAGS += -DHAVE_CARLSONWIRELESS
+endif
+ifeq ($(CONFIG_WIFIDOG),y)
+CFLAGS += -DHAVE_WIFIDOG
+endif
+ifeq ($(CONFIG_FF7370000000329E),y)
+CFLAGS += -DHAVE_FF7370000000329E
+endif
+ifeq ($(CONFIG_TURKISH),y)
+CFLAGS += -DHAVE_TURKISH
+endif
+
+ifeq ($(CONFIG_ONLYCLIENT),y)
+CFLAGS += -DHAVE_ONLYCLIENT
+endif
+ifeq ($(CONFIG_MMC),y)
+CFLAGS += -DHAVE_MMC
+endif
+ifeq ($(CONFIG_PPPOESERVER),y)
+CFLAGS += -DHAVE_PPPOESERVER
+endif
+ifeq ($(CONFIG_MAKSAT),y)
+CFLAGS += -DHAVE_MAKSAT
+endif
+ifeq ($(CONFIG_MYNETWAY),y)
+  CFLAGS += -DHAVE_MYNETWAY
+endif
+ifeq ($(CONFIG_F5D8235),y)
+CFLAGS += -DHAVE_F5D8235
+endif
+ifeq ($(CONFIG_MAKSAT_BLANK),y)
+CFLAGS += -DHAVE_MAKSAT_BLANK
+endif
+ifeq ($(CONFIG_ERC),y)
+CFLAGS += -DHAVE_ERC
+endif
+ifeq ($(CONFIG_CORENET),y)
+CFLAGS += -DHAVE_CORENET
+endif
+ifeq ($(CONFIG_ESR6650),y)
+  CFLAGS += -DHAVE_ESR6650
+endif
+ifeq ($(CONFIG_EAP9550),y)
+  CFLAGS += -DHAVE_EAP9550
+endif
+
+ifeq ($(CONFIG_VILIM),y)
+CFLAGS += -DHAVE_VILIM
+endif
+ifeq ($(CONFIG_MULTICAST),y)
+CFLAGS += -DHAVE_MULTICAST
+endif
+ifeq ($(CONFIG_RADIOOFF),y)
+CFLAGS += -DHAVE_RADIOOFF
+endif
+ifeq ($(CONFIG_34TELECOM),y)
+CFLAGS += -DHAVE_34TELECOM
+endif
+
+ifeq ($(CONFIG_MEDIASERVER),y)
+CFLAGS += -DHAVE_MEDIASERVER
+endif
+ifeq ($(CONFIG_FON),y)
+CFLAGS += -DHAVE_FON
+endif
+ifeq ($(CONFIG_JA76PF),y)
+CFLAGS += -DHAVE_JA76PF
+endif
+ifeq ($(CONFIG_ALFAAP94),y)
+CFLAGS += -DHAVE_ALFAAP94
+endif
+ifeq ($(CONFIG_JWAP003),y)
+CFLAGS += -DHAVE_JWAP003
+endif
+ifeq ($(CONFIG_WR941),y)
+CFLAGS += -DHAVE_WR941
+endif
+ifeq ($(CONFIG_WR741),y)
+CFLAGS += -DHAVE_WR741
+endif
+
+ifeq ($(CONFIG_TFTP),y)
+CFLAGS += -DHAVE_TFTP
+endif
+ifeq ($(CONFIG_EOP_TUNNEL),y)
+CFLAGS += -DHAVE_EOP_TUNNEL
+endif
+ifeq ($(CONFIG_DDLAN),y)
+CFLAGS += -DHAVE_DDLAN
+endif
+ifeq ($(CONFIG_FF62532000562275_JETLINK),y)
+CFLAGS += -DHAVE_FF62532000562275_JETLINK
+endif
+ifeq ($(CONFIG_RB500),y)
+CFLAGS += -DHAVE_RB500
+endif
+ifeq ($(CONFIG_WRT160NL),y)
+CFLAGS += -DHAVE_WRT160NL
+endif
+ifeq ($(CONFIG_XSCALE),y)
+CFLAGS += -DHAVE_XSCALE
+endif
+ifeq ($(CONFIG_TONZE),y)
+CFLAGS += -DHAVE_TONZE
+endif
+ifeq ($(CONFIG_WG302),y)
+CFLAGS += -DHAVE_WG302
+endif
+ifeq ($(CONFIG_WG302V1),y)
+CFLAGS += -DHAVE_WG302V1
+endif
+ifeq ($(CONFIG_X86),y)
+CFLAGS += -DHAVE_X86
+CFLAGS += -DHAVE_USB
+endif
+ifeq ($(CONFIG_NOP8670),y)
+CFLAGS += -DHAVE_NOP8670
+CFLAGS += -DHAVE_XSCALE
+CFLAGS += -DHAVE_GATEWORX
+else
+ifeq ($(CONFIG_GATEWORX),y)
+CFLAGS += -DHAVE_XSCALE
+CFLAGS += -DHAVE_GATEWORX
+CFLAGS += -DHAVE_CPUTEMP
+endif
+endif
+ifeq ($(CONFIG_CAMBRIA),y)
+CFLAGS += -DHAVE_CAMBRIA
+endif
+ifeq ($(CONFIG_MAGICBOX),y)
+CFLAGS += -DHAVE_MAGICBOX
+CFLAGS += -DHAVE_CPUTEMP
+endif
+ifeq ($(CONFIG_CPUTEMP),y)
+CFLAGS += -DHAVE_CPUTEMP
+endif
+
+ifeq ($(CONFIG_FONERA),y)
+CFLAGS += -DHAVE_FONERA
+endif
+ifeq ($(CONFIG_WRT54G2),y)
+CFLAGS += -DHAVE_WRT54G2
+endif
+ifeq ($(CONFIG_RTG32),y)
+CFLAGS += -DHAVE_RTG32
+endif
+ifeq ($(CONFIG_WRK54G),y)
+CFLAGS += -DHAVE_WRK54G
+endif
+ifeq ($(CONFIG_MERAKI),y)
+CFLAGS += -DHAVE_MERAKI
+CFLAGS += -DHAVE_FONERA
+endif
+ifeq ($(CONFIG_EAP3660),y)
+  CFLAGS += -DHAVE_EAP3660
+endif
+ifeq ($(CONFIG_EOC2610),y)
+  CFLAGS += -DHAVE_EOC2610
+endif
+ifeq ($(CONFIG_EOC5610),y)
+  CFLAGS += -DHAVE_EOC5610
+endif
+ifeq ($(CONFIG_EOC1650),y)
+  CFLAGS += -DHAVE_EOC1650
+endif
+ifeq ($(CONFIG_ECB3500),y)
+  CFLAGS += -DHAVE_ECB3500
+endif
+ifeq ($(CONFIG_BKUP_L2TP),y)
+CFLAGS += -DHAVE_BKUP_L2TP
+endif
+ifeq ($(CONFIG_BKUP_IPSEC),y)
+CFLAGS += -DHAVE_BKUP_IPSEC
+endif
+ifeq ($(CONFIG_LS2),y)
+CFLAGS += -DHAVE_LS2
+endif
+ifeq ($(CONFIG_LS5),y)
+CFLAGS += -DHAVE_LS5
+endif
+ifeq ($(CONFIG_WHRAG108),y)
+CFLAGS += -DHAVE_WHRAG108
+endif
+ifeq ($(CONFIG_FF1020231101OY99),y)
+CFLAGS += -DHAVE_FF1020231101OY99
+endif
+ifeq ($(CONFIG_FF1020231101OY99_GPS),y)
+CFLAGS += -DHAVE_FF1020231101OY99_GPS
+endif
+ifeq ($(CONFIG_PB42),y)
+CFLAGS += -DHAVE_PB42
+endif
+ifeq ($(CONFIG_LSX),y)
+CFLAGS += -DHAVE_LSX
+endif
+ifeq ($(CONFIG_DIR825),y)
+CFLAGS += -DHAVE_DIR825
+endif
+ifeq ($(CONFIG_WRT400),y)
+CFLAGS += -DHAVE_WRT400
+endif
+ifeq ($(CONFIG_TG2521),y)
+CFLAGS += -DHAVE_TG2521
+endif
+ifeq ($(CONFIG_WR1043),y)
+CFLAGS += -DHAVE_WR1043
+endif
+ifeq ($(CONFIG_P910ND),y)
+CFLAGS += -DHAVE_P910ND
+endif
+ifeq ($(CONFIG_DIR615E),y)
+CFLAGS += -DHAVE_DIR615E
+endif
+ifeq ($(CONFIG_DIR615),y)
+CFLAGS += -DHAVE_DIR615
+endif
+ifeq ($(CONFIG_TEW632BRP),y)
+CFLAGS += -DHAVE_TEW632BRP
+endif
+ifeq ($(CONFIG_UBNTM),y)
+CFLAGS += -DHAVE_UBNTM
+endif
+ifeq ($(CONFIG_WHRHPGN),y)
+CFLAGS += -DHAVE_WHRHPGN
+endif
+ifeq ($(CONFIG_DANUBE),y)
+CFLAGS += -DHAVE_DANUBE
+endif
+ifeq ($(CONFIG_STORM),y)
+CFLAGS += -DHAVE_STORM
+endif
+ifeq ($(CONFIG_WBD222),y)
+CFLAGS += -DHAVE_WBD222
+endif
+ifeq ($(CONFIG_ADM5120),y)
+CFLAGS += -DHAVE_ADM5120
+endif
+ifeq ($(CONFIG_WP54G),y)
+CFLAGS += -DHAVE_WP54G
+endif
+ifeq ($(CONFIG_NP28G),y)
+CFLAGS += -DHAVE_NP28G
+endif
+ifeq ($(CONFIG_TW6600),y)
+CFLAGS += -DHAVE_TW6600
+endif
+ifeq ($(CONFIG_CA8PRO),y)
+CFLAGS += -DHAVE_CA8PRO
+endif
+ifeq ($(CONFIG_CA8),y)
+CFLAGS += -DHAVE_CA8
+endif
+ifeq ($(CONFIG_CHARLES),y)
+CFLAGS += -DHAVE_CHARLES
+endif
+ifeq ($(CONFIG_ALPHA),y)
+CFLAGS += -DHAVE_ALPHA
+endif
+ifeq ($(CONFIG_USR5453),y)
+CFLAGS += -DHAVE_USR5453
+endif
+ifeq ($(CONFIG_WIVIZ),y)
+OBJS += run_wiviz.o
+OBJS += autokill_wiviz.o
+CFLAGS += -DHAVE_WIVIZ
+endif
+ifeq ($(CONFIG_OPENVPN),y)
+CFLAGS += -DHAVE_OPENVPN
+endif
+ifeq ($(CONFIG_IPROUTE2),y)
+CFLAGS += -DHAVE_IPROUTE2
+endif
+ifeq ($(CONFIG_GGEW),y)
+CFLAGS += -DHAVE_GGEW
+CFLAGS += -DHAVE_NEWMEDIA
+endif
+ifeq ($(CONFIG_NEWMEDIA),y)
+CFLAGS += -DHAVE_NEWMEDIA
+endif
+ifeq ($(CONFIG_PPPOERELAY),y)
+CFLAGS += -DHAVE_PPPOERELAY
+endif
+ifeq ($(CONFIG_SKYTRON),y)
+CFLAGS += -DHAVE_SKYTRON
+endif
+
+ifeq ($(CONFIG_SKYTEL),y)
+CFLAGS += -DHAVE_SKYTEL
+endif
+
+ifeq ($(CONFIG_MACBIND),y)
+CFLAGS += -DHAVE_MACBIND
+endif
+
+ifeq ($(CONFIG_ZEROIP),y)
+CFLAGS += -DHAVE_ZEROIP
+endif
+
+ifeq ($(CONFIG_EBTABLES),y)
+CFLAGS += -DHAVE_EBTABLES
+endif
+
+ifeq ($(CONFIG_OMNI),y)
+CFLAGS += -DHAVE_OMNI
+endif
+
+ifeq ($(CONFIG_DLS),y)
+CFLAGS += -DHAVE_DLS
+endif
+ifeq ($(CONFIG_DHCPSNOOP),y)
+CFLAGS += -DHAVE_DHCPSNOOP
+endif
+ifeq ($(CONFIG_TELNET),y)
+CFLAGS += -DHAVE_TELNET
+endif
+ifeq ($(CONFIG_FF78500000043BF6_DPU100),y)
+CFLAGS += -DHAVE_FF78500000043BF6_DPU100
+endif
+ifeq ($(CONFIG_FTP),y)
+CFLAGS += -DHAVE_FTP
+endif
+ifeq ($(CONFIG_SAMBA3),y)
+CFLAGS += -DHAVE_SAMBA3
+endif
+
+ifeq ($(CONFIG_AQOS),y)
+CFLAGS += -DHAVE_AQOS
+endif
+ifeq ($(CONFIG_FF5820210910GAPU),y)
+CFLAGS += -DHAVE_FF5820210910GAPU
+endif
+ifeq ($(CONFIG_PPTPD),y)
+CFLAGS += -DHAVE_PPTPD
+OBJS += pptpd.o
+endif
+ifeq ($(CONFIG_PPTP),y)
+CFLAGS += -DHAVE_PPTP
+endif
+
+ifeq ($(CONFIG_L2TP),y)
+CFLAGS += -DHAVE_L2TP
+endif
+ifeq ($(CONFIG_HEARTBEAT),y)
+CFLAGS += -DHAVE_HEARTBEAT
+endif
+
+ifeq ($(CONFIG_BOOT_WAIT_ON),y)
+CFLAGS += -DBOOT_WAIT_ON
+endif
+
+ifeq ($(CONFIG_DROPBEAR_SSHD),y)
+CFLAGS += -DHAVE_SSHD
+#LDFLAGS += -Wl,--gc-sections
+endif
+
+ifeq ($(CONFIG_IPV6),y)
+CFLAGS += -DHAVE_IPV6
+endif
+ifeq ($(CONFIG_RADVD),y)
+CFLAGS += -DHAVE_RADVD
+endif
+
+ifeq ($(CONFIG_DHCPFORWARD),y)
+CFLAGS += -DHAVE_DHCPFWD
+endif
+ifeq ($(CONFIG_PPPD),y)
+CFLAGS += -DHAVE_PPPD
+endif
+
+ifeq ($(CONFIG_CHILLISPOT),y)
+CFLAGS += -DHAVE_CHILLI
+endif
+ifeq ($(CONFIG_HOTSPOT),y)
+CFLAGS += -DHAVE_HOTSPOT
+endif
+
+ifeq ($(CONFIG_BIRD),y)
+CFLAGS += -DHAVE_BIRD
+endif
+ifeq ($(CONFIG_QUAGGA),y)
+CFLAGS += -DHAVE_QUAGGA
+endif
+
+ifeq ($(CONFIG_LIGHTTPD),y)
+CFLAGS += -DHAVE_LIGHTTPD
+endif
+ifeq ($(CONFIG_PPP),y)
+CFLAGS += -DHAVE_PPP
+endif
+
+ifeq ($(CONFIG_ZEBRA),y)
+CFLAGS += -DHAVE_ZEBRA
+endif
+
+ifeq ($(CONFIG_WSHAPER),y)
+CFLAGS += -DHAVE_WSHAPER
+endif
+
+ifeq ($(CONFIG_SVQOS),y)
+CFLAGS += -DHAVE_SVQOS
+endif
+
+ifeq ($(CONFIG_MSTP),y)
+CFLAGS += -DHAVE_MSTP
+endif
+
+ifeq ($(CONFIG_BCMMODERN),y)
+CFLAGS += -DHAVE_BCMMODERN
+endif
+
+ifeq ($(CONFIG_MADWIFI),y)
+CFLAGS +=  -DHAVE_MADWIFI -DHAVE_ROAMING 
+endif
+ifeq ($(CONFIG_MADWIFI_MIMO),y)
+CFLAGS +=  -DHAVE_MADWIFI_MIMO
+endif
+
+
+ifeq ($(CONFIG_EASYCWMP),y)
+CFLAGS += -DHAVE_EASYCWMP
+endif
+
+ifeq ($(CONFIG_SNMP),y)
+CFLAGS += -DHAVE_SNMP
+endif
+
+ifeq ($(CONFIG_BKUPL2TP),y)
+CFLAGS += -DHAVE_BKUPL2TP
+endif
+
+ifeq ($(CONFIG_ZHHT),y)
+CFLAGS += -DHAVE_ZHHT
+endif
+ifeq ($(CONFIG_YZXX),y)
+CFLAGS += -DHAVE_YZXX
+endif
+ifeq ($(CONFIG_AISID),y)
+CFLAGS += -DHAVE_AISID
+endif
+
+ifeq ($(CONFIG_WOL),y)
+OBJS +=wol.o
+CFLAGS += -DHAVE_WOL
+endif
+
+ifeq ($(CONFIG_NOCAT),y)
+CFLAGS += -DHAVE_NOCAT
+endif
+ifeq ($(CONFIG_FF91000000049623),y)
+CFLAGS += -DHAVE_FF91000000049623
+endif
+ifeq ($(CONFIG_LLTD),y)
+CFLAGS += -DHAVE_LLTD
+endif
+
+ifeq ($(CONFIG_RFLOW),y)
+CFLAGS += -DHAVE_RFLOW
+endif
+
+ifeq ($(CONFIG_SER),y)
+CFLAGS += -DHAVE_SER
+endif
+ifeq ($(CONFIG_HOTPLUG2),y)
+CFLAGS += -DHAVE_HOTPLUG2
+endif
+ifeq ($(CONFIG_WZRHPAG300NH),y)
+CFLAGS += -DHAVE_WZRHPAG300NH
+endif
+ifeq ($(CONFIG_WZRG450),y)
+CFLAGS += -DHAVE_WZRG450
+endif
+ifeq ($(CONFIG_WZRG300NH2),y)
+CFLAGS += -DHAVE_WZRG300NH2
+endif
+ifeq ($(CONFIG_FF625110008495D0),y)
+CFLAGS += -DHAVE_FF625110008495D0
+endif
+ifeq ($(CONFIG_ANTIFLASH),y)
+CFLAGS += -DANTI_FLASH
+endif
+
+ifeq ($(CONFIG_FREEBIRD),y)
+CFLAGS += -DHAVE_FREEBIRD
+endif
+ifeq ($(CONFIG_UPNP),y)
+CFLAGS += -DHAVE_UPNP
+endif
+
+ifeq ($(CONFIG_DHCPFORWARD),y)
+CFLAGS += -DHAVE_DHCPFORWARD
+endif
+
+ifeq ($(CONFIG_DHCPRELAY),y)
+CFLAGS += -DHAVE_DHCPRELAY
+endif
+
+ifeq ($(CONFIG_OPENSSL),y)
+CFLAGS += -DHAVE_HTTPS
+endif
+
+ifeq ($(CONFIG_MATRIXSSL),y)
+CFLAGS += -DHAVE_HTTPS
+endif
+
+ifeq ($(CONFIG_MAKSAT),y)
+CFLAGS += -DHAVE_MAKSAT
+endif
+
+ifeq ($(CONFIG_TMK),y)
+CFLAGS += -DHAVE_TMK
+endif
+ifeq ($(CONFIG_BKM),y)
+CFLAGS += -DHAVE_BKM
+endif
+ifeq ($(CONFIG_FREERADIUS),y)
+CFLAGS += -DHAVE_FREERADIUS
+endif
+
+ifeq ($(CONFIG_MILKFISH),y)
+CFLAGS += -DHAVE_MILKFISH
+endif
+ifeq ($(CONFIG_RT2880),y)
+CFLAGS += -DHAVE_RT2880
+endif
+
+ifeq ($(CONFIG_SPUTNIK_APD),y)
+CFLAGS += -DHAVE_SPUTNIK_APD
+endif
+
+ifeq ($(CONFIG_NVRAM_60K),y)
+CFLAGS += -DHAVE_NVRAM_60K
+endif
+ifeq ($(CONFIG_NVRAM_64K),y)
+CFLAGS += -DHAVE_NVRAM_64K
+endif
+
+ifeq ($(CONFIG_ATH9K),y)
+LDFLAGS += -L$(TOP)/libnl-tiny -lnl-tiny
+CFLAGS += -DHAVE_ATH9K
+endif
+ifeq ($(CONFIG_PACKETFILTER),y)
+CFLAGS += -DHAVE_PACKETFILTER
+endif 
+ifeq ($(CONFIG_TTRAFF_KB),y)
+CFLAGS += -DHAVE_TTRAFF_KB
+endif
+ifeq ($(CONFIG_THIRD_LINK),y)
+CFLAGS += -DHAVE_THIRD_LINK
+endif
+ifeq ($(CONFIG_BGHZ),y)
+CFLAGS += -DHAVE_BGHZ
+endif
+ifeq ($(CONFIG_INDIA_MASSHITECH),y)
+CFLAGS += -DHAVE_INDIA_MASSHITECH
+endif
+ifeq ($(CONFIG_IPSEC),y)
+ifeq ($(CONFIG_IPSEC_BEFORE), y)
+CFLAGS +=-DHAVE_IPSEC_BEFORE -DHAVE_IPSEC -L$(TOP)/ipsec_before -lipsec -I$(TOP)/ipsec_before
+else
+CFLAGS +=-DHAVE_IPSEC -L$(TOP)/ipsec -lipsec -I$(TOP)/ipsec 
+endif
+endif
+
+ifeq ($(CONFIG_IPSEC_NEW_STRONGSWAN),y)
+CFLAGS += -DHAVE_IPSEC_NEW_STRONGSWAN
+endif
+ifeq ($(CONFIG_IKEv2), y)
+CFLAGS += -DHAVE_IKEv2
+endif
+ifneq ($(CONFIG_FF62544002080BBC),y)
+ifeq ($(CONFIG_AUTOAUTH),y)
+CFLAGS +=-DHAVE_AUTOAUTH
+endif
+endif
+ifeq ($(CONFIG_GZZR),y)
+CFLAGS +=-DHAVE_GZZR
+endif
+ifeq ($(CONFIG_SNMPTRAP_CTRL),y)
+CFLAGS +=-DHAVE_SNMPTRAP_CTRL
+endif
+
+ifeq ($(CONFIG_SER2PLATFORM),y)
+CFLAGS += -DHAVE_SER2PLATFORM
+endif
+
+ifeq ($(CONFIG_VRRP),y)
+CFLAGS +=-DHAVE_VRRP
+endif
+ifeq ($(CONFIG_YUNZONG_PING),y)
+CFLAGS += -DHAVE_YUNZONG_PING
+endif
+
+ifeq ($(CONFIG_PHILIPPINES_PING),y)
+CFLAGS += -DHAVE_PHILIPPINES_PING
+endif
+
+ifeq ($(CONFIG_COMSYS),y)
+CFLAGS += -DHAVE_COMSYS
+endif
+ifeq ($(CONFIG_MULTI_AUTO_PING),y)
+CFLAGS += -DHAVE_MULTI_AUTO_PING
+endif
+
+ifeq ($(CONFIG_ESTUN),y)
+CFLAGS += -DHAVE_ESTUN
+endif
+
+ifeq ($(CONFIG_LINK_WAN),y)
+CFLAGS += -DHAVE_LINK_WAN
+endif
+
+ifeq ($(CONFIG_LORA_GW_LITENS),y)
+CFLAGS += -DHAVE_LORA_GW_LITENS
+endif
+
+ifeq ($(CONFIG_LORA_GW_LITENS_32M),y)
+CFLAGS += -DHAVE_LORA_GW_LITENS_32M
+endif
+
+ifeq ($(CONFIG_LORA_GW_SX1302),y)
+CFLAGS += -DHAVE_LORA_GW_SX1302
+endif
+
+ifeq ($(CONFIG_FF6254600016231F),y)
+CFLAGS += -DHAVE_FF6254600016231F
+endif
+
+ifeq ($(CONFIG_LORA_GW_ALY),y)
+CFLAGS += -DHAVE_LORA_GW_ALY
+endif
+
+ifeq ($(CONFIG_LORA_GW),y)
+CFLAGS += -DHAVE_LORA_GW
+endif
+
+ifeq ($(CONFIG_LORA_IGW),y)
+CFLAGS += -DHAVE_LORA_IGW
+endif
+
+ifeq ($(CONFIG_LORA_GW_RF_TEST_MODE),y)
+CFLAGS += -DHAVE_LORA_GW_RF_TEST_MODE
+endif
+
+ifeq ($(CONFIG_LORA_GW_DEF_CN470),y)
+CFLAGS += -DHAVE_LORA_GW_DEF_CN470
+endif
+ifeq ($(CONFIG_LORA_GW_DEF_EU868),y)
+CFLAGS += -DHAVE_LORA_GW_DEF_EU868
+endif
+ifeq ($(CONFIG_LORA_GW_DEF_IN865),y)
+CFLAGS += -DHAVE_LORA_GW_DEF_IN865
+endif
+ifeq ($(CONFIG_LORA_GW_DEF_RU864),y)
+CFLAGS += -DHAVE_LORA_GW_DEF_RU864
+endif
+ifeq ($(CONFIG_LORA_GW_DEF_EU433),y)
+CFLAGS += -DHAVE_LORA_GW_DEF_EU433
+endif
+ifeq ($(CONFIG_LORA_GW_DEF_US915),y)
+CFLAGS += -DHAVE_LORA_GW_DEF_US915
+endif
+ifeq ($(CONFIG_LORA_GW_DEF_AU915),y)
+CFLAGS += -DHAVE_LORA_GW_DEF_AU915
+endif
+ifeq ($(CONFIG_LORA_GW_DEF_IN865),y)
+CFLAGS += -DHAVE_LORA_GW_DEF_IN865
+endif
+
+
+ifeq ($(CONFIG_SELINDO_PPTP),y)
+CFLAGS += -DHAVE_SELINDO_PPTP
+endif
+ifeq ($(CONFIG_SHWC_PPTP),y)
+CFLAGS += -DHAVE_SHWC_PPTP
+endif
+ifeq ($(CONFIG_PRIVOXY),y)
+CFLAGS += -DHAVE_PRIVOXY
+endif
+ifeq ($(CONFIG_HAPROXY),y)
+CFLAGS += -DHAVE_HAPROXY
+endif
+ifeq ($(CONFIG_GZYD),y)
+CFLAGS += -DHAVE_GZYD
+endif
+ifeq ($(CONFIG_QCA9531),y)
+CFLAGS += -DHAVE_QCA9531
+endif
+ifeq ($(CONFIG_4019_REPAIR),y)
+CFLAGS += -DHAVE_4019_REPAIR
+endif
+
+ifeq ($(CONFIG_IPQ4019_OVERSEAS),y)
+CFLAGS += -DHAVE_IPQ4019_OVERSEAS
+endif
+
+ifeq ($(CONFIG_NL668_TEST),y)
+CFLAGS += -DHAVE_IPQ4019_OVERSEAS
+endif
+
+ifeq ($(CONFIG_FF625410001867F6),y)
+CFLAGS += -DHAVE_FF625410001867F6
+endif
+ifeq ($(CONFIG_4019_REPAIR_ADD_ROUTE_CHECK),y)
+CFLAGS += -DHAVE_4019_REPAIR_ADD_ROUTE_CHECK
+endif
+
+ifeq ($(CONFIG_IPQ4019_HW_V21),y)
+CFLAGS += -DHAVE_IPQ4019_HW_V21
+endif
+
+
+ifeq ($(CONFIG_IPQ4019_MOUNT_ROOTFS_DATA),y)
+CFLAGS += -DHAVE_IPQ4019_MOUNT_ROOTFS_DATA
+endif
+
+ifeq ($(CONFIG_NOT_CHANGE_ART),y)
+CFLAGS += -DHAVE_NOT_CHANGE_ART
+endif
+
+ifeq ($(CONFIG_MULTI_WAN_AGGREGATE),y)
+CFLAGS += -DHAVE_MULTI_WAN_AGGREGATE
+endif
+
+ifeq ($(CONFIG_AFTER_DIALTE_PING),y)
+CFLAGS += -DHAVE_AFTER_DIALTE_PING
+endif
+ifeq ($(CONFIG_IPQ4019),y)
+CFLAGS += -DHAVE_IPQ4019
+OBJS += ipq_test.o ipq_wifi.o
+endif
+
+OBJS += at_test.o
+
+ifeq ($(CONFIG_IPQ4019_OLD),y)
+CFLAGS += -DHAVE_IPQ4019_OLD
+endif
+
+ifeq ($(CONFIG_IPQ8072),y)
+CFLAGS += -DHAVE_IPQ8072
+endif
+
+ifeq ($(CONFIG_IPQ4019_MESH),y)
+CFLAGS += -DHAVE_IPQ4019_MESH
+endif
+
+ifeq ($(CONFIG_MT7915_MESH),y)
+CFLAGS += -DHAVE_MT7915_MESH
+endif
+
+ifeq ($(CONFIG_5G_LAN),y)
+CFLAGS += -DHAVE_5G_LAN
+endif
+
+ifeq ($(CONFIG_IPQ4019_ENABLE_EXT_MTD),y)
+CFLAGS += -DHAVE_IPQ4019_ENABLE_EXT_MTD
+endif
+
+ifeq ($(CONFIG_DISABLE_CONSOLE_LOG),y)
+CFLAGS += -DHAVE_DISABLE_CONSOLE_LOG
+endif
+
+ifeq ($(CONFIG_NHRP),y)
+CFLAGS += -DHAVE_NHRP
+endif
+ifeq ($(CONFIG_BEIJING_ELITEL),y)
+CFLAGS += -DHAVE_BEIJING_ELITEL
+endif
+ifeq ($(CONFIG_SHLY),y)
+CFLAGS += -DHAVE_SHLY
+endif
+ifeq ($(CONFIG_FF62511000132699),y)
+CFLAGS += -DHAVE_FF62511000132699
+endif
+ifeq ($(CONFIG_SuZhouQunRui),y)
+CFLAGS += -DHAVE_SuZhouQunRui
+endif
+ifeq ($(CONFIG_CSQ_SWITCH_BAND),y)
+CFLAGS += -DHAVE_CSQ_SWITCH_BAND
+endif
+ifeq ($(CONFIG_FUSHANG_AD),y)
+CFLAGS += -DHAVE_FUSHANG
+endif
+ifeq ($(CONFIG_ELEKTRO),y)
+CFLAGS += -DHAVE_ELEKTRO
+endif
+ifeq ($(CONFIG_QUAGGA_TELNETD),y)
+CFLAGS += -DHAVE_QUAGGA_TELNETD
+endif
+ifeq ($(CONFIG_BeiJingShengZhe),y)
+CFLAGS += -DHAVE_BeiJingShengZhe
+endif
+ifeq ($(CONFIG_SAVE_CUSTOM_FACTORY),y)
+CFLAGS += -DHAVE_SAVE_CUSTOM_FACTORY
+endif
+ifeq ($(CONFIG_BeiJingXinShiKong),y)
+CFLAGS += -DHAVE_BeiJingXinShiKong
+endif
+ifeq ($(CONFIG_MYANMAR_HOSTLINK),y)
+CFLAGS += -DHAVE_MYANMAR_HOSTLINK
+endif
+ifeq ($(CONFIG_PTMITRA),y)
+CFLAGS += -DHAVE_PTMITRA
+endif
+ifeq ($(CONFIG_BeiJingZhongPuDa),y)
+CFLAGS += -DHAVE_BeiJingZhongPuDa
+endif
+ifeq ($(CONFIG_SOUTHERN_POWER_PROT),y)
+CFLAGS += -DHAVE_SOUTHERN_POWER_PROT
+endif
+ifeq ($(CONFIG_BrightreePteLtd),y)
+CFLAGS += -DHAVE_BrightreePteLtd
+endif
+ifeq ($(CONFIG_JEAPtyLtd),y)
+CFLAGS += -DHAVE_JEAPtyLtd
+endif
+ifeq ($(CONFIG_CACHELAN),y)
+CFLAGS += -DHAVE_CACHELAN
+endif
+ifeq ($(CONFIG_Globe_STD),y)
+CFLAGS += -DHAVE_Globe_STD
+endif
+ifeq ($(CONFIG_OneCommerce),y)
+CFLAGS += -DHAVE_OneCommerce
+endif
+ifeq ($(CONFIG_OneCommerce_FF62500000010E6F),y)
+CFLAGS += -DHAVE_OneCommerce_FF62500000010E6F
+endif
+ifeq ($(CONFIG_MEXICO_ENEL),y)
+CFLAGS += -DHAVE_MEXICO_ENEL
+endif
+ifeq ($(CONFIG_ZGKT_NEW),y)
+CFLAGS += -DHAVE_ZGKT_NEW
+endif
+ifeq ($(CONFIG_MEXICO_FACTORY),y)
+CFLAGS += -DHAVE_MEXICO_FACTORY
+endif
+ifeq ($(CONFIG_FF62553000181CDB),y)
+CFLAGS += -DHAVE_FF62553000181CDB
+endif
+ifeq ($(CONFIG_FF62511000883AFC),y)
+CFLAGS += -DHAVE_FF62511000883AFC
+endif
+ifeq ($(CONFIG_FinlandBand),y)
+CFLAGS += -DHAVE_FinlandBand
+endif
+ifeq ($(CONFIG_IPSEC_PING),y)
+CFLAGS += -DHAVE_IPSEC_PING
+endif
+ifeq ($(CONFIG_L2TP_PING),y)
+CFLAGS += -DHAVE_L2TP_PING
+endif
+ifeq ($(CONFIG_Indonesia_FF78500000034D46),y)
+CFLAGS += -DHAVE_Indonesia_FF78500000034D46
+endif
+ifeq ($(CONFIG_OPENVPN_YUN),y)
+CFLAGS += -DHAVE_OPENVPN_YUN
+endif
+ifeq ($(CONFIG_HFSX),y)
+CFLAGS += -DHAVE_HFSX
+endif
+ifeq ($(CONFIG_FF62533000197097),y)
+CFLAGS += -DHAVE_FF62533000197097
+endif
+ifeq ($(CONFIG_TianJinYaKong),y)
+CFLAGS += -DHAVE_TianJinYaKong
+endif
+ifeq ($(CONFIG_AN_HUI_WEN_KANG),y)
+CFLAGS += -DHAVE_AN_HUI_WEN_KANG
+endif
+ifeq ($(CONFIG_BeiJingHuaTai),y)
+CFLAGS += -DHAVE_BeiJingHuaTai
+endif
+ifeq ($(CONFIG_WaitKeepOnline),y)
+CFLAGS += -DHAVE_WaitKeepOnline
+endif
+ifeq ($(CONFIG_MEXICO_BBVA),y)
+CFLAGS += -DHAVE_MEXICO_BBVA
+endif
+ifeq ($(CONFIG_DNP3),y)
+CFLAGS += -DHAVE_DNP3
+endif
+ifeq ($(CONFIG_MEXICO_BBVA),y)
+CFLAGS += -DHAVE_MEXICO_BBVA
+endif
+ifeq ($(CONFIG_VRRP_CHECK_L2TPD),y)
+CFLAGS += -DHAVE_VRRP_CHECK_L2TPD
+endif
+ifeq ($(CONFIG_FF78500000043BF6),y)
+CFLAGS += -DHAVE_FF78500000043BF6
+endif
+ifeq ($(CONFIG_FF74400000065A4F_Double),y)
+CFLAGS += -DHAVE_FF74400000065A4F_Double
+endif
+ifeq ($(CONFIG_INFO_UPLOAD),y)
+CFLAGS += -DHAVE_INFO_UPLOAD
+endif
+ifeq ($(CONFIG_LOCATION_INFO),y)
+CFLAGS += -DHAVE_LOCATION_INFO
+endif
+ifeq ($(CONFIG_FF78400000025A5F),y)
+CFLAGS += -DHAVE_FF78400000025A5F
+endif
+ifeq ($(CONFIG_FF62535000274F2B),y)
+CFLAGS += -DHAVE_FF62535000274F2B
+endif
+ifeq ($(CONFIG_FF62581000698C),y)
+CFLAGS += -DHAVE_FF62581000698C
+endif
+ifeq ($(CONFIG_FF62535000274F2B_WATER_PUMP),y)
+CFLAGS += -DHAVE_FF62535000274F2B_WATER_PUMP
+endif
+ifeq ($(CONFIG_FF625350001323CD),y)
+CFLAGS += -DHAVE_FF625350001323CD
+endif
+ifeq ($(CONFIG_FF2220230517GAO3), y)
+CFLAGS += -DHAVE_FF2220230517GAO3
+endif
+ifeq ($(CONFIG_SENVI),y)
+CFLAGS += -DHAVE_SENVI
+OBJS+=lan_dev_check.o
+endif
+ifeq ($(CONFIG_JING_WEI_DU),y)
+CFLAGS += -DHAVE_JING_WEI_DU
+OBJS+=sun_rise_set.o
+CFLAGS+=-lm
+endif
+ifeq ($(CONFIG_FF625110008495D0_Mtifi),y)
+CFLAGS += -DHAVE_FF625110008495D0_Mtifi
+endif
+ifeq ($(CONFIG_RC_D),y)
+OBJS+=sd_log_mgmt.o
+endif
+
+ifeq ($(CONFIG_SWITCH_WIFI),y)
+CFLAGS += -DHAVE_SWITCH_WIFI
+OBJS+=sw_wifi.o
+endif
+
+ifeq ($(CONFIG_FF62531001509EF6),y)
+CFLAGS += -DHAVE_FF62531001509EF6
+endif
+ifeq ($(CONFIG_PLAENT),y)
+CFLAGS += -DHAVE_PLAENT
+endif
+ifeq ($(CONFIG_FF79200000039975_Indonesia),y)
+CFLAGS += -DHAVE_FF79200000039975_Indonesia
+endif
+ifeq ($(CONFIG_CFOTA),y)
+CFLAGS += -DHAVE_CFOTA
+endif
+ifeq ($(CONFIG_FF62532000562275_PROBE),y)
+CFLAGS += -DHAVE_FF62532000562275_PROBE
+endif
+ifeq ($(CONFIG_FF62537000109A40),y)
+CFLAGS += -DHAVE_FF62537000109A40
+endif
+ifeq ($(CONFIG_FF62500000081794),y)
+CFLAGS += -DHAVE_FF62500000081794
+endif
+ifeq ($(CONFIG_SMART_LIGHTPOLE),y)
+CFLAGS += -DHAVE_SMART_LIGHTPOLE
+endif
+ifeq ($(CONFIG_STATCHECK),y)
+CFLAGS += -DHAVE_STATCHECK
+OBJS+=$(TOP)/remote_manager/statcheck/rate.o
+endif
+
+ifeq ($(CONFIG_TOWER_UI),y)
+CFLAGS += -DHAVE_TOWER_UI
+OBJS+=$(TOP)/tower/tower_dioctrl.o
+OBJS+=$(TOP)/tower/tower_planed_task.o
+endif
+ifeq ($(CONFIG_FF62544002080BBC),y)
+CFLAGS += -DHAVE_FF62544002080BBC
+endif
+ifeq ($(CONFIG_PASSWD_SHA512),y)
+CFLAGS += -DHAVE_PASSWD_SHA512
+endif
+ifeq ($(CONFIG_ModbusTcpMaster),y)
+CFLAGS += -DHAVE_ModbusTcpMaster
+ifeq ($(CONFIG_ModbusTcpMaster_PLC),y)
+CFLAGS += -DHAVE_ModbusTcpMaster_PLC
+endif
+ifeq ($(CONFIG_XinJiangKaShi),y)
+CFLAGS += -DHAVE_XinJiangKaShi
+endif
+endif
+ifeq ($(CONFIG_FORCE_FDD),y)
+CFLAGS += -DHAVE_FORCE_FDD
+endif
+ifeq ($(CONFIG_JiangSu),y)
+CFLAGS += -DHAVE_JiangSu
+endif
+ifeq ($(CONFIG_FF82100000087119),y)
+CFLAGS += -DHAVE_FF82100000087119
+endif
+ifeq ($(CONFIG_FF62532000163E30),y)
+CFLAGS += -DHAVE_FF62532000163E30
+ifeq ($(CONFIG_FF62532000163E30_DUALSIM),y)
+CFLAGS += -DHAVE_FF62532000163E30_DUALSIM
+endif
+endif
+ifeq ($(CONFIG_SMTP_ALARM),y)
+CFLAGS += -DHAVE_SMTP_ALARM
+endif
+ifeq ($(CONFIG_FF62571000198E4D),y)
+CFLAGS += -DHAVE_FF62571000198E4D
+endif
+ifeq ($(CONFIG_FF91100000011F44),y)
+CFLAGS += -DHAVE_FF91100000011F44
+endif
+ifeq ($(CONFIG_FF76300000095AB2),y)
+CFLAGS += -DHAVE_FF76300000095AB2
+endif
+ifeq ($(CONFIG_SMTP_FF76300000095AB2),y)
+CFLAGS += -DHAVE_SMTP_FF76300000095AB2
+endif
+ifeq ($(CONFIG_FF625220001233A4),y)
+CFLAGS += -DHAVE_FF625220001233A4
+endif
+ifeq ($(CONFIG_WIFIDOG_URLFILTER),y)
+CFLAGS += -DHAVE_WIFIDOG_URLFILTER
+endif
+ifeq ($(CONFIG_PRIORITY_BKUP),y)
+CFLAGS += -DHAVE_PRIORITY_BKUP
+endif
+ifeq ($(CONFIG_FF62552000161408),y)
+CFLAGS += -DHAVE_FF62552000161408
+endif
+ifeq ($(CONFIG_FF3720200404JUW6),y)
+CFLAGS += -DHAVE_FF62552000161408
+endif
+ifeq ($(CONFIG_FF62544000314B91),y)
+CFLAGS += -DHAVE_FF62544000314B91
+endif
+ifeq ($(CONFIG_FS_LIB_TEST),y)
+CFLAGS += -DHAVE_FS_LIB_TEST
+endif
+ifeq ($(CONFIG_FF62511000882C47),y)
+CFLAGS += -DHAVE_FF62511000882C47
+endif
+ifeq ($(CONFIG_FF62561000191E2A),y)
+CFLAGS += -DHAVE_FF62561000191E2A
+endif
+ifeq ($(CONFIG_FF625330001098BF),y)
+CFLAGS += -DHAVE_FF625330001098BF
+endif
+ifeq ($(CONFIG_SMS_TELEMRTRI),y)
+CFLAGS += -DHAVE_SMS_TELEMRTRI
+endif
+ifeq ($(CONFIG_FLOW_THRESHOLD),y)
+CFLAGS += -DHAVE_FLOW_THRESHOLD
+endif
+ifeq ($(CONFIG_FF5520200421E8IZ),y)
+CFLAGS += -DHAVE_FF5520200421E8IZ
+endif
+ifeq ($(CONFIG_CSQ_SWITCH_BAND),y)
+CFLAGS += -DHAVE_CSQ_SWITCH_BAND
+endif
+ifeq ($(CONFIG_FF79100000045C8A),y)
+CFLAGS += -DHAVE_FF79100000045C8A
+endif
+ifeq ($(CONFIG_FF62544000357BAC_2),y)
+CFLAGS += -DHAVE_FF62544000357BAC_2
+endif
+ifeq ($(CONFIG_FF625330001987E3),y)
+CFLAGS += -DHAVE_FF625330001987E3
+endif
+ifeq ($(CONFIG_L2TP_V3),y)
+CFLAGS += -DHAVE_L2TP_V3
+endif
+#ifeq ($(CONFIG_ME909_PRIVATE_NET),y)
+#CFLAGS += -DHAVE_ME909_PRIVATE_NET
+#endif
+ifeq ($(CONFIG_FF62531000195555),y)
+CFLAGS += -DHAVE_FF62531000195555
+endif
+ifeq ($(CONFIG_LIBSSH2),y)
+CFLAGS += -DHAVE_LIBSSH2
+endif
+ifeq ($(CONFIG_FF6254400031142C),y)
+CFLAGS += -DHAVE_FF6254400031142C
+endif
+ifeq ($(CONFIG_CHECK_STRONGSWAN),y)
+CFLAGS += -DHAVE_CHECK_STRONGSWAN
+endif
+ifeq ($(CONFIG_FF8100000002031B),y)
+CFLAGS += -DHAVE_FF8100000002031B
+endif
+ifeq ($(CONFIG_QCA9531_NOMODEL),y)
+CFLAGS += -DHAVE_QCA9531_NOMODEL
+endif
+ifeq ($(CONFIG_FF78400000025083_LORA),y)
+CFLAGS += -DHAVE_FF78400000025083_LORA
+endif
+ifeq ($(CONFIG_FF78400000011F5A),y)
+CFLAGS += -DHAVE_FF78400000011F5A
+endif
+ifeq ($(CONFIG_FF74400000088073),y)
+CFLAGS += -DHAVE_FF74400000088073
+endif
+ifeq ($(CONFIG_FF3320220516WJ5Q),y)
+CFLAGS += -DHAVE_FF3320220516WJ5Q
+endif
+ifeq ($(CONFIG_FF4920210701N8EG),y)
+CFLAGS += -DHAVE_FF4920210701N8EG
+endif
+ifeq ($(CONFIG_FF71100000005201), y)
+CFLAGS += -DHAVE_FF71100000005201
+endif
+ifeq ($(CONFIG_FF6253100108514E), y)
+CFLAGS += -DHAVE_FF6253100108514E
+CFLAGS += -DHAVE_FF62511000191349
+endif
+ifeq ($(CONFIG_FF73800000096F94),y)
+CFLAGS += -DHAVE_FF73800000096F94
+endif
+ifeq ($(CONFIG_IPIP), y)
+CFLAGS += -DHAVE_IPIP
+endif
+ifeq ($(CONFIG_VXLAN),y)
+CFLAGS += -DHAVE_VXLAN
+endif
+
+ifeq ($(CONFIG_FF62511000887849),y)
+CFLAGS += -DHAVE_FF62511000887849
+endif
+
+CFLAGS += $(COMMON_CFLAGS)
+ifeq ($(CONFIG_GCC54),y)
+CFLAGS += -DHAVE_GCC54
+endif
+ifeq ($(CONFIG_MQTT_CGY), y)
+CFLAGS += -DHAVE_MQTT_CGY
+endif
+ifeq ($(CONFIG_FRP_CONFIG),y)
+CFLAGS += -DHAVE_FRP_CONFIG
+endif
+ifeq ($(CONFIG_FF7520211207A6JD_ADDC),y)
+LDFLAGS += -L$(TOP)/curl/lib/.libs -lcurl -L$(TOP)/$(OPENSSL_PATH_DDWRT) -lcrypto  -lssl -L$(TOP)/c-ares/.libs -lcares
+CFLAGS += -I$(TOP)/curl/include -I$(TOP)/$(OPENSSL_PATH_DDWRT)/include -I$(TOP)/c-ares
+CFLAGS += -DHAVE_FF7520211207A6JD_ADDC
+endif
+ifeq ($(CONFIG_FF625110008861C1),y)
+CFLAGS += -DHAVE_FF625110008861C1
+endif
+ifeq ($(CONFIG_FF3820200404SQQ4_IPQ4019),y)
+CFLAGS += -DHAVE_FF3820200404SQQ4_IPQ4019
+endif
+ifeq ($(CONFIG_FF62535000636835),y)
+CFLAGS += -DHAVE_FF62535000636835
+endif
+ifeq ($(CONFIG_SSH_UPGRADE),y)
+CFLAGS += -DHAVE_SSH_UPGRADE
+endif
+ifeq ($(CONFIG_OPKG),y)
+CFLAGS += -DHAVE_OPKG
+endif
+ifeq ($(CONFIG_FF62511000886142),y)
+CFLAGS += -DHAVE_FF62511000886142
+endif
+ifeq ($(CONFIG_KpOnline_Reboot),y)
+CFLAGS += -DHAVE_KpOnline_Reboot
+endif
+
+ifeq ($(CONFIG_ZTE_FOTA),y)
+CFLAGS += -DHAVE_ZTE_FOTA
+endif
+vpath %.c $(TOP)/shared $(SRCBASE)/rts/src
+
+all: rc
+CLEAN-TARGET:=wland process_monitor resetbutton gpiowatcher  init check_ps nvram  ledtool wpswatcher radio_timer hotplug listen  ttraff check_embed_html check_ipsec_state regtelnet static_route_domain extend extend_custom planet_lite ddns_check collection_dbm l2tpv3_start wifiManage check_nvram restoretool logininfo check_openvpn_state DiagSaver.out nvram_file_out ipsec_loopback reconnect_apn1 tail2 mtk7622_custom lanlinkdetect processHold poecontrol mt7622_wdt http_upload_jpg ota_update
+ifeq ($(CONFIG_FF3820200404SQQ4_IPQ4019),y)
+CLEAN-TARGET+= wep_generate status_monitor
+endif
+
+
+ifeq ($(CONFIG_VPN_PING_CHECK),y)
+CLEAN-TARGET+= vpn_ping_check ipsec_ping_check gretap_ping_check
+endif
+
+clean:
+	rm -f *.o rc
+	rm -f *.c~
+	rm -f $(CLEAN-TARGET)
+
+install: 
+	$(STRIP) rc
+	install -d $(INSTALLDIR)/usr/sbin
+	install -d $(INSTALLDIR)/sbin
+	install rc $(INSTALLDIR)/sbin	
+	install -d $(INSTALLDIR)/usr/lib
+	install ttraff $(INSTALLDIR)/sbin	
+	install wland $(INSTALLDIR)/sbin	
+	install process_monitor $(INSTALLDIR)/sbin	
+	install resetbutton $(INSTALLDIR)/sbin	
+	install -m 0755 $(TOP)/newopenssl/libssl.so.1.0.0 $(INSTALLDIR)/usr/lib
+	install -m 0755 $(TOP)/newopenssl/libcrypto.so.1.0.0 $(INSTALLDIR)/usr/lib
+	install -m 0755 $(TOP)/newopenssl-1.1.2/libssl.so.1.1 $(INSTALLDIR)/usr/lib
+	install -m 0755 $(TOP)/newopenssl-1.1.2/libcrypto.so.1.1 $(INSTALLDIR)/usr/lib
+ifeq ($(CONFIG_GPIOWATCHER),y)
+	install gpiowatcher $(INSTALLDIR)/sbin	
+endif
+ifeq ($(CONFIG_FF1020231101OY99),y)
+	install -d $(INSTALLDIR)/usr/lib
+	install -m 0755 $(TOP)/gpsd-3.9/gpsd $(INSTALLDIR)/usr/sbin
+	install -m 0755 $(TOP)/gpsd-3.9/cgps $(INSTALLDIR)/usr/sbin
+	install -m 0755 $(TOP)/gpsd-3.9/gpsmon $(INSTALLDIR)/usr/sbin
+	install -m 0755 $(TOP)/gpsd-3.9/libgpsd.so.21 $(INSTALLDIR)/usr/lib
+	install -m 0755 $(TOP)/gpsd-3.9/libgps.so.20 $(INSTALLDIR)/usr/lib
+	install -m 0755 $(TOP)/gpsd-3.9/libncurses.so.6 $(INSTALLDIR)/usr/lib
+endif
+	install init $(INSTALLDIR)/sbin	
+	install check_ps $(INSTALLDIR)/sbin	
+	install nvram $(INSTALLDIR)/usr/sbin	
+	install ledtool $(INSTALLDIR)/sbin	
+ifeq ($(CONFIG_FF07202110116E0S),y)
+	install reconnect_apn1 $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_MTK7622),y)
+	install mtk7622_custom $(INSTALLDIR)/sbin
+	install lanlinkdetect $(INSTALLDIR)/sbin
+	install processHold $(INSTALLDIR)/sbin
+	install poecontrol $(INSTALLDIR)/sbin
+	install mt7622_wdt $(INSTALLDIR)/sbin
+	install rz $(INSTALLDIR)/sbin
+	install sz $(INSTALLDIR)/sbin
+	install ddos.sh $(INSTALLDIR)/sbin
+	install ota_update $(INSTALLDIR)/sbin
+	install ether_test $(INSTALLDIR)/sbin
+	install modbus_product $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_WPS),y)
+	install wpswatcher $(INSTALLDIR)/sbin	
+endif
+ifeq ($(CONFIG_FF7980000005880C_DUAL_USER),y)
+	install restoretool $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_DiagSaver),y)
+	install DiagSaver.out $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_FF3820200404SQQ4_IPQ4019),y)
+	install wep_generate $(INSTALLDIR)/sbin
+	install status_monitor $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_PLAENT),y)
+	install planet_lite $(INSTALLDIR)/sbin
+	install ddns_check $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_FUSHANG_AD),y)
+	install check_embed_html $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_WICO),y)
+	install static_route_domain $(INSTALLDIR)/sbin
+	install collection_dbm $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_HOST_LINK),y)
+	install check_ipsec_state $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_FF862000000905),y)
+	install check_ipsec_state $(INSTALLDIR)/sbin
+endif
+#	install nvram_file_out $(INSTALLDIR)/sbin
+ifeq ($(CONFIG_FF625110008916F6),y)
+	install ipsec_loopback $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_CHECK_STRONGSWAN),y)
+	install check_ipsec_state $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_FF79100000097691),y)
+	install check_ipsec_state $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_FF625110008861C1),y)
+	install check_ipsec_state $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_SanTelequip),y)
+	install check_openvpn_state $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_OPENVPN_CHECK),y)
+	install check_openvpn_state $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_QUAGGA_TELNETD),y)
+	install regtelnet $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_FF772000000629B4),y)
+	 install http_upload_jpg $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_PTMITRA),y)
+	install extend $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_FF7520211207A6JD_ADDC),y)
+	install extend $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_FF89000000095A86),y)
+	install extend $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_HUAWEI_AUTH),y)
+	install extend $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_FF625220001233A4),y)
+	install extend $(INSTALLDIR)/sbin/extend_flowIP
+endif
+ifeq ($(CONFIG_OneCommerce_FF62500000010E6F),y)
+#	install extend $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_FF76300000095AB2),y)
+	install extend $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_FF79100000045C8A),y)
+	install extend $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_FPING),y)
+	install -m 0755 $(TOP)/fping-4.2/src/fping $(INSTALLDIR)/usr/sbin
+endif
+ifeq ($(CONFIG_FF62537000109A40),y)
+	install -d $(INSTALLDIR)/usr/lib
+	install -m 0755 $(TOP)/smart_gateway/src/mqtt/restful/ifstat $(INSTALLDIR)/usr/sbin
+	install -m 0755 $(TOP)/iftop-1.0pre4/iftop $(INSTALLDIR)/usr/sbin
+endif
+ifeq ($(CONFIG_OPENVPN_YUN),y)
+	install extend_custom $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_VPN_PING_CHECK),y)
+	install vpn_ping_check $(INSTALLDIR)/sbin
+	install ipsec_ping_check $(INSTALLDIR)/sbin
+	install gretap_ping_check $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_FF62511000732A53),y)
+	install restful_http_api $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_FF62544000357BAC_2),y)
+	install -m 0755 $(TOP)/smart_gateway/src/mqtt/restful/ifstat $(INSTALLDIR)/usr/sbin
+	install -m 0755 $(TOP)/system-arp-history/src/ff_devlist $(INSTALLDIR)/usr/sbin
+	install -m 0755 $(TOP)/json-c/.libs/libjson-c.so.2 $(INSTALLDIR)/usr/lib
+endif
+ifeq ($(CONFIG_FF422023030919LK),y)
+	install -d $(INSTALLDIR)/usr/tmp
+	install -m 0755 $(TOP)/frp/frp_0.50.0_linux_mipsle/frpc $(INSTALLDIR)/usr/sbin
+	install -m 0755 $(TOP)/frp/frp_0.50.0_linux_mipsle/frpc.ini $(INSTALLDIR)/usr/tmp
+	install -m 0755 $(TOP)/frp/frp_0.50.0_linux_mipsle/frpc_full.ini $(INSTALLDIR)/usr/tmp
+endif
+ifeq ($(CONFIG_OPENSSL_THREE),y)
+	install -m 0755 $(TOP)/openssl-3.0.0/apps/openssl $(INSTALLDIR)/usr/sbin/
+endif
+ifeq ($(CONFIG_FF8890000008527D),y)
+	install check_nvram $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_L2TP_V3),y)
+	install l2tpv3_start $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_FF62544000426FFA),y)
+	install wifiManage $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_FF62544000664CA0),y)
+	install wifiManage $(INSTALLDIR)/sbin
+endif
+ifeq ($(CONFIG_FF62532000191162_GPS),y)
+	install wifiManage $(INSTALLDIR)/sbin
+endif
+#	install radio_timer $(INSTALLDIR)/sbin
+	#install hotplug $(INSTALLDIR)/sbin
+#	install listen $(INSTALLDIR)/sbin
+	$(STRIP) $(INSTALLDIR)/sbin/rc
+ifneq ($(CONFIG_TW6600),y)
+ifeq ($(CONFIG_DIST),"micro")
+	cd $(INSTALLDIR)/sbin && ln -sf rc brctl
+endif
+endif
+ifeq ($(CONFIG_DIST),"micro-special")
+	cd $(INSTALLDIR)/sbin && ln -sf rc brctl
+endif
+ifeq ($(CONFIG_IPQ4019),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc ipq_test
+	cd $(INSTALLDIR)/sbin && ln -sf rc ipq_wifi
+endif
+	cd $(INSTALLDIR)/sbin && ln -sf rc at_test
+	cd $(INSTALLDIR)/sbin && ln -sf rc erase
+#	cd $(INSTALLDIR)/sbin && ln -sf rc get_wanface
+	cd $(INSTALLDIR)/sbin && ln -sf rc write
+	cd $(INSTALLDIR)/sbin && ln -sf rc restore
+	cd $(INSTALLDIR)/sbin && ln -sf rc event
+	cd $(INSTALLDIR)/sbin && ln -sf rc filter
+	cd $(INSTALLDIR)/sbin && ln -sf rc filtersync
+	cd $(INSTALLDIR)/sbin && ln -sf rc ntpd
+	cd $(INSTALLDIR)/sbin && ln -sf rc getbridge
+	cd $(INSTALLDIR)/sbin && ln -sf rc getmask
+	cd $(INSTALLDIR)/sbin && ln -sf rc getbridgeprio
+	cd $(INSTALLDIR)/sbin && ln -sf rc ipupdated
+	cd $(INSTALLDIR)/sbin && ln -sf rc redial
+	cd $(INSTALLDIR)/sbin && ln -sf rc checksignal
+	cd $(INSTALLDIR)/sbin && ln -sf rc setuserpasswd
+	cd $(INSTALLDIR)/sbin && ln -sf rc hb_connect
+	cd $(INSTALLDIR)/sbin && ln -sf rc hb_disconnect
+	cd $(INSTALLDIR)/sbin && ln -sf rc gpio
+#	cd $(INSTALLDIR)/sbin && ln -sf rc softwarerevision
+	cd $(INSTALLDIR)/sbin && ln -sf rc mtd
+	cd $(INSTALLDIR)/sbin && ln -sf rc beep
+ifeq ($(CONFIG_REGISTER),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc regshell
+endif
+	cd $(INSTALLDIR)/sbin && ln -sf rc supplicant
+	cd $(INSTALLDIR)/sbin && ln -sf rc ddns_success
+	cd $(INSTALLDIR)/sbin && ln -sf rc site_survey
+ifeq ($(CONFIG_WIVIZ),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc run_wiviz
+	cd $(INSTALLDIR)/sbin && ln -sf rc autokill_wiviz
+endif
+ifeq ($(CONFIG_IPSEC_PING),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc ipsecredial
+endif
+ifeq ($(CONFIG_L2TP_PING),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc l2tpredial
+endif
+ifeq ($(CONFIG_FF76300000095AB2),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc ipsecredial
+endif
+ifeq ($(CONFIG_ARP),y)
+	cd $(INSTALLDIR)/sbin && ln -sf /bin/busybox arp
+endif
+	cd $(INSTALLDIR)/sbin && ln -sf rc sendudp
+	cd $(INSTALLDIR)/sbin && ln -sf rc misc	
+	cd $(INSTALLDIR)/sbin && ln -sf rc check_ses_led	
+	cd $(INSTALLDIR)/sbin && ln -sf rc setpasswd
+#	cd $(INSTALLDIR)/sbin && ln -sf rc wland
+ifneq ($(CONFIG_MICRO),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc watchdog
+endif
+	cd $(INSTALLDIR)/sbin && ln -sf rc ff_wdt
+	#cd $(INSTALLDIR)/sbin && ln -sf rc ff_dis_wdt
+	cd $(INSTALLDIR)/sbin && ln -sf rc rtc_tm
+ifeq ($(CONFIG_ADM5120),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc watchdog
+endif
+	cd $(INSTALLDIR)/sbin && ln -sf rc startservice
+	cd $(INSTALLDIR)/sbin && ln -sf rc startservice_f
+	cd $(INSTALLDIR)/sbin && ln -sf rc stopservice
+	cd $(INSTALLDIR)/sbin && ln -sf rc startservices
+	cd $(INSTALLDIR)/sbin && ln -sf rc start_single_service
+	cd $(INSTALLDIR)/sbin && ln -sf rc stopservices
+	cd $(INSTALLDIR)/sbin && ln -sf rc startstop
+	cd $(INSTALLDIR)/sbin && ln -sf rc startstop_f
+	cd $(INSTALLDIR)/sbin && ln -sf rc restart_dns
+#	cd $(INSTALLDIR)/usr/sbin && ln -sf /bin/busybox httpd
+#ifeq ($(CONFIG_BIRD),y)
+#	cd $(INSTALLDIR)/usr/sbin && ln -sf /bin/busybox bird
+#endif
+
+#	cd $(INSTALLDIR)/usr/sbin && ln -sf /bin/busybox dnsmasq
+#	cd $(INSTALLDIR)/usr/sbin && ln -sf /usr/sbin/iptables iptables-restore
+#ifeq ($(CONFIG_UPNP),y)
+#	cd $(INSTALLDIR)/usr/sbin && ln -sf /bin/busybox upnp
+#endif
+#ifeq ($(CONFIG_DDNS),y)
+#	cd $(INSTALLDIR)/usr/sbin && ln -sf /bin/busybox ez-ipupdate
+#endif
+#ifeq ($(CONFIG_PPPD),y)
+#	cd $(INSTALLDIR)/usr/sbin && ln -sf /bin/busybox pppd
+#endif
+ifeq ($(CONFIG_DROPBEAR_SSHD),y)
+	cd $(INSTALLDIR)/usr/sbin && ln -sf /usr/sbin/dropbearmulti dropbearconvert && ln -sf /usr/sbin/dropbearmulti dropbearkey && ln -sf /usr/sbin/dropbearmulti dbclient && ln -sf /usr/sbin/dropbearmulti dropbear
+	mkdir -p $(INSTALLDIR)/usr/bin
+	cd $(INSTALLDIR)/usr/bin && ln -sf /usr/sbin/dropbearmulti ssh && ln -sf /usr/sbin/dropbearmulti scp
+endif
+ifeq ($(CONFIG_PPTPD),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc poptop
+endif
+
+ifeq ($(CONFIG_YUNZONG_PING),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc yunzong_ping
+endif
+
+ifeq ($(CONFIG_MQTT_CGY), y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc zhengbangyun_ping
+	cd $(INSTALLDIR)/sbin && ln -sf rc zhengbangyun_wgetUpgrade
+	cd $(INSTALLDIR)/sbin && ln -sf rc zhengbangyun_wgetRestore
+endif
+	cd $(INSTALLDIR)/sbin && ln -sf rc yunzong_wgetUpgrade
+	cd $(INSTALLDIR)/sbin && ln -sf rc yunzong_wgetRestore
+
+ifeq ($(CONFIG_PHILIPPINES_PING),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc philip_autoping
+	cd $(INSTALLDIR)/sbin && ln -sf rc philip_Tautoping
+	cd $(INSTALLDIR)/sbin && ln -sf rc philip_ping
+	cd $(INSTALLDIR)/sbin && ln -sf rc philip_routers
+endif
+
+ifeq ($(CONFIG_SuZhouQunRui),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc philip_autoping
+endif
+ifeq ($(CONFIG_CSQ_SWITCH_BAND),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc philip_autoping
+endif
+ifeq ($(CONFIG_MULTI_AUTO_PING),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc multi_auto_ping
+endif
+
+ifeq ($(CONFIG_WOL),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc wol
+endif
+
+ifeq ($(CONFIG_JING_WEI_DU),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc sun_rise_set
+endif
+ifeq ($(CONFIG_PCAP_FILE),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc tcpdump2file
+endif
+ifeq ($(CONFIG_RC_D),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc sd_log_mgmt
+endif
+ifeq ($(CONFIG_MQTT_CGY),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc cgy_snmp
+endif
+ifeq ($(CONFIG_FF625310015053EB),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc self_registration
+endif
+ifeq ($(CONFIG_FF62511000882AE7_log),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc check_lan_status
+endif
+ifeq ($(CONFIG_FF62511000187C5F),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc check_lan_status
+endif
+ifeq ($(CONFIG_TOWER_UI),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc didoctrl
+	cd $(INSTALLDIR)/sbin && ln -sf rc planned_task
+endif
+ifeq ($(CONFIG_STATCHECK),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc wan_rate
+endif
+ifeq ($(CONFIG_SENVI),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc lan_dev_check
+endif
+
+ifeq ($(CONFIG_SWITCH_WIFI),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc wifi_scan
+endif
+
+ifeq ($(CONFIG_IPIP),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc ipip_ping
+endif
+ifeq ($(CONFIG_FF9520220310OBYW),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc online_keep_ping
+endif
+ifeq ($(CONFIG_FF02202109286),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc plc_ping_main
+endif
+ifeq ($(CONFIG_PING_REBOOT),y)
+	cd $(INSTALLDIR)/sbin && ln -sf rc check_ping_reboot
+endif
+#ifeq ($(CONFIG_DDLAN),y)
+#	cp check.sh $(INSTALLDIR)/sbin
+#endif
+
+
+
+rc: $(OBJS)
+
+ifeq ($(CONFIG_LIBPREALLOC),y)
+	$(CC) $(CFLAGS)  -o rc $^ $(TOP)/libprealloc/libprealloc.a $(LDFLAGS) -lwireless
+else
+	$(CC) $(CFLAGS) -o rc $^ $(LDFLAGS) -lwireless
+endif
+
+ifeq ($(CONFIG_MADWIFI),y)
+	$(CC) $(CFLAGS) -o roaming_daemon roaming_daemon.c $(LDFLAGS) ../wireless-tools/libiw.so.29 
+endif
+	$(CC) $(CFLAGS) -o ttraff ttraff.c $(LDFLAGS)
+	echo =====================================================
+	$(CC) $(CFLAGS) -o wland wland.c $(LDFLAGS) -lwireless
+	$(CC) $(CFLAGS) -o process_monitor process_monitor.c ntp.c $(LDFLAGS)
+	$(CC) $(CFLAGS) -o resetbutton resetbutton.c $(LDFLAGS) -lwireless
+	$(CC) $(CFLAGS) -o gpiowatcher gpiowatcher.c $(LDFLAGS)
+ifeq ($(CONFIG_FF62537000109A40),y)
+	$(CC) $(CFLAGS) $(INITCFLAGS) -L$(TOP)/libutils -L$(TOP)/nvram -I$(LINUXDIR) -L$(INSTALLDIR)/nvram/usr/lib -o init init.c $(TOP)/dialte/at_cmd_log.o -lnvram -lutils -lcrypt
+else ifeq ($(CONFIG_OUT_HISTORY_LOG),y)
+	$(CC) $(CFLAGS) $(INITCFLAGS) -L$(TOP)/libutils -L$(TOP)/nvram -I$(LINUXDIR) -L$(INSTALLDIR)/nvram/usr/lib -o init init.c -lnvram -lutils -lcrypt -L$(TOP)/log -llog
+else
+	$(CC) $(CFLAGS) $(INITCFLAGS) -L$(TOP)/libutils -L$(TOP)/nvram -I$(LINUXDIR) -L$(INSTALLDIR)/nvram/usr/lib -o init init.c -lnvram -lutils -lcrypt
+endif
+	$(CC) $(CFLAGS) -o check_ps check_ps.c $(LDFLAGS)
+	$(CC) $(CFLAGS) -o nvram nvram.c -L../nvram -lnvram  -L$(TOP)/libutils -lutils -lcrypt $(LDFLAGS) -g
+	$(CC) $(CFLAGS) -o ledtool ledtool.c $(LDFLAGS)
+ifeq ($(CONFIG_FF07202110116E0S),y)
+	$(CC) $(CFLAGS) -o reconnect_apn1 reconnect_apn1.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_MTK7622),y)
+	$(CC) $(CFLAGS) -o mtk7622_custom mtk7622_custom.c $(LDFLAGS)
+	$(CC) $(CFLAGS) -o lanlinkdetect lanlinkdetect.c $(LDFLAGS)
+	$(CC) $(CFLAGS) -o processHold processHold.c $(LDFLAGS)
+	$(CC) $(CFLAGS) -o poecontrol poecontrol.c $(LDFLAGS)
+	$(CC) $(CFLAGS) -o mt7622_wdt mt7622_wdt.c $(LDFLAGS)
+	$(CC) $(CFLAGS) -o ota_update ota_update.c $(LDFLAGS)
+	$(CC) $(CFLAGS) -o ether_test ether_test.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_WPS),y)
+	$(CC) $(CFLAGS) -o wpswatcher wpswatcher.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_FF7980000005880C_DUAL_USER),y)
+	$(CC) $(CFLAGS) -o restoretool restoretool.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_DiagSaver),y)
+	$(CC) $(CFLAGS) -o DiagSaver.out DiagSaver.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_FF3820200404SQQ4_IPQ4019),y)
+	$(CC) $(CFLAGS) -o wep_generate wep_generate.c $(LDFLAGS)
+	$(CC) $(CFLAGS) -o status_monitor status_monitor.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_PLAENT),y)
+	$(CC) $(CFLAGS) -o planet_lite planet_lite.c $(LDFLAGS)
+	$(CC) $(CFLAGS) -o ddns_check ddns_check.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_FUSHANG_AD),y)
+	$(CC) $(CFLAGS) -o check_embed_html check_embed_html.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_WICO),y)
+	$(CC) $(CFLAGS) -o static_route_domain static_route_domain.c $(LDFLAGS)
+	$(CC) $(CFLAGS) -o collection_dbm collection_dbm.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_HOST_LINK),y)
+	$(CC) $(CFLAGS) -o check_ipsec_state check_ipsec_state.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_FF862000000905),y)
+	$(CC) $(CFLAGS) -o check_ipsec_state check_ipsec_state.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_CHECK_STRONGSWAN),y)
+	$(CC) $(CFLAGS) -o check_ipsec_state check_ipsec_state.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_FF79100000097691),y)
+	$(CC) $(CFLAGS) -o check_ipsec_state check_ipsec_state.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_FF625110008861C1),y)
+	$(CC) $(CFLAGS) -o check_ipsec_state check_ipsec_state.c $(LDFLAGS)
+endif
+#	$(CC) $(CFLAGS) -o nvram_file_out nvram_file_out.c $(LDFLAGS)
+ifeq ($(CONFIG_FF625110008916F6),y)
+	$(CC) $(CFLAGS) -o ipsec_loopback ipsec_loopback.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_SanTelequip),y)
+	$(CC) $(CFLAGS) -o check_openvpn_state check_openvpn_state.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_OPENVPN_CHECK),y)
+	$(CC) $(CFLAGS) -o check_openvpn_state check_openvpn_state.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_QUAGGA_TELNETD),y)
+	$(CC) $(CFLAGS) -o regtelnet regtelnet.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_FF772000000629B4),y)
+	$(CC) $(CFLAGS) -o http_upload_jpg http_upload_jpg.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_PTMITRA),y)
+	$(CC) $(CFLAGS) -o extend extend.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_FF7520211207A6JD_ADDC),y)
+	$(CC) $(CFLAGS) -o extend extend.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_FF89000000095A86),y)
+	$(CC) $(CFLAGS) -o extend extend.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_HUAWEI_AUTH),y)
+	$(CC) $(CFLAGS) -o extend extend.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_OneCommerce_FF62500000010E6F),y)
+#	$(CC) $(CFLAGS) -o extend extend.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_FF625220001233A4),y)
+	$(CC) $(CFLAGS) -o extend extend.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_FF76300000095AB2),y)
+	$(CC) $(CFLAGS) -o extend extend.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_FF79100000045C8A),y)
+	$(CC) $(CFLAGS) -o extend extend.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_OPENVPN_YUN),y)
+	$(CC) $(CFLAGS) -o extend_custom extend_custom.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_VPN_PING_CHECK),y)
+	$(CC) $(CFLAGS) -o vpn_ping_check vpn_ping_check.c $(LDFLAGS)
+	$(CC) $(CFLAGS) -o ipsec_ping_check ipsec_ping_check.c $(LDFLAGS)
+	$(CC) $(CFLAGS) -o gretap_ping_check gretap_ping_check.c $(LDFLAGS)
+endif
+
+ifeq ($(CONFIG_FF62511000732A53),y)
+	$(CC) $(CFLAGS) -o restful_http_api restful_http_api.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_FF8890000008527D),y)
+	$(CC) $(CFLAGS) -o check_nvram check_nvram.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_L2TP_V3),y)
+	$(CC) $(CFLAGS) -o l2tpv3_start l2tpv3_start.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_FF62544000426FFA),y)
+	$(CC) $(CFLAGS) -o wifiManage wifiManage.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_FF62544000664CA0),y)
+	$(CC) $(CFLAGS) -o wifiManage wifiManage.c $(LDFLAGS)
+endif
+ifeq ($(CONFIG_FF62532000191162_GPS),y)
+	$(CC) $(CFLAGS) -o wifiManage wifiManage.c $(LDFLAGS)
+endif
+#	$(CC) $(CFLAGS) -o radio_timer radio_timer.c $(LDFLAGS)
+	#$(CC) $(CFLAGS) -o hotplug hotplug.c $(LDFLAGS)
+#	$(CC) $(CFLAGS) -o listen listen.c $(LDFLAGS) -I$(LINUXDIR)/include
+$(OBJS): $(CY_DEPS)
+.PHONY:rc

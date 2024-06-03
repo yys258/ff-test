@@ -1,0 +1,38 @@
+#!/bin/sh
+
+#echo ipsecstate_check >> /tmp/pkt.log
+#date >> /tmp/pkt.log
+
+ipsec_iface=$(ifconfig | grep ipsec| cut -d' ' -f1 | awk '{print $0}')
+#echo $ipsec_iface >> /tmp/pkt.log
+[ -n $ipsec_iface ] && {
+#   echo 'set ipsec_iface' >> /tmp/pkt.log
+   nvram set ipsec_iface=$ipsec_iface
+    ipsec_pkt_filter=$(nvram get ipsec_pkt_filter)
+#    echo 'ipsec_pkt_filter=$ipsec_pkt_filter' >> /tmp/pkg.log
+     [ $ipsec_pkt_filter != "1" ] || {
+#         echo "startservice packetfilter" >> /tmp/pkt.log
+         startservice packetfilter
+         nvram set ipsec_pkt_filter=1;
+     }
+}
+
+ping_route=$(ip route | grep 114.114.114.114)
+[ -z $ping_route ] && {
+	wan_if=$(nvram get wan_ifname)
+	wan_ip=$(nvram get wan_ipaddr)
+	[ $wan_if == vlan* ] || {
+		ip route add 114.114.114.114 via $wan_ip dev $wan_if
+	}	
+}
+
+l2tp_en=$(nvram get l2tp_client_enable)
+[ $l2tp_en == 0 ] && {
+	killall _plutorun
+	killall _pluto_adns
+	killall pluto
+	
+	killall l2tpd
+	killall vpn
+	killall xl2tpd
+}

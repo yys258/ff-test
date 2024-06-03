@@ -1,0 +1,14 @@
+#!/bin/sh
+params="$@"
+
+#echo $params
+
+for loop in $params
+do
+
+	echo $loop=$( nvram get $loop)
+
+
+done
+
+

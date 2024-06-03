@@ -1,0 +1,147 @@
+#!/bin/sh
+usbtfinterface=`nvram get usb_storage`
+FTP_DIR=""
+FTP_DIR_JFFS="/jffs"
+PART1=""
+
+for part in a b c d e f g h i j k l m n o p q r s t u v w x y z
+do
+        for index in 1 2 3 4 5 6 7 8 9
+        do
+                if [ -e "/tmp/sd$part$index" ]; then
+			mounted=`mount |grep /tmp/sd$part$index |wc -l`
+			if [ $mounted -ge 1 ];then
+                        	FTP_DIR="/tmp/sd$part$index"
+				PART1="/tmp/sd$part$index"
+                        	break;
+			fi
+                fi
+        done
+        if [ "$FTP_DIR" != "" ]; then
+                break;
+        fi
+done
+
+if [ "$FTP_DIR" = "" ]; then
+	echo -n 1 > /sys/bus/usb/devices/1-1.3/bConfigurationValue;
+	echo -n 1 > /sys/bus/usb/devices/1-1.4/bConfigurationValue;
+	exit 1;
+fi
+
+#if [ "$FTP_DIR" != "/tmp/sda1" ]; then
+#	echo -n 1 > /sys/bus/usb/devices/1-1.3/bConfigurationValue;
+#	echo -n 1 > /sys/bus/usb/devices/1-1.4/bConfigurationValue;
+#	exit 1;
+#fi
+mount -o remount,rw $usbtfinterface
+rm -rf /tmp/sda1/FSCK*.REC;sync
+setFtp()
+{
+        ftpport=`nvram get ftpPort`
+        #maxuser=`nvram get ftpMaxUsers`
+	maxuser=12
+        loginT=`nvram get ftpLoginTimeout`
+        stayT=`nvram get ftpIdleTimeout`
+        stupid-ftpd-common.sh "$ftpport" "$maxuser" "$loginT" "$stayT"
+        #echo "stupid-ftpd-common.sh "$ftpport" "$maxuser" "$loginT" "$stayT""
+        admID=`nvram get ftpadm`
+        admPW=`nvram get ftpadmpw`
+        stupid-ftpd-user.sh "$admID" "$admPW" "$FTP_DIR" 5 A
+        #echo "stupid-ftpd-user.sh "$admID" "$admPW" / 3 A"
+        anonymous=`nvram get ftpAnonymous`
+	writeen=`nvram get ftpAnon_writeen`
+        if [ "$anonymous" = "1" ]; then
+		if [ "$writeen" = "1" ]; then
+                	stupid-ftpd-user.sh anonymous "*" "$FTP_DIR" 0 DU
+               		 #echo "stupid-ftpd-user.sh anonymous "*" /tmp 3 D"
+		else
+			stupid-ftpd-user.sh anonymous "*" "$FTP_DIR" 0 D
+		fi
+        fi
+        if [ -e "$PART1" ]; then
+                for index in 1 2 3 4 5 6 7 8 9 10
+                do
+                        user=`nvram get "ftpUser$index"`
+                        if [ "$user" ]; then
+                                pw=`nvram get "ftpPswd$index"`
+                                max=`nvram get "ftpMaxLogins$index"`
+                                mode=`nvram get "ftpMode$index"`
+				#dir=`nvram get "ftpDir$index"`
+				if [ "$mode" = "" ]; then
+					mode="-"
+				fi
+				if [ "$max" -a "$mode" ]; then
+                                	stupid-ftpd-user.sh "$user" "$pw" "$FTP_DIR" "$max" "$mode"
+				fi
+                                #echo "stupid-ftpd-user.sh "$user" "$pw" "$PART1/$user" "$max" "$mode""
+                        fi
+                done
+        fi
+}
+setFtpJFFS()
+{
+        ftpport=`nvram get JFFSftpPort`
+        #maxuser=`nvram get ftpMaxUsers`
+	maxuser=12
+        loginT=`nvram get ftpLoginTimeout`
+        stayT=`nvram get ftpIdleTimeout`
+        stupid-ftpd-common2.sh "$ftpport" "$maxuser" "$loginT" "$stayT"
+        admID=`nvram get ftpadm`
+        admPW=`nvram get ftpadmpw`
+        stupid-ftpd-user2.sh "$admID" "$admPW" "$FTP_DIR_JFFS" 5 A
+        anonymous=`nvram get ftpAnonymous`
+	writeen=`nvram get ftpAnon_writeen`
+        if [ "$anonymous" = "1" ]; then
+		if [ "$writeen" = "1" ]; then
+                	stupid-ftpd-user2.sh anonymous "*" "$FTP_DIR_JFFS" 0 DU
+               		 #echo "stupid-ftpd-user.sh anonymous "*" /tmp 3 D"
+		else
+			stupid-ftpd-user2.sh anonymous "*" "$FTP_DIR_JFFS" 0 D
+		fi
+        fi
+        if [ -e "$PART1" ]; then
+                for index in 1 2 3 4 5 6 7 8 9 10
+                do
+                        user=`nvram get "ftpUser$index"`
+                        if [ "$user" ]; then
+                                pw=`nvram get "ftpPswd$index"`
+                                max=`nvram get "ftpMaxLogins$index"`
+                                mode=`nvram get "ftpMode$index"`
+				#dir=`nvram get "ftpDir$index"`
+				if [ "$mode" = "" ]; then
+					mode="-"
+				fi
+				if [ "$max" -a "$mode" ]; then
+                                	stupid-ftpd-user2.sh "$user" "$pw" "$FTP_DIR_JFFS" "$max" "$mode"
+				fi
+                        fi
+                done
+        fi
+}
+killall -q stupid-ftpd
+ftpen=`nvram get ftp_en`
+if [ "$ftpen" = "1" ]; then
+        setFtp
+		setFtpJFFS
+	stupid-ftpd
+	stupid-ftpd -f /tmp/stupid-ftpd2.conf 
+fi
+
+lighttpden=`nvram get lighttpd_en`
+if [ "$lighttpden" = "1" ]; then
+	killall -q lighttpd
+	killall -q nginx
+	umount /opt/www
+	umount /opt
+	fuser -k /opt;umount /opt
+	mount -o bind /tmp/sda1/opt /opt
+	mount -o bind /tmp/sda1/file /opt/www
+	#mkdir /var/log/lighttpd
+    #export TMP=$LD_LIBRARY_PATH
+    #export LD_LIBRARY_PATH=/opt/lib:/opt/usr/lib:$TMP
+    #echo "LD_LIBRARY_PATH='/opt/lib:/opt/usr/lib:$TMP'" >>/etc/profile
+	startservice lighttpd
+	#/opt/sbin/lighttpd -m /opt/lib/ -f /opt/etc/lighttpd.conf
+fi
+
+exit 0

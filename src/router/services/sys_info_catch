@@ -1,0 +1,30 @@
+#!/bin/sh
+
+#check memory used rate 
+totalMemory=$(free -m|awk  '{print $2}'|sed -n '2p')
+usedMemory=$(free -m|awk  '{print $3}'|sed -n '3p')
+freeMemory=$(free -m|awk  '{print $4}'|sed -n '3p')
+usedPerMemory=$(awk 'BEGIN{printf "%.0f",('$usedMemory'/'$totalMemory')*100}')
+freePerMemory=$(awk 'BEGIN{printf "%.0f",('$freeMemory'/'$totalMemory')*100}')
+
+#check cpu used rate
+cpuUsed=$(top -n 1 | awk -F '[ %]+' 'NR==2 {print $2}')
+
+echo "totalMemory=$totalMemory"
+echo "usedMemory=$usedMemory"
+echo "freeMemory=$freeMemory"
+echo "usedPerMemory=$usedPerMemory%"
+echo "freePerMemory=$freePerMemory%"
+echo  "usedCPU=$cpuUsed% "
+
+STATUS_DIR="/tmp/app"
+
+mkdir -p $STATUS_DIR
+
+echo "$totalMemory" > $STATUS_DIR/mem_total
+echo "$usedMemory"  > $STATUS_DIR/mem_used
+echo "$freeMemory"	> $STATUS_DIR/mem_free
+echo "$usedPerMemory%"	> $STATUS_DIR/mem_usedper
+echo "$freePerMemory%"	> $STATUS_DIR/mem_freeper
+echo "$cpuUsed% "		> $STATUS_DIR/cpu_usedper
+

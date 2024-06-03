@@ -1,0 +1,16 @@
+#!/bin/sh
+
+idu_y=$(date "+%Y")
+
+if [ $idu_y == 1970 ]
+then 
+  idu_time=$(nvram get idu_timestamp)
+  [ $idu_time == "1970" ] || {
+    date -s "$idu_time"
+  }
+  echo "update nvram to systemtime" > /tmp/idu_time
+else
+  idu_time=$(date "+%Y-%m-%d %H:%M:%S")
+  nvram set idu_timestamp="$idu_time"
+  echo "update systemtime to nvram $idu_timestamp" > /tmp/idu_time
+fi

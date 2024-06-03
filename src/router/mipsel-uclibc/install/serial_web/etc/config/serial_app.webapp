@@ -1,0 +1,1943 @@
+<fieldset>
+	<% ifdef_list("FF78500000043BF6 FF78500000043BF6_100", "<!--"); %>
+	<legend><% tran("ser_app.legend"); %></legend>
+	<% ifdef_list("FF78500000043BF6 FF78500000043BF6_100", "-->"); %>
+	<% ifndef("FF78500000043BF6", "<!--"); %>
+	<legend><% tran("ser_app.legend_1"); %></legend>
+	<% ifndef("FF78500000043BF6", "-->"); %>
+	<% ifndef("FF78500000043BF6_100", "<!--"); %>
+	<legend>IO&RELAY</legend>
+	<% ifndef("FF78500000043BF6_100", "-->"); %>
+	<div class="setting">
+		<% ifdef("FF78500000043BF6", "<!--"); %>
+		<div class="label"><% tran("ser_app.enable"); %></div>
+		<% ifdef("FF78500000043BF6", "-->"); %>
+		<% ifndef("FF78500000043BF6", "<!--"); %>
+		<div class="label"><% tran("ser_app.enable_1"); %></div>
+		<% ifndef("FF78500000043BF6", "-->"); %>
+		<input class="spaceradio" type="radio" value="1" name="ser_app_en" <% nvram_checked("ser_app_en","1"); %> onclick="set_ser_en(this,true)" /><% tran("share.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" value="0" name="ser_app_en" <% nvram_checked("ser_app_en","0"); %> onclick="set_ser_en(this,false)" /><% tran("share.disable"); %>
+	</div>
+	<div id="ids_ser_app">
+	
+	<% ifdef("GPS101", "<!--"); %>
+		<div class= "setting">
+			<div class = "label"><% tran("ser_app.baudrate"); %></div>
+			<select name="ser_baudrate1">
+				<script type="text/javascript">
+					//<![CDATA[
+					document.write("<option value=\"1\" <% nvram_selected_js("ser_baudrate1","1"); %> >" + ser_app.baudrate1 + "</option>");
+					document.write("<option value=\"2\" <% nvram_selected_js("ser_baudrate1","2"); %> >" + ser_app.baudrate2 + "</option>");
+					document.write("<option value=\"3\" <% nvram_selected_js("ser_baudrate1","3"); %> >" + ser_app.baudrate3 + "</option>");
+					document.write("<option value=\"4\" <% nvram_selected_js("ser_baudrate1","4"); %> >" + ser_app.baudrate4 + "</option>");
+					document.write("<option value=\"5\" <% nvram_selected_js("ser_baudrate1","5"); %> >" + ser_app.baudrate5 + "</option>");
+					document.write("<option value=\"6\" <% nvram_selected_js("ser_baudrate1","6"); %> >" + ser_app.baudrate6 + "</option>");
+					document.write("<option value=\"7\" <% nvram_selected_js("ser_baudrate1","7"); %> >" + ser_app.baudrate7 + "</option>");
+					document.write("<option value=\"8\" <% nvram_selected_js("ser_baudrate1","8"); %> >" + ser_app.baudrate8 + "</option>");
+					document.write("<option value=\"9\" <% nvram_selected_js("ser_baudrate1","9"); %> >" + ser_app.baudrate9 + "</option>");
+					document.write("<option value=\"10\" <% nvram_selected_js("ser_baudrate1","10"); %> >" + ser_app.baudrate10 + "</option>");
+					//document.write("<option value=\"11\" <% nvram_selected_js("ser_baudrate1","11"); %> >" + ser_app.baudrate11 + "</option>");
+					//]]>
+					</script>
+			</select>
+		</div>
+		<div class="setting">
+			 <div class = "label"><% tran("ser_app.databit"); %></div>	
+			 <select name="ser_databit1">
+					<script type="text/javascript">
+					//<![CDATA[
+					document.write("<option value=\"1\" <% nvram_selected_js("ser_databit1","1"); %> >" + ser_app.databit8 + "</option>");
+					document.write("<option value=\"2\" <% nvram_selected_js("ser_databit1","2"); %> >" + ser_app.databit7 + "</option>");
+					document.write("<option value=\"3\" <% nvram_selected_js("ser_databit1","3"); %> >" + ser_app.databit6 + "</option>");
+					document.write("<option value=\"4\" <% nvram_selected_js("ser_databit1","4"); %> >" + ser_app.databit5 + "</option>");
+					//]]>
+					</script>
+				</select>
+			</div>
+		<div class="setting">
+                         <div class = "label"><% tran("ser_app.stopbit"); %></div> 
+                         <select name="ser_stopbit1">
+                                <script type="text/javascript">
+                                //<![CDATA[
+                                document.write("<option value=\"1\" <% nvram_selected_js("ser_stopbit1","1"); %> >" + ser_app.stopbit1 + "</option>");
+                                document.write("<option value=\"2\" <% nvram_selected_js("ser_stopbit1","2"); %> >" + ser_app.stopbit2 + "</option>");
+                                //]]>
+                                </script>
+                        </select>
+                </div>
+		<div class="setting">
+                         <div class = "label"><% tran("ser_app.parity"); %></div>
+                         <select name="ser_parity1">
+                                <script type="text/javascript">
+                                //<![CDATA[
+                                document.write("<option value=\"1\" <% nvram_selected_js("ser_parity1","1"); %> >" + ser_app.parity_n + "</option>");
+                                document.write("<option value=\"2\" <% nvram_selected_js("ser_parity1","2"); %> >" + ser_app.parity_o + "</option>");
+								document.write("<option value=\"3\" <% nvram_selected_js("ser_parity1","3"); %> >" + ser_app.parity_e + "</option>");
+                                //]]>
+                                </script>
+                        </select>
+                </div>
+		 <div class="setting">
+                         <div class = "label"><% tran("ser_app.flowcontrol"); %></div>
+                         <select name="ser_flowcontrol1">
+                                <script type="text/javascript">
+                                //<![CDATA[
+                                document.write("<option value=\"1\" <% nvram_selected_js("ser_flowcontrol1","1"); %> >" + ser_app.flowcontrol_n + "</option>");
+                                document.write("<option value=\"2\" <% nvram_selected_js("ser_flowcontrol1","2"); %> >" + ser_app.flowcontrol_h + "</option>");
+                                document.write("<option value=\"3\" <% nvram_selected_js("ser_flowcontrol1","3"); %> >" + ser_app.flowcontrol_s + "</option>");
+                                //]]>
+                                </script>
+                        </select>
+                </div>
+		<% ifdef("GPS101", "-->"); %>
+               <!--
+ 		<div class= "setting" id="id_flame_intv">
+                        <div class = "label"><% tran("ser_app.flame_intv"); %></div>
+			<input name="serchecktime" size="25" maxlength="40" onblur="valid_name(this,ser_app.flame_intv)" value="<% nvram_get("serchecktime"); %>"/>
+		</div>
+		-->
+		<div class="setting">
+			<div class="label"><% tran("ser_app.proto"); %></div>
+			<select name="ser_submodesw" onchange="SelProtoType(this.form.ser_submodesw.selectedIndex,this.form)" >
+				<script type="text/javascript">
+					//<![CDATA[
+
+					<% ifdef("F3927", "/*"); %>
+					document.write("<option value=\"1\" <% nvram_selected_js("ser_submodesw","1"); %> >" + ser_app.udp_dtu + "</option>");
+					<% ifdef("F3927", "*/"); %>
+					document.write("<option value=\"2\" <% nvram_selected_js("ser_submodesw","2"); %> >" + ser_app.pure_udp + "</option>");
+					<% ifdef("F3927", "/*"); %>
+					document.write("<option value=\"3\" <% nvram_selected_js("ser_submodesw","3"); %> >" + ser_app.tcp_dtu + "</option>");
+					<% ifdef("F3927", "*/"); %>
+					document.write("<option value=\"4\" <% nvram_selected_js("ser_submodesw","4"); %> >" + ser_app.pure_tcp + "</option>");
+					document.write("<option value=\"5\" <% nvram_selected_js("ser_submodesw","5"); %> >" + ser_app.tcp_server + "</option>");
+					<% ifdef("F3927", "/*"); %>
+					document.write("<option value=\"6\" <% nvram_selected_js("ser_submodesw","6"); %> >" + ser_app.tcst + "</option>");
+					<% ifdef("F3927", "*/"); %>
+					<% ifdef("F3927", "/*"); %>
+					<% ifdef("Singapore_SnmpModbus", "/*"); %>
+					document.write("<option value=\"7\" <% nvram_selected_js("ser_submodesw","7"); %> >" + ser_app.modbus_tcp + "</option>");
+					<% ifdef("F3927", "*/"); %>
+					<% ifdef("Singapore_SnmpModbus", "*/"); %>
+					<% ifndef("Singapore_SnmpModbus", "/*"); %>
+					document.write("<option value=\"7\" <% nvram_selected_js("ser_submodesw","7"); %> >" + "Modbus RTU" + "</option>");
+					<% ifndef("Singapore_SnmpModbus", "*/"); %>
+					<% ifndef("SER_HTTP", "/*"); %>
+					document.write("<option value=\"10\" <% nvram_selected_js("ser_submodesw","10"); %> >" + ser_app.HTTP + "</option>");
+					<% ifndef("SER_HTTP", "*/"); %>
+
+					<% ifndef("SER_IHDC", "/*"); %>
+					//document.write("<option value=\"8\" <% nvram_selected_js("ser_submodesw","8"); %> >" + ser_app.ihdcudp + "</option>");
+					document.write("<option value=\"8\" <% nvram_selected_js("ser_submodesw","8"); %> >" + "DCUDP" + "</option>");
+					<% ifndef("SER_IHDC", "*/"); %>
+
+					<% ifndef("OVERSEA", "/*"); %>
+					//document.write("<option value=\"9\" <% nvram_selected_js("ser_submodesw","9"); %> >" + ser_app.modbus_dtu + "</option>");
+					//document.write("<option value=\"9\" <% nvram_selected_js("ser_submodesw","9"); %> >" + "Modbus RTU" + "</option>");
+					<% ifndef("OVERSEA", "*/"); %>
+
+					<% ifndef("TJYK_DCTCP", "/*"); %>
+					document.write("<option value=\"11\" <% nvram_selected_js("ser_submodesw","11"); %> >" + "DCTCP" + "</option>");
+					<% ifndef("TJYK_DCTCP", "*/"); %>
+					<% ifndef("FF62537000139403", "/*"); %>
+					document.write("<option value=\"12\" <% nvram_selected_js("ser_submodesw","12"); %> >" + ser_app.udp_server + "</option>");
+					<% ifndef("FF62537000139403", "*/"); %>
+					<% ifndef_list("FF78400000024143_India YG_SMS_CUSTOMIZED", "/*"); %>
+					document.write("<option value=\"13\" <% nvram_selected_js("ser_submodesw","13"); %> >" + "TCP SERVER SMS" + "</option>");
+					<% ifndef_list("FF78400000024143_India YG_SMS_CUSTOMIZED", "*/"); %>
+					<% ifndef("FF88200000087535_tcp_sms", "/*"); %>
+                                        document.write("<option value=\"14\" <% nvram_selected_js("ser_submodesw","13"); %> >" + "telnet_TCP_SMS" + "</option>");
+                    <% ifndef("FF88200000087535_tcp_sms", "*/"); %>
+                    
+					<% ifndef("FF7910000009822A", "/*"); %>
+                                        document.write("<option value=\"13\" <% nvram_selected_js("ser_submodesw","13"); %> >" + "telnet_TCPServer" + "</option>");
+                    <% ifndef("FF7910000009822A", "*/"); %>
+                    
+					<% ifndef_list("FF625440003813BC SER_MQTT_STD", "/*"); %>
+					document.write("<option value=\"13\" <% nvram_selected_js("ser_submodesw","13"); %> >" + "MQTT" + "</option>");
+					<% ifndef_list("FF625440003813BC SER_MQTT_STD", "*/"); %>
+					<% ifndef("FF625440003757B4", "/*"); %>
+					document.write("<option value=\"14\" <% nvram_selected_js("ser_submodesw","14"); %> >" + "modbus TCP+MQTT" + "</option>");
+					<% ifndef("FF625440003757B4", "*/"); %>
+					<% ifndef("F787000000909B3_IEC101104", "/*"); %>
+					document.write("<option value=\"16\" <% nvram_selected_js("ser_submodesw","16"); %> >" + "IEC101->IEC104" + "</option>");
+					<% ifndef("F787000000909B3_IEC101104", "*/"); %>
+					<% ifndef("1042101", "/*"); %>
+					document.write("<option value=\"17\" <% nvram_selected_js("ser_submodesw","17"); %> >" + "IEC104->IEC101" + "</option>");
+					<% ifndef("1042101", "*/"); %>
+					<% ifndef("FF882000000356D0", "/*"); %>
+					document.write("<option value=\"18\" <% nvram_selected_js("ser_submodesw","18"); %> >" + "modbus RTU+MQTT" + "</option>");
+					<% ifndef("FF882000000356D0", "*/"); %>
+					<% ifndef("FF62511000882A4E", "/*"); %>
+					document.write("<option value=\"18\" <% nvram_selected_js("ser_submodesw","18"); %> >" + "Opening/Closing" + "</option>");
+					<% ifndef("FF62511000882A4E", "*/"); %>
+					<% ifndef("FF6251100145016B", "/*"); %>
+					document.write("<option value=\"19\" <% nvram_selected_js("ser_submodesw","19"); %> >" + ser_app.tcp_forword + "</option>");
+					<% ifndef("FF6251100145016B", "*/"); %>
+					<% ifndef("SER_AT", "/*"); %>
+					document.write("<option value=\"13\" <% nvram_selected_js("ser_submodesw","13"); %> >" + "AT" + "</option>");
+					<% ifndef("SER_AT", "*/"); %>
+					//]]>
+				</script>
+			</select>
+		</div>
+<% ifndef("FF0220220922DZ16", "<!--"); %>
+	<div class= "setting" id="id_command_rec_en">
+	<div class="label">Instruction recognition</div>
+		<input class="spaceradio" type="radio" value="1" name="command_rec_en" <% nvram_checked("command_rec_en","1"); %> " /><% tran("share.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" value="0" name="command_rec_en" <% nvram_checked("command_rec_en","0"); %> " /><% tran("share.disable"); %>
+	</div>
+<% ifndef("FF0220220922DZ16", "-->"); %>
+
+<% ifndef("FF62544002080BBC", "<!--"); %>
+		<div class= "setting" id="id_main_ip">
+                        <div class = "label"><% tran("ser_app.server_maddr"); %></div>
+			<input name="mlora_remoteip" size="25" maxlength="81" value="<% nvram_get("mlora_remoteip");%>"/>
+		</div>
+		
+		<div class="setting" id="id_main_port">
+			<div class="label"><% tran("ser_app.server_mport"); %></div>
+			<input name="mlora_remoteport" size="8" maxlength="5" value="<% nvram_get("mlora_remoteport");%>"/>
+		</div>
+		<div class= "setting" id="id_sub_ip">
+                        <div class = "label"><% tran("ser_app.server_saddr"); %></div>
+			<input name="slora_remoteip" size="25" maxlength="81" value="<% nvram_get("slora_remoteip");%>"/>
+		</div>
+		
+		<div class="setting" id="id_sub_port">
+			<div class="label"><% tran("ser_app.server_sport"); %></div>
+			<input name="slora_remoteport" size="8" maxlength="5" value="<% nvram_get("slora_remoteport");%>"/>
+		</div>
+<% ifndef("FF62544002080BBC", "-->"); %>
+		<div class= "setting" id="id_ip">
+                        <div class = "label"><% tran("ser_app.server_addr"); %></div>
+			<input name="ser_remoteip" size="25" maxlength="40" onblur="valid_ip_domain(this,ser_app.server_addr)" value="<% nvram_get("ser_remoteip"); %>"/>
+		</div>
+		
+		<div class="setting" id="id_port">
+			<div class="label"><% tran("ser_app.server_port"); %></div>
+			<input name="ser_remoteport" size="8" maxlength="5" onblur="valid_range(this,0,65535,ser_app.server_port) " value="<% nvram_get("ser_remoteport"); %>"/>
+		</div>
+		
+		<% ifndef_list("FF3120210329RC00_F FF2320220124GCMV", "<!--"); %>
+                <div class="setting" id="id_local_port">
+                        <div class="label"><% tran("ser_app.local_port"); %></div>
+                        <input name="ser_Local_port" size="8" maxlength="5" onblur="valid_range(this,0,65535,ser_app.local_port) " value="<% nvram_get("ser_Local_port"); %>"/>
+
+                </div>
+                <% ifndef_list("FF3120210329RC00_F FF2320220124GCMV", "-->"); %>	
+	
+		<% ifndef_list("FF6253700033620B FF62532000112A25", "<!--"); %>
+		<div id="id2_ip">
+		<div class= "setting">
+			<div class = "label"><% tran("ser_app.server_addr"); %> 2</div>
+			<input name="ser_remoteip2" size="25" maxlength="40" onblur="valid_name(this,ser_app.server_addr)" value="<% nvram_get("ser_remoteip2"); %>"/>
+		</div>
+		
+		<div class="setting">
+			<div class="label"><% tran("ser_app.server_port"); %> 2</div>
+			<input name="ser_remoteport2" size="8" maxlength="5" onblur="valid_range(this,0,65535,ser_app.server_port) " value="<% nvram_get("ser_remoteport2"); %>"/>
+		</div>
+		<div class="setting">
+			 <div class = "label"><% tran("ser_app.connstrategy"); %></div> 
+			 <select name="connstrategy" >
+					<script type="text/javascript">
+					//<![CDATA[
+					document.write("<option value=\"1\" <% nvram_selected_js("connstrategy","1"); %> >" + ser_app.PollMode + "</option>");
+					document.write("<option value=\"2\" <% nvram_selected_js("connstrategy","2"); %> >" + ser_app.ConcurrentMode + "</option>");
+					//]]>
+					</script>
+			</select>
+		</div>
+		</div>
+		<% ifndef_list("FF6253700033620B FF62532000112A25", "-->"); %>
+		
+		<div id="id_mqtt">
+			<% ifndef_list("FF625440003813BC FF625440003757B4 FF882000000356D0 SER_MQTT_STD", "<!--"); %>
+	    	<div class="setting">
+				<div class="label"><% tran("lora_app.pswd_en"); %></div>
+				<input class="spaceradio" type="radio" value="1" name="pswd_en" <% nvram_checked("pswd_en","1"); %> onclick="show_layer_ext(this, 'id_pswd_en', true)" /><% tran("share.enable"); %>&nbsp;
+				<input class="spaceradio" type="radio" value="0" name="pswd_en" <% nvram_checked("pswd_en","0"); %> onclick="show_layer_ext(this, 'id_pswd_en', false)" /><% tran("share.disable"); %>
+			</div>
+			<div id="id_pswd_en">
+		       <div class= "setting" id="id_username">
+					<div class = "label"><% tran("lora_app.mqtt_username"); %></div>
+					<input name="mqtt_username" size="25" maxlength="40" value="<% nvram_get("mqtt_username");%>"/>
+				</div>
+		       <div class= "setting" id="id_pswd">
+					<div class = "label"><% tran("lora_app.mqtt_pswd"); %></div>
+					<input name="mqtt_pswd" size="25" maxlength="40" value="<% nvram_get("mqtt_pswd");%>"/>
+				</div>
+			</div>
+
+			<div class="setting" id="id_clientid">
+				<div class="label">Clientid</div>
+				<input name="mqtt_clientid" size="25" maxlength="40" value="<% nvram_get("mqtt_clientid");%>"/>
+			</div>
+
+			<div class="setting">
+				<div class="label">Qos</div> 
+				<select name="mqtt_qos">
+					<script type="text/javascript">
+						//<![CDATA[
+						document.write("<option value=\"0\" <% nvram_selected_js("mqtt_qos","0"); %> >" + "0" + "</option>");
+						document.write("<option value=\"1\" <% nvram_selected_js("mqtt_qos","1"); %> >" + "1" + "</option>");
+						document.write("<option value=\"2\" <% nvram_selected_js("mqtt_qos","2"); %> >" + "2" + "</option>");
+						//]]>
+					</script>
+				</select>
+			</div>
+          
+			<div class= "setting" id="id_publish">
+				<div class="label">Publish Topic</div>
+				<input name="mqtt_pubtopic" size="25" maxlength="40" value="<% nvram_get("mqtt_pubtopic");%>"/>
+			</div>
+			<div class= "setting" id="id_publish">
+				<div class="label">Subscribe Topic</div>
+				<input name="mqtt_subtopic" size="25" maxlength="40" value="<% nvram_get("mqtt_subtopic");%>"/>
+			</div>
+			<% ifndef_list("FF625440003813BC FF625440003757B4 FF882000000356D0 SER_MQTT_STD", "-->"); %>
+			
+			<% ifndef_list("FF882000000356D0", "<!--"); %>
+			<div class= "setting">
+				<div class="label">Name</div>
+				<input name="manufacturer_name" size="25" maxlength="255" value="<% nvram_get("manufacturer_name");%>"/>
+			</div>
+			<div class= "setting">
+				<div class="label">Location</div>
+				<input name="device_location" size="25" maxlength="255" value="<% nvram_get("device_location");%>"/>
+			</div>
+			<div class= "setting">
+				<div class="label">Device Name</div>
+				<input name="device_name" size="25" maxlength="255" value="<% nvram_get("device_name");%>"/>
+			</div>
+			<% ifndef_list("FF882000000356D0", "-->"); %>
+			
+			<% ifndef_list("FF625440003813BC", "<!--"); %>
+			<div class= "setting">
+				<div class="label"><% tran("ser_app.mqtt_intv"); %></div>
+				<input name="mqttInterval" size="8" maxlength="5" value="<% nvram_get("mqttInterval"); %>"/>
+			</div>
+			<% ifndef_list("FF625440003813BC", "-->"); %>
+			
+			<% ifndef_list("FF625440003757B4", "<!--"); %>
+			<div class= "setting">
+				<div class="label">SenderId</div>
+				<input name="mqtt_SenderId" size="25" maxlength="255" value="<% nvram_get("mqtt_SenderId");%>"/>
+			</div>
+			<div class= "setting">
+				<div class="label">SensorId</div>
+				<input name="mqtt_SensorId" size="25" maxlength="255" value="<% nvram_get("mqtt_SensorId");%>"/>
+			</div>
+			<div class= "setting">
+				<div class="label">Resourcepath</div>
+				<input name="mqtt_Resourcepath" size="25" maxlength="255" value="<% nvram_get("mqtt_Resourcepath");%>"/>
+			</div>
+			<div class= "setting">
+				<div class="label">EventId</div>
+				<input name="mqtt_EventId" size="25" maxlength="255" value="<% nvram_get("mqtt_EventId");%>"/>
+			</div>
+			<div class= "setting">
+				<div class="label">EventType</div>
+				<input name="mqtt_EventType" size="25" maxlength="255" value="<% nvram_get("mqtt_EventType");%>"/>
+			</div>
+			<div class="setting">
+				<div class="label"><% tran("ser_app.usemqttenc"); %></div>
+				<input class="spaceradio" type="radio" value="1" name="mqtt_enc" <% nvram_checked("mqtt_enc","1"); %> onclick="mqtt_tls_enable(this, true)" /><% tran("share.enable"); %>&nbsp;
+				<input class="spaceradio" type="radio" value="0" name="mqtt_enc" <% nvram_checked("mqtt_enc","0"); %> onclick="mqtt_tls_enable(this, false)" /><% tran("share.disable"); %>
+			</div>
+			<div id="id_mqtt_tls">
+				<div class="setting">
+					 <div class = "label"><% tran("ser_app.sslmode"); %></div> 
+					 <select name="sslmode" onchange="sslmode_change(this.form.sslmode.selectedIndex,this.form)">
+							<script type="text/javascript">
+							//<![CDATA[
+							document.write("<option value=\"1\" <% nvram_selected_js("sslmode","1"); %> >" + ser_app.sslmode1 + "</option>");
+							document.write("<option value=\"2\" <% nvram_selected_js("sslmode","2"); %> >" + ser_app.sslmode2 + "</option>");
+							document.write("<option value=\"3\" <% nvram_selected_js("sslmode","3"); %> >" + ser_app.sslmode3 + "</option>");
+							//]]>
+							//]]>
+							</script>
+					</select>
+				</div>
+				<div id="id_psk">
+							<div class="setting" >
+					<div class="label">PSK</div>
+					<input name="mqtt_psk"  size="40" maxlength="64" value="<% nvram_get("mqtt_psk");%>"/>
+					</div>
+
+					<div class="setting" >
+					<div class="label">PSK Identity</div>
+					<input name="mqtt_psk_id"  size="40" maxlength="64" value="<% nvram_get("mqtt_psk_id");%>"/>
+					</div>
+				</div>
+				<div id="id_ca">
+					<div class="submitFooter">
+						<script type="text/javascript">
+						//<![CDATA[
+
+						document.write("<input class=\"button\" type=\"button\" name=\"importca\" value=\"" + ser_app.importca + "\" onclick=\"window.location.href ='/smtgw_mqtt_ca.asp';\" />");
+						//]]>
+						</script>
+					</div>
+				</div>
+			</div>
+			<% ifndef_list("FF625440003757B4", "-->"); %>
+	    </div>
+		
+		<% ifndef("FF625350001323CD", "<!--"); %>
+		<div class="setting" id="id_ser_pack_invl">
+                        <div class="label"><% tran("ser_app.packinvl"); %></div>
+                        <input name="ser_packinvl" size="8" maxlength="5" onblur="valid_range(this,1,99999,ser_app.packinvl) " value="<% nvram_get("ser_packinvl"); %>"/><% tran("ser_app.millisec"); %>
+                </div>
+		<% ifndef("FF625350001323CD", "-->"); %>
+
+		<% ifndef("MUT_SVR_ENC", "<!--"); %>
+			<div class="setting">
+				<div class="label"><% tran("ipsec.serverEnable"); %>&nbsp;2</div>
+				<input class="spaceradio" type="radio" value="1" name="ser_svr2_en" <% nvram_checked("ser_svr2_en","1"); %> onclick="show_center_en(this, 2, true)"/><% tran("share.enable"); %>&nbsp;
+				<input class="spaceradio" type="radio" value="0" name="ser_svr2_en" <% nvram_checked("ser_svr2_en","0"); %> onclick="show_center_en(this, 2, false)"/><% tran("share.disable"); %>
+			</div>
+			
+			<div id="id_center2">
+				<div class= "setting" id="id_ip2">
+		                        <div class = "label"><% tran("ser_app.server_addr"); %>&nbsp;2</div>
+					<input name="ser_remoteip2" size="25" maxlength="40" onblur="valid_name(this,ser_app.server_addr2)" value="<% nvram_get("ser_remoteip2"); %>"/>
+				</div>
+				
+				<div class="setting" id="id_port2">
+					<div class="label"><% tran("ser_app.server_port"); %>&nbsp;2</div>
+					<input name="ser_remoteport2" size="8" maxlength="5" onblur="valid_range(this,0,65535,ser_app.server_port2) " value="<% nvram_get("ser_remoteport2"); %>"/>
+				</div>
+			</div>
+			
+			<div class="setting">
+				<div class="label"><% tran("ipsec.serverEnable"); %>&nbsp;3</div>
+				<input class="spaceradio" type="radio" value="1" name="ser_svr3_en" <% nvram_checked("ser_svr3_en","1"); %> onclick="show_center_en(this, 3, true)"/><% tran("share.enable"); %>&nbsp;
+				<input class="spaceradio" type="radio" value="0" name="ser_svr3_en" <% nvram_checked("ser_svr3_en","0"); %> onclick="show_center_en(this, 3, false)"/><% tran("share.disable"); %>
+			</div>
+			<div id="id_center3">
+				<div class= "setting" id="id_ip3">
+		                        <div class = "label"><% tran("ser_app.server_addr"); %>&nbsp;3</div>
+					<input name="ser_remoteip3" size="25" maxlength="40" onblur="valid_name(this,ser_app.server_addr3)" value="<% nvram_get("ser_remoteip3"); %>"/>
+				</div>
+				
+				<div class="setting" id="id_port3">
+					<div class="label"><% tran("ser_app.server_port"); %>&nbsp;3</div>
+					<input name="ser_remoteport3" size="8" maxlength="5" onblur="valid_range(this,0,65535,ser_app.server_port3) " value="<% nvram_get("ser_remoteport3"); %>"/>
+				</div>
+			</div>
+
+			<div class="setting">
+			<div class="label"><% tran("enc_sc1161y.trytimes"); %></div>
+			<input name="ser_trytimes" size="8" maxlength="5" value="<% nvram_get("ser_trytimes");%>"/>
+			</div>
+			
+			<div class="setting">
+			<div class="label"><% tran("enc_sc1161y.reconnttime"); %></div>
+			<input name="ser_reconnttime" size="8" maxlength="5" value="<% nvram_get("ser_reconnttime");%>"/>
+			</div>
+	
+		<% ifndef("MUT_SVR_ENC", "-->"); %>
+		
+		<% ifndef("FIVE_DCUDP", "<!--"); %>
+		<div id="id_remote_five">
+			<div class="setting">
+				<div class="label"><% tran("ipsec.serverEnable"); %>&nbsp;1</div>
+				<input class="spaceradio" type="radio" value="1" name="ser_svr1_en" <% nvram_checked("ser_svr1_en","1"); %> onclick="show_center_en(this, 1, true)" /><% tran("share.enable"); %>&nbsp;
+				<input class="spaceradio" type="radio" value="0" name="ser_svr1_en" <% nvram_checked("ser_svr1_en","0"); %> onclick="show_center_en(this, 1, false)"/><% tran("share.disable"); %>
+			</div>
+			<div id="id_center1">
+				<div class= "setting" id="id_ip1">
+					<div class = "label"><% tran("ser_app.server_addr"); %>&nbsp;1</div>
+					<input name="ser_remoteip1" size="25" maxlength="40" onblur="valid_name(this,ser_app.server_addr)" value="<% nvram_get("ser_remoteip1"); %>"/>
+				</div>
+				
+				<div class="setting" id="id_port1">
+					<div class="label"><% tran("ser_app.server_port"); %>&nbsp;1</div>
+					<input name="ser_remoteport1" size="8" maxlength="5" onblur="valid_range(this,0,65535,ser_app.server_port) " value="<% nvram_get("ser_remoteport1"); %>"/>
+				</div>
+			</div>
+			<div class="setting">
+				<div class="label"><% tran("ipsec.serverEnable"); %>&nbsp;2</div>
+				<input class="spaceradio" type="radio" value="1" name="ser_svr2_en" <% nvram_checked("ser_svr2_en","1"); %> onclick="show_center_en(this, 2, true)"/><% tran("share.enable"); %>&nbsp;
+				<input class="spaceradio" type="radio" value="0" name="ser_svr2_en" <% nvram_checked("ser_svr2_en","0"); %> onclick="show_center_en(this, 2, false)"/><% tran("share.disable"); %>
+			</div>
+			
+			<div id="id_center2">
+				<div class= "setting" id="id_ip2">
+		                        <div class = "label"><% tran("ser_app.server_addr"); %>&nbsp;2</div>
+					<input name="ser_remoteip2" size="25" maxlength="40" onblur="valid_name(this,ser_app.server_addr2)" value="<% nvram_get("ser_remoteip2"); %>"/>
+				</div>
+				
+				<div class="setting" id="id_port2">
+					<div class="label"><% tran("ser_app.server_port"); %>&nbsp;2</div>
+					<input name="ser_remoteport2" size="8" maxlength="5" onblur="valid_range(this,0,65535,ser_app.server_port2) " value="<% nvram_get("ser_remoteport2"); %>"/>
+				</div>
+			</div>
+			
+			<div class="setting">
+				<div class="label"><% tran("ipsec.serverEnable"); %>&nbsp;3</div>
+				<input class="spaceradio" type="radio" value="1" name="ser_svr3_en" <% nvram_checked("ser_svr3_en","1"); %> onclick="show_center_en(this, 3, true)"/><% tran("share.enable"); %>&nbsp;
+				<input class="spaceradio" type="radio" value="0" name="ser_svr3_en" <% nvram_checked("ser_svr3_en","0"); %> onclick="show_center_en(this, 3, false)"/><% tran("share.disable"); %>
+			</div>
+			<div id="id_center3">
+				<div class= "setting" id="id_ip3">
+		                        <div class = "label"><% tran("ser_app.server_addr"); %>&nbsp;3</div>
+					<input name="ser_remoteip3" size="25" maxlength="40" onblur="valid_name(this,ser_app.server_addr3)" value="<% nvram_get("ser_remoteip3"); %>"/>
+				</div>
+				
+				<div class="setting" id="id_port3">
+					<div class="label"><% tran("ser_app.server_port"); %>&nbsp;3</div>
+					<input name="ser_remoteport3" size="8" maxlength="5" onblur="valid_range(this,0,65535,ser_app.server_port3) " value="<% nvram_get("ser_remoteport3"); %>"/>
+				</div>
+			</div>
+			<div class="setting">
+				<div class="label"><% tran("ipsec.serverEnable"); %>&nbsp;4</div>
+				<input class="spaceradio" type="radio" value="1" name="ser_svr4_en" <% nvram_checked("ser_svr4_en","1"); %> onclick="show_center_en(this, 4, true)"/><% tran("share.enable"); %>&nbsp;
+				<input class="spaceradio" type="radio" value="0" name="ser_svr4_en" <% nvram_checked("ser_svr4_en","0"); %> onclick="show_center_en(this, 4, false)"/><% tran("share.disable"); %>
+			</div>
+			<div id="id_center4">
+				<div class= "setting" id="id_ip4">
+		                        <div class = "label"><% tran("ser_app.server_addr"); %>&nbsp;4</div>
+					<input name="ser_remoteip4" size="25" maxlength="40" onblur="valid_name(this,ser_app.server_addr4)" value="<% nvram_get("ser_remoteip4"); %>"/>
+				</div>
+				
+				<div class="setting" id="id_port4">
+					<div class="label"><% tran("ser_app.server_port"); %>&nbsp;4</div>
+					<input name="ser_remoteport4" size="8" maxlength="5" onblur="valid_range(this,0,65535,ser_app.server_port4) " value="<% nvram_get("ser_remoteport4"); %>"/>
+				</div>
+			</div>
+			<div class="setting">
+				<div class="label"><% tran("ipsec.serverEnable"); %>&nbsp;5</div>
+				<input class="spaceradio" type="radio" value="1" name="ser_svr5_en" <% nvram_checked("ser_svr5_en","1"); %> onclick="show_center_en(this, 5, true)"/><% tran("share.enable"); %>&nbsp;
+				<input class="spaceradio" type="radio" value="0" name="ser_svr5_en" <% nvram_checked("ser_svr5_en","0"); %> onclick="show_center_en(this, 5, false)"/><% tran("share.disable"); %>
+			</div>
+			<div id="id_center5">
+				<div class= "setting" id="id_ip5">
+					<div class = "label"><% tran("ser_app.server_addr"); %>&nbsp;5</div>
+					<input name="ser_remoteip5" size="25" maxlength="40" onblur="valid_name(this,ser_app.server_addr5)" value="<% nvram_get("ser_remoteip5"); %>"/>
+				</div>
+				
+				<div class="setting" id="id_port5">
+					<div class="label"><% tran("ser_app.server_port"); %>&nbsp;5</div>
+					<input name="ser_remoteport5" size="8" maxlength="5" onblur="valid_range(this,0,65535,ser_app.server_port5) " value="<% nvram_get("ser_remoteport5"); %>"/>
+				</div>
+			</div>
+		</div>
+		<% ifndef("FIVE_DCUDP", "-->"); %>
+		
+		<% ifndef("SER_IHDC", "<!--"); %>
+		<div class= "setting" id="id_localip">
+                        <div class = "label"><% tran("ser_app.local_addr"); %></div>
+			<input name="localip" size="25" maxlength="40" onblur="valid_name(this,ser_app.local_addr)" value="<% nvram_get("localip"); %>"/>
+		</div>
+		<% ifndef("SER_IHDC", "-->"); %>
+		<div class="setting" id="listen_port">
+			<div class="label"><% tran("ser_app.listen_port"); %></div>
+			<input name="ser_tcpsvr_listen_port" size="8" maxlength="5" onblur="valid_range(this,0,65535,ser_app.listen_port) " value="<% nvram_get("ser_tcpsvr_listen_port"); %>"/>
+
+		</div>
+		<% ifndef("FF76300000095AB2", "<!--"); %>
+		<div class="setting" id="offline_time">
+			<div class="label">offline time (s)</div>
+			<input name="offline_time" size="8" maxlength="5" value="<% nvram_get("offline_time"); %>"/>
+		</div>
+		<% ifndef("FF76300000095AB2", "-->"); %>
+
+		<% ifndef("FF80200000060EF7", "<!--"); %>
+		<div id="id_FF80200000060EF7">
+			<div class="setting" >
+				<div class="label">Serial Buffer frame</div>
+                         <select name="serbufsize">
+                                <script type="text/javascript">
+                                //<![CDATA[
+                                document.write("<option value=\"1024\" <% nvram_selected_js("serbufsize","1024"); %> >" + "1K" + "</option>");
+                                document.write("<option value=\"2048\" <% nvram_selected_js("serbufsize","2048"); %> >" + "2K" + "</option>");
+                                document.write("<option value=\"4096\" <% nvram_selected_js("serbufsize","4096"); %> >" + "4K" + "</option>");
+                                document.write("<option value=\"8192\" <% nvram_selected_js("serbufsize","8192"); %> >" + "8K" + "</option>");
+                                //]]>
+                                </script>
+                        </select>
+                     </div>
+			<div class="setting" >
+                        <div class="label">Packet Size </div>
+                        <input name="pkgsize" size="8" maxlength="5" onblur="valid_range(this,0,65535,ser_app.listen_port) " value="<% nvram_get("pkgsize"); %>"/>
+			</div>
+			<div class="setting" >
+                        <div class="label">Force Transmit Timer(ms)</div>
+                        <input name="serchecktime" size="8" maxlength="10"  value="<% nvram_get("serchecktime"); %>"/>
+                	</div>
+              </div>
+		<% ifndef("FF80200000060EF7", "-->"); %>
+
+		<% ifndef_list("Singapore_SnmpModbus FF882000000356D0", "<!--"); %>
+		<div class= "setting" id="id_SnmpModbus">
+			<div class= "setting">
+				<div class="label">modbus send interval(s)</div>
+				<input name="modbusInterval" size="8" maxlength="5" value="<% nvram_get("modbusInterval"); %>"/>
+			</div>
+			<table class="table center" >
+			<% show_mdbs_table(); %>
+			</table>
+			<script type="text/javascript">
+				//<![CDATA[
+				document.write("<input class=\"button\" type=\"button\" value=\"" + sbutton.add + "\" onclick=\"mdbs_cmd_add_submit(this.form);\" />&nbsp;&nbsp;")
+				document.write("<input class=\"button\" type=\"button\" value=\"" + sbutton.save + "\" onclick=\"mdbs_cmd_save_submit(this.form);\" />");
+				//]]>
+			</script>
+			<br />
+		</div>
+		<% ifndef_list("Singapore_SnmpModbus FF882000000356D0", "-->"); %>
+		
+		<% ifndef("FF6251100145016B", "<!--"); %>
+		<div class= "setting" id="id_forward">
+			<legend><% tran("ser_app.up_config"); %></legend>
+            <div class= "setting">
+				<div class = "label"><% tran("ser_app.up_centercnt"); %></div>
+				<select name="up_centercnt" onchange="up_centercnt_change(this.form.up_centercnt.selectedIndex,this.form)">
+					<script type="text/javascript">
+					//<![CDATA[
+					document.write("<option value=\"1\" <% nvram_selected_js("up_centercnt","1"); %> >" + "1" + "</option>");
+					document.write("<option value=\"2\" <% nvram_selected_js("up_centercnt","2"); %> >" + "2" + "</option>");					
+					document.write("<option value=\"3\" <% nvram_selected_js("up_centercnt","3"); %> >" + "3" + "</option>");
+					document.write("<option value=\"4\" <% nvram_selected_js("up_centercnt","4"); %> >" + "4" + "</option>");
+					document.write("<option value=\"5\" <% nvram_selected_js("up_centercnt","5"); %> >" + "5" + "</option>");
+					document.write("<option value=\"6\" <% nvram_selected_js("up_centercnt","6"); %> >" + "6" + "</option>");
+					document.write("<option value=\"7\" <% nvram_selected_js("up_centercnt","7"); %> >" + "7" + "</option>");					
+					document.write("<option value=\"8\" <% nvram_selected_js("up_centercnt","8"); %> >" + "8" + "</option>");
+					document.write("<option value=\"9\" <% nvram_selected_js("up_centercnt","9"); %> >" + "9" + "</option>");
+					document.write("<option value=\"10\" <% nvram_selected_js("up_centercnt","10"); %> >" + "10" + "</option>");
+					//]]>
+					</script>
+				</select>
+			</div>
+
+			<div id="id_up_center1">
+			<fieldset>
+			<legend>Center 1</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;1</div>
+					<select name="up_tcp_mode1" onchange="up_tcp_mode1_change(this.form.up_tcp_mode1.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcp_mode1","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcp_mode1","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+			
+				<div class= "setting" id="id_ser_upip1">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;1</div>
+						<input name="ser_upip1" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_upip1"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;1</div>
+						<input name="ser_upport1" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_upport1"); %>"/>
+				</div>
+
+				<div class="setting" id="id_up_intv1">
+                    <div class="label"><% tran("ser_app.heartbeat"); %></div>
+                        <input name="up_intv1" size="8" maxlength="5" onblur="valid_range(this,1,99999,ser_app.heartbeat) " value="<% nvram_get("up_intv1"); %>"/>
+                </div>           
+				
+				<div class="setting" id="id_hrt_packet1">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;mode1</div>
+					<select name="up_tcst_hex_hrt1">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex_hrt1","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex_hrt1","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;1</div>
+						<input name="up_ser_tcp_custom_hrt1" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_hrt1"); %>"/>
+					</div>
+				</div>
+				
+				<div class="setting" id="id_reg_packet1">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.register"); %>&nbsp;mode1</div>
+					<select name="up_tcst_hex1">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex1","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex1","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.register"); %>&nbsp;1</div>
+						<input name="up_ser_tcp_custom_reg1" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_reg1"); %>"/>
+					</div>
+				</div>		
+			</fieldset>
+			
+			<div id="id_down_center1">
+			<fieldset>
+			<legend>Device 1</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;1</div>
+					<select name="down_tcp_mode1" onchange="down_tcp_mode1_change(this.form.down_tcp_mode1.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("down_tcp_mode1","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("down_tcp_mode1","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+				
+				<div class= "setting" id="id_ser_downip1">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;1</div>
+						<input name="ser_downip1" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_downip1"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;1</div>
+						<input name="ser_downport1" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_downport1"); %>"/>
+				</div>
+			</fieldset>	
+			</div>	
+			</div>
+			
+			<div id="id_up_center2">
+			<fieldset>
+			<legend>Center 2</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;2</div>
+					<select name="up_tcp_mode2" onchange="up_tcp_mode2_change(this.form.up_tcp_mode2.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcp_mode2","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcp_mode2","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+				
+				<div class= "setting" id="id_ser_upip2">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;2</div>
+						<input name="ser_upip2" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_upip2"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;2</div>
+						<input name="ser_upport2" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_upport2"); %>"/>
+				</div>
+
+				<div class="setting" id="id_up_intv2">
+                    <div class="label"><% tran("ser_app.heartbeat"); %></div>
+                        <input name="up_intv2" size="8" maxlength="5" onblur="valid_range(this,1,99999,ser_app.heartbeat) " value="<% nvram_get("up_intv2"); %>"/>
+                </div>
+                
+				<div class="setting" id="id_hrt_packet2">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;mode2</div>
+					<select name="up_tcst_hex_hrt2">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex_hrt2","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex_hrt2","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;2</div>
+						<input name="up_ser_tcp_custom_hrt2" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_hrt2"); %>"/>
+					</div>
+				</div>
+				
+				<div class="setting" id="id_reg_packet2">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.register"); %>&nbsp;mode2</div>
+					<select name="up_tcst_hex2">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex2","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex2","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.register"); %>&nbsp;2</div>
+						<input name="up_ser_tcp_custom_reg2" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_reg2"); %>"/>
+					</div>
+				</div>
+			</fieldset>
+			<div id="id_down_center2">
+			<fieldset>
+			<legend>Device 2</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;1</div>
+					<select name="down_tcp_mode2" onchange="down_tcp_mode2_change(this.form.down_tcp_mode2.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("down_tcp_mode2","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("down_tcp_mode2","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+				
+				<div class= "setting" id="id_ser_downip2">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;2</div>
+						<input name="ser_downip2" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_downip2"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;2</div>
+						<input name="ser_downport2" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_downport2"); %>"/>
+				</div>
+			</fieldset>	
+			</div>
+			</div>
+			
+			<div id="id_up_center3">
+			<fieldset>
+			<legend>Center 3</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;3</div>
+					<select name="up_tcp_mode3" onchange="up_tcp_mode3_change(this.form.up_tcp_mode3.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcp_mode3","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcp_mode3","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+				
+				<div class= "setting" id="id_ser_upip3">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;3</div>
+						<input name="ser_upip3" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_upip3"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;3</div>
+						<input name="ser_upport3" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_upport3"); %>"/>
+				</div>
+
+				<div class="setting" id="id_up_intv3">
+                    <div class="label"><% tran("ser_app.heartbeat"); %></div>
+                        <input name="up_intv3" size="8" maxlength="5" onblur="valid_range(this,1,99999,ser_app.heartbeat) " value="<% nvram_get("up_intv3"); %>"/>
+                </div>
+                
+				<div class="setting" id="id_hrt_packet3">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;mode3</div>
+					<select name="up_tcst_hex_hrt3">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex_hrt3","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex_hrt3","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;3</div>
+						<input name="up_ser_tcp_custom_hrt3" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_hrt3"); %>"/>
+					</div>
+				</div>
+				
+				<div class="setting" id="id_reg_packet3">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.register"); %>&nbsp;mode3</div>
+					<select name="up_tcst_hex3">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex3","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex3","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.register"); %>&nbsp;3</div>
+						<input name="up_ser_tcp_custom_reg3" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_reg3"); %>"/>
+					</div>
+				</div>
+			</fieldset>
+			<div id="id_down_center3">
+			<fieldset>
+			<legend>Device 3</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;3</div>
+					<select name="down_tcp_mode3" onchange="down_tcp_mode3_change(this.form.down_tcp_mode3.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("down_tcp_mode3","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("down_tcp_mode3","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+				
+				<div class= "setting" id="id_ser_downip3">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;3</div>
+						<input name="ser_downip3" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_downip3"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;3</div>
+						<input name="ser_downport3" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_downport3"); %>"/>
+				</div>
+			</fieldset>	
+			</div>
+			</div>
+			<div id="id_up_center4">
+			<fieldset>
+			<legend>Center 4</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;4</div>
+					<select name="up_tcp_mode4" onchange="up_tcp_mode4_change(this.form.up_tcp_mode4.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcp_mode4","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcp_mode4","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+				
+				<div class= "setting" id="id_ser_upip4">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;4</div>
+						<input name="ser_upip4" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_upip4"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;4</div>
+						<input name="ser_upport4" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_upport4"); %>"/>
+				</div>
+
+				<div class="setting" id="id_up_intv4">
+                    <div class="label"><% tran("ser_app.heartbeat"); %></div>
+                        <input name="up_intv4" size="8" maxlength="5" onblur="valid_range(this,1,99999,ser_app.heartbeat) " value="<% nvram_get("up_intv4"); %>"/>
+                </div>
+                
+				<div class="setting" id="id_hrt_packet4">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;mode4</div>
+					<select name="up_tcst_hex_hrt4">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex_hrt4","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex_hrt4","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;4</div>
+						<input name="up_ser_tcp_custom_hrt4" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_hrt4"); %>"/>
+					</div>
+				</div>
+				
+				<div class="setting" id="id_reg_packet4">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.register"); %>&nbsp;mode4</div>
+					<select name="up_tcst_hex4">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex4","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex4","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.register"); %>&nbsp;4</div>
+						<input name="up_ser_tcp_custom_reg4" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_reg4"); %>"/>
+					</div>
+				</div>
+			</fieldset>	
+			<div id="id_down_center4">
+			<fieldset>
+			<legend>Device 4</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;4</div>
+					<select name="down_tcp_mode4" onchange="down_tcp_mode4_change(this.form.down_tcp_mode4.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("down_tcp_mode4","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("down_tcp_mode4","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+				
+				<div class= "setting" id="id_ser_downip4">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;4</div>
+						<input name="ser_downip4" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_downip4"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;4</div>
+						<input name="ser_downport4" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_downport4"); %>"/>
+				</div>
+			</fieldset>	
+			</div>
+			</div>
+			<div id="id_up_center5">
+			<fieldset>
+			<legend>Center 5</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;5</div>
+					<select name="up_tcp_mode5" onchange="up_tcp_mode5_change(this.form.up_tcp_mode5.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcp_mode5","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcp_mode5","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+				
+				<div class= "setting" id="id_ser_upip5">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;5</div>
+						<input name="ser_upip5" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_upip5"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;1</div>
+						<input name="ser_upport5" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_upport5"); %>"/>
+				</div>
+
+				<div class="setting" id="id_up_intv5">
+                    <div class="label"><% tran("ser_app.heartbeat"); %></div>
+                        <input name="up_intv5" size="8" maxlength="5" onblur="valid_range(this,1,99999,ser_app.heartbeat) " value="<% nvram_get("up_intv5"); %>"/>
+                </div>
+                
+				<div class="setting" id="id_hrt_packet5">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;mode5</div>
+					<select name="up_tcst_hex_hrt5">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex_hrt5","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex_hrt5","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;5</div>
+						<input name="up_ser_tcp_custom_hrt5" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_hrt5"); %>"/>
+					</div>
+				</div>
+				
+				<div class="setting" id="id_reg_packet5">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.register"); %>&nbsp;mode5</div>
+					<select name="up_tcst_hex5">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex5","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex5","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.register"); %>&nbsp;5</div>
+						<input name="up_ser_tcp_custom_reg5" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_reg5"); %>"/>
+					</div>
+				</div>
+			</fieldset>	
+			<div id="id_down_center5">
+			<fieldset>
+			<legend>Device 5</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;5</div>
+					<select name="down_tcp_mode5" onchange="down_tcp_mode5_change(this.form.down_tcp_mode5.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("down_tcp_mode5","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("down_tcp_mode5","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+				
+				<div class= "setting" id="id_ser_downip5">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;5</div>
+						<input name="ser_downip5" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_downip5"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;5</div>
+						<input name="ser_downport5" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_downport5"); %>"/>
+				</div>
+			</fieldset>	
+			</div>
+			</div>	
+
+			<div id="id_up_center6">
+			<fieldset>
+			<legend>Center 6</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;6</div>
+					<select name="up_tcp_mode6" onchange="up_tcp_mode6_change(this.form.up_tcp_mode6.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcp_mode6","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcp_mode6","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+			
+				<div class= "setting" id="id_ser_upip6">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;6</div>
+						<input name="ser_upip6" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_upip6"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;6</div>
+						<input name="ser_upport6" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_upport6"); %>"/>
+				</div>
+
+				<div class="setting" id="id_up_intv6">
+                    <div class="label"><% tran("ser_app.heartbeat"); %></div>
+                        <input name="up_intv6" size="8" maxlength="5" onblur="valid_range(this,1,99999,ser_app.heartbeat) " value="<% nvram_get("up_intv6"); %>"/>
+                </div>
+                
+				<div class="setting" id="id_hrt_packet6">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;mode1</div>
+					<select name="up_tcst_hex_hrt6">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex_hrt6","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex_hrt6","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;6</div>
+						<input name="up_ser_tcp_custom_hrt6" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_hrt6"); %>"/>
+					</div>
+				</div>
+				
+				<div class="setting" id="id_reg_packet6">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.register"); %>&nbsp;mode6</div>
+					<select name="up_tcst_hex6">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex6","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex6","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.register"); %>&nbsp;6</div>
+						<input name="up_ser_tcp_custom_reg6" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_reg6"); %>"/>
+					</div>
+				</div>
+			</fieldset>
+			
+			<div id="id_down_center6">
+			<fieldset>
+			<legend>Device 6</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;6</div>
+					<select name="down_tcp_mode6" onchange="down_tcp_mode6_change(this.form.down_tcp_mode6.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("down_tcp_mode6","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("down_tcp_mode6","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+				
+				<div class= "setting" id="id_ser_downip6">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;6</div>
+						<input name="ser_downip6" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_downip6"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;6</div>
+						<input name="ser_downport6" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_downport6"); %>"/>
+				</div>
+			</fieldset>	
+			</div>	
+			</div>
+
+			<div id="id_up_center7">
+			<fieldset>
+			<legend>Center 7</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;7</div>
+					<select name="up_tcp_mode7" onchange="up_tcp_mode7_change(this.form.up_tcp_mode7.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcp_mode7","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcp_mode7","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+			
+				<div class= "setting" id="id_ser_upip7">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;7</div>
+						<input name="ser_upip7" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_upip7"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;7</div>
+						<input name="ser_upport7" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_upport7"); %>"/>
+				</div>
+
+				<div class="setting" id="id_up_intv7">
+                    <div class="label"><% tran("ser_app.heartbeat"); %></div>
+                        <input name="up_intv7" size="8" maxlength="5" onblur="valid_range(this,1,99999,ser_app.heartbeat) " value="<% nvram_get("up_intv7"); %>"/>
+                </div>
+                
+				<div class="setting" id="id_hrt_packet7">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;mode7</div>
+					<select name="up_tcst_hex_hrt7">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex_hrt7","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex_hrt7","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;7</div>
+						<input name="up_ser_tcp_custom_hrt7" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_hrt7"); %>"/>
+					</div>
+				</div>
+				
+				<div class="setting" id="id_reg_packet7">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.register"); %>&nbsp;mode7</div>
+					<select name="up_tcst_hex7">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex7","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex7","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.register"); %>&nbsp;7</div>
+						<input name="up_ser_tcp_custom_reg7" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_reg7"); %>"/>
+					</div>
+				</div>
+			</fieldset>
+			
+			<div id="id_down_center7">
+			<fieldset>
+			<legend>Device 7</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;7</div>
+					<select name="down_tcp_mode7" onchange="down_tcp_mode7_change(this.form.down_tcp_mode7.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("down_tcp_mode7","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("down_tcp_mode7","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+				
+				<div class= "setting" id="id_ser_downip7">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;7</div>
+						<input name="ser_downip7" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_downip7"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;7</div>
+						<input name="ser_downport7" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_downport7"); %>"/>
+				</div>
+			</fieldset>	
+			</div>	
+			</div>
+
+			<div id="id_up_center8">
+			<fieldset>
+			<legend>Center 8</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;8</div>
+					<select name="up_tcp_mode8" onchange="up_tcp_mode8_change(this.form.up_tcp_mode8.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcp_mode8","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcp_mode8","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+			
+				<div class= "setting" id="id_ser_upip8">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;8</div>
+						<input name="ser_upip8" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_upip8"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;8</div>
+						<input name="ser_upport8" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_upport8"); %>"/>
+				</div>
+
+				<div class="setting" id="id_up_intv8">
+                    <div class="label"><% tran("ser_app.heartbeat"); %></div>
+                        <input name="up_intv8" size="8" maxlength="5" onblur="valid_range(this,1,99999,ser_app.heartbeat) " value="<% nvram_get("up_intv8"); %>"/>
+                </div>
+                
+				<div class="setting" id="id_hrt_packet8">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;mode8</div>
+					<select name="up_tcst_hex_hrt8">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex_hrt8","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex_hrt8","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;8</div>
+						<input name="up_ser_tcp_custom_hrt8" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_hrt8"); %>"/>
+					</div>
+				</div>
+				
+				<div class="setting" id="id_reg_packet8">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.register"); %>&nbsp;mode8</div>
+					<select name="up_tcst_hex8">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex8","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex8","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.register"); %>&nbsp;8</div>
+						<input name="up_ser_tcp_custom_reg8" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_reg8"); %>"/>
+					</div>
+				</div>
+			</fieldset>
+			
+			<div id="id_down_center8">
+			<fieldset>
+			<legend>Device 8</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;8</div>
+					<select name="down_tcp_mode8" onchange="down_tcp_mode8_change(this.form.down_tcp_mode8.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("down_tcp_mode8","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("down_tcp_mode8","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+				
+				<div class= "setting" id="id_ser_downip8">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;8</div>
+						<input name="ser_downip8" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_downip8"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;8</div>
+						<input name="ser_downport8" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_downport8"); %>"/>
+				</div>
+			</fieldset>	
+			</div>	
+			</div>
+
+			<div id="id_up_center9">
+			<fieldset>
+			<legend>Center 9</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;9</div>
+					<select name="up_tcp_mode9" onchange="up_tcp_mode9_change(this.form.up_tcp_mode9.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcp_mode9","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcp_mode9","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+			
+				<div class= "setting" id="id_ser_upip9">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;9</div>
+						<input name="ser_upip9" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_upip9"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;9</div>
+						<input name="ser_upport9" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_upport9"); %>"/>
+				</div>
+
+				<div class="setting" id="id_up_intv9">
+                    <div class="label"><% tran("ser_app.heartbeat"); %></div>
+                        <input name="up_intv9" size="8" maxlength="5" onblur="valid_range(this,1,99999,ser_app.heartbeat) " value="<% nvram_get("up_intv9"); %>"/>
+                </div>
+                
+				<div class="setting" id="id_hrt_packet9">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;mode9</div>
+					<select name="up_tcst_hex_hrt9">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex_hrt9","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex_hrt9","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;9</div>
+						<input name="up_ser_tcp_custom_hrt9" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_hrt9"); %>"/>
+					</div>
+				</div>
+				
+				<div class="setting" id="id_reg_packet9">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.register"); %>&nbsp;mode9</div>
+					<select name="up_tcst_hex9">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex9","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex9","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.register"); %>&nbsp;9</div>
+						<input name="up_ser_tcp_custom_reg9" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_reg9"); %>"/>
+					</div>
+				</div>
+			</fieldset>
+			
+			<div id="id_down_center9">
+			<fieldset>
+			<legend>Device 9</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;9</div>
+					<select name="down_tcp_mode9" onchange="down_tcp_mode9_change(this.form.down_tcp_mode9.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("down_tcp_mode9","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("down_tcp_mode9","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+				
+				<div class= "setting" id="id_ser_downip9">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;9</div>
+						<input name="ser_downip9" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_downip9"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;9</div>
+						<input name="ser_downport9" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_downport9"); %>"/>
+				</div>
+			</fieldset>	
+			</div>	
+			</div>
+
+			<div id="id_up_center10">
+			<fieldset>
+			<legend>Center 10</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;10</div>
+					<select name="up_tcp_mode10" onchange="up_tcp_mode10_change(this.form.up_tcp_mode10.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcp_mode10","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcp_mode10","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+			
+				<div class= "setting" id="id_ser_upip10">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;10</div>
+						<input name="ser_upip10" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_upip10"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;10</div>
+						<input name="ser_upport10" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_upport10"); %>"/>
+				</div>
+
+				<div class="setting" id="id_up_intv10">
+                    <div class="label"><% tran("ser_app.heartbeat"); %></div>
+                        <input name="up_intv10" size="8" maxlength="5" onblur="valid_range(this,1,99999,ser_app.heartbeat) " value="<% nvram_get("up_intv10"); %>"/>
+                </div>
+                
+				<div class="setting" id="id_hrt_packet10">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;mode10</div>
+					<select name="up_tcst_hex_hrt10">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex_hrt10","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex_hrt10","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.heartbeatpacket"); %>&nbsp;10</div>
+						<input name="up_ser_tcp_custom_hrt10" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_hrt10"); %>"/>
+					</div>
+				</div>
+				
+				<div class="setting" id="id_reg_packet10">
+					<div class="setting">
+					<div class = "label"><% tran("ser_app.register"); %>&nbsp;mode10</div>
+					<select name="up_tcst_hex10">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("up_tcst_hex10","0"); %> >" + "ASCII" + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("up_tcst_hex10","1"); %> >" + "HEX" + "</option>");
+						</script>
+					</select>
+					</div>
+					<div class="setting">
+					<div class="label"><% tran("ser_app.register"); %>&nbsp;10</div>
+						<input name="up_ser_tcp_custom_reg10" size="25" maxlength="50" value="<% nvram_get("up_ser_tcp_custom_reg10"); %>"/>
+					</div>
+				</div>
+			</fieldset>
+			
+			<div id="id_down_center10">
+			<fieldset>
+			<legend>Device 10</legend>
+				<div class= "setting">
+					<div class = "label"><% tran("ser_app.mode"); %>&nbsp;10</div>
+					<select name="down_tcp_mode10" onchange="down_tcp_mode10_change(this.form.down_tcp_mode10.selectedIndex,this.form)">
+						<script type="text/javascript">		
+							document.write("<option value=\"0\" <% nvram_selected_js("down_tcp_mode10","0"); %> >" + ser_app.cli + "</option>");
+							document.write("<option value=\"1\" <% nvram_selected_js("down_tcp_mode10","1"); %> >" + ser_app.svr + "</option>");
+						</script>
+					</select>
+				</div>
+				
+				<div class= "setting" id="id_ser_downip10">
+					<div class = "label"><% tran("ser_app.devip"); %>&nbsp;10</div>
+						<input name="ser_downip10" size="40" maxlength="128" onblur="valid_name(this,ser_app.devip, 1)" value="<% nvram_get("ser_downip10"); %>"/>
+				</div>
+				<div class="setting">
+					<div class="label"><% tran("ser_app.port"); %>&nbsp;10</div>
+						<input name="ser_downport10" size="8" maxlength="12" onblur="valid_range(this,0,65535,ser_app.port) " value="<% nvram_get("ser_downport10"); %>"/>
+				</div>
+			</fieldset>	
+			</div>	
+			</div>
+		</div>
+		<% ifndef("FF6251100145016B", "-->"); %>
+		
+		<div class="setting" id="listen_time">
+		<% ifndef("ITRON", "<!--"); %>
+			<div class="label">Timeout Time</div>
+			<input name="ser_tcpsvr_listen_time" size="8" maxlength="5" onblur="valid_range(this,0,99999,\"Timeout Time\") " value="<% nvram_get("ser_tcpsvr_listen_time"); %>"/>
+		<% ifndef("ITRON", "-->"); %>
+		</div>
+		<div class="setting" id="id_device_num">
+			<div class="label"><% tran("ser_app.device_number"); %></div>
+			<input name="ser_dtuid" size="13" maxlength="11" value="<% nvram_get("ser_dtuid"); %>"/>
+		</div>
+		<% ifndef("FF625320001689D8", "<!--"); %>
+			<div class="setting" id="id_dtu_id">
+			<div class="label"><% tran("ser_app.device_id"); %></div>
+			<input name="ser_dtudeviceid5" size="20" maxlength="15" value="<% nvram_get("ser_dtudeviceid5"); %>"/>
+		<% ifndef("FF625320001689D8", "-->"); %>
+		
+			<% ifdef("FF625320001689D8", "<!--"); %>
+			<div class="setting" id="id_dtu_id">
+			<div class="label"><% tran("ser_app.device_id"); %></div>
+			<input name="ser_dtudeviceid" size="13" maxlength="8" value="<% nvram_get("ser_dtudeviceid"); %>"/>
+			<input type="checkbox" value="1" name="_xescape" <% nvram_checked("xescape", "1"); %> onclick="onclickappendId(this.form)" />&nbsp;<% tran("ser_app.xescape"); %>
+			<% ifdef("FF625320001689D8", "-->"); %>
+		</div>
+		<div class="setting" id="id_arp_upload_time">
+		<% ifndef("SHANG_HAI_HAN_PING", "<!--"); %>
+			<div class="label"><% tran("ser_app.arp_upload_times"); %></div>
+			<input name="ser_arp_upload_time" size="8" maxlength="2" onblur="valid_range(this,1,30,\"Timeout Time\") " value="<% nvram_get("ser_arp_upload_time"); %>"/>
+		<% ifndef("SHANG_HAI_HAN_PING", "-->"); %>
+		</div>
+		<div class="setting" id="id_online_inter">
+                        <div class="label"><% tran("ser_app.heartbeat"); %></div>
+                        <input name="ser_onlnrptintvl" size="8" maxlength="5" onblur="valid_range(this,1,99999,ser_app.heartbeat) " value="<% nvram_get("ser_onlnrptintvl"); %>"/>
+                </div>
+		<% ifndef("FF62535000274F2B", "<!--"); %>
+
+		<div class="setting" id="id_inspec_inst">
+			<div class="setting">
+			<div class="label"><% tran("ser_app.inspec_ist_format"); %></div>
+			<input class="spaceradio" type="radio" value="1" name="ser_inspec_ist_format" <% nvram_checked("ser_inspec_ist_format","1"); %> /><% tran("share.ascii"); %>&nbsp;
+			<input class="spaceradio" type="radio" value="0" name="ser_inspec_ist_format" <% nvram_checked("ser_inspec_ist_format","0"); %> /><% tran("share.hex"); %>
+			</div>
+                        <div class="label"><% tran("ser_app.inspec_ist"); %></div>
+                        <input name="ser_inspec_inst" size="25" maxlength="50" value="<% nvram_get("ser_inspec_inst"); %>"/>
+                </div>
+		<div class="setting" id="id_inspec_itv">
+                        <div class="label"><% tran("ser_app.inspec_itv"); %></div>
+                        <input name="ser_inspec_itv" size="8" maxlength="5" onblur="valid_range(this,1,99999,ser_app.inspec_itv) " value="<% nvram_get("ser_inspec_itv"); %>"/><% tran("ser_app.sec"); %>
+			<input type="checkbox" value="1" name="_inspec_check_send" <% nvram_checked("inspec_check_send", "1"); %> onclick="onclickinspecchecksend(this.form)" />&nbsp;<% tran("ser_app.check_send"); %>
+                </div>
+		<div class="setting" id="id_inspec_delay_send">
+                        <div class="label"><% tran("ser_app.inspec_ist_delay_send"); %></div>
+                        <input name="ser_inspec_ist_delay_send" size="8" maxlength="5" onblur="valid_range(this,1,99999,ser_app.inspec_ist_delay_send) " value="<% nvram_get("ser_inspec_ist_delay_send"); %>"/><% tran("ser_app.millisec"); %>
+                </div>
+		<div class="setting" id="id_auto_mode_inst">
+			<div class="setting">
+			<div class="label"><% tran("ser_app.auto_mode_format"); %></div>
+			<input class="spaceradio" type="radio" value="1" name="ser_auto_mode_format" <% nvram_checked("ser_auto_mode_format","1"); %> /><% tran("share.ascii"); %>&nbsp;
+			<input class="spaceradio" type="radio" value="0" name="ser_auto_mode_format" <% nvram_checked("ser_auto_mode_format","0"); %> /><% tran("share.hex"); %>
+			</div>
+                        <div class="label"><% tran("ser_app.auto_mode_ist"); %></div>
+                        <input name="ser_auto_mode_inst" size="25" maxlength="50" value="<% nvram_get("ser_auto_mode_inst"); %>"/>
+                </div>
+		<div class="setting" id="id_auto_mode_itv">
+                        <div class="label"><% tran("ser_app.auto_mode_itv"); %></div>
+                        <input name="ser_auto_mode_itv" size="8" maxlength="5" onblur="valid_range(this,1,99999,ser_app.auto_mode_itv) " value="<% nvram_get("ser_auto_mode_itv"); %>"/><% tran("ser_app.sec"); %>
+			<input type="checkbox" value="1" name="_auto_check_send" <% nvram_checked("auto_check_send", "1"); %> onclick="onclickautochecksend(this.form)" />&nbsp;<% tran("ser_app.check_send"); %>
+                </div>
+		<div class="setting" id="id_control_delay_send">
+                        <div class="label"><% tran("ser_app.control_ist_delay_send"); %></div>
+                        <input name="ser_control_ist_delay_send" size="8" maxlength="5" onblur="valid_range(this,1,99999,ser_app.control_ist_delay_send) " value="<% nvram_get("ser_control_ist_delay_send"); %>"/><% tran("ser_app.millisec"); %>
+                </div>
+		<% ifndef("FF62535000274F2B", "-->"); %>
+		<% ifndef("FF62535000274F2B_WATER_PUMP", "<!--"); %>
+
+		<div class="setting" id="id_read_liquid_level">
+			<div class="setting">
+			<div class="label"><% tran("ser_app.read_liquid_level_format"); %></div>
+			<input class="spaceradio" type="radio" value="1" name="ser_read_liquid_level_format" <% nvram_checked("ser_read_liquid_level_format","1"); %> /><% tran("share.ascii"); %>&nbsp;
+			<input class="spaceradio" type="radio" value="0" name="ser_read_liquid_level_format" <% nvram_checked("ser_read_liquid_level_format","0"); %> /><% tran("share.hex"); %>
+			</div>
+                        <div class="label"><% tran("ser_app.read_liquid_level"); %></div>
+                        <input name="ser_read_liquid_level" size="25" maxlength="50" value="<% nvram_get("ser_read_liquid_level"); %>"/>
+                </div>
+		<div class="setting" id="id_read_liquid_level_itv">
+                        <div class="label"><% tran("ser_app.read_liquid_level_itv"); %></div>
+                        <input name="ser_read_liquid_level_itv" size="8" maxlength="5" onblur="valid_range(this,500,99999,ser_app.read_liquid_level_itv) " value="<% nvram_get("ser_read_liquid_level_itv"); %>"/><% tran("ser_app.millisec"); %>
+			<input type="checkbox" value="1" name="_liquid_check_send" <% nvram_checked("liquid_check_send", "1"); %> onclick="onclickliquidchecksend(this.form)" />&nbsp;<% tran("ser_app.check_send"); %>
+                </div>
+		<div class="setting" id="id_read_water_gage">
+			<div class="setting">
+			<div class="label"><% tran("ser_app.read_water_gage_format"); %></div>
+			<input class="spaceradio" type="radio" value="1" name="ser_read_water_gage_format" <% nvram_checked("ser_read_water_gage_format","1"); %> /><% tran("share.ascii"); %>&nbsp;
+			<input class="spaceradio" type="radio" value="0" name="ser_read_water_gage_format" <% nvram_checked("ser_read_water_gage_format","0"); %> /><% tran("share.hex"); %>
+			</div>
+                        <div class="label"><% tran("ser_app.read_water_gage"); %></div>
+                        <input name="ser_read_water_gage" size="25" maxlength="50" value="<% nvram_get("ser_read_water_gage"); %>"/>
+                </div>
+		<div class="setting" id="id_read_water_gage_itv">
+                        <div class="label"><% tran("ser_app.read_water_gage_itv"); %></div>
+                        <input name="ser_read_water_gage_itv" size="8" maxlength="5" onblur="valid_range(this,500,99999,ser_app.read_water_gage_itv) " value="<% nvram_get("ser_read_water_gage_itv"); %>"/><% tran("ser_app.millisec"); %>
+			<input type="checkbox" value="1" name="_water_gage_check_send" <% nvram_checked("water_gage_check_send", "1"); %> onclick="onclickwaterchecksend(this.form)" />&nbsp;<% tran("ser_app.check_send"); %>
+                </div>
+		<div class="setting" id="id_read_electric">
+			<div class="setting">
+			<div class="label"><% tran("ser_app.read_electric_format"); %></div>
+			<input class="spaceradio" type="radio" value="1" name="ser_read_electric_format" <% nvram_checked("ser_read_electric_format","1"); %> /><% tran("share.ascii"); %>&nbsp;
+			<input class="spaceradio" type="radio" value="0" name="ser_read_electric_format" <% nvram_checked("ser_read_electric_format","0"); %> /><% tran("share.hex"); %>
+			</div>
+                        <div class="label"><% tran("ser_app.read_electric"); %></div>
+                        <input name="ser_read_electric" size="25" maxlength="50" value="<% nvram_get("ser_read_electric"); %>"/>
+                </div>
+		<div class="setting" id="id_read_electric_itv">
+                        <div class="label"><% tran("ser_app.read_electric_itv"); %></div>
+                        <input name="ser_read_electric_itv" size="8" maxlength="5" onblur="valid_range(this,500,99999,ser_app.read_electric_itv) " value="<% nvram_get("ser_read_electric_itv"); %>"/><% tran("ser_app.millisec"); %>
+			<input type="checkbox" value="1" name="_electric_check_send" <% nvram_checked("electric_check_send", "1"); %> onclick="onclickelectricchecksend(this.form)" />&nbsp;<% tran("ser_app.check_send"); %>
+                </div>
+		<div class="setting" id="id_judg_open_state_of_pump">
+			<div class="setting">
+			<div class="label"><% tran("ser_app.judg_open_state_of_pump_format"); %></div>
+			<input class="spaceradio" type="radio" value="1" name="ser_judg_open_state_of_pump_format" <% nvram_checked("ser_judg_open_state_of_pump_format","1"); %> /><% tran("share.ascii"); %>&nbsp;
+			<input class="spaceradio" type="radio" value="0" name="ser_judg_open_state_of_pump_format" <% nvram_checked("ser_judg_open_state_of_pump_format","0"); %> /><% tran("share.hex"); %>
+			</div>
+                        <div class="label"><% tran("ser_app.judg_open_state_of_pump"); %></div>
+                        <input name="ser_judg_open_state_of_pump" size="25" maxlength="50" value="<% nvram_get("ser_judg_open_state_of_pump"); %>"/>
+                </div>
+		<div class="setting" id="id_judg_open_state_of_pump_itv">
+                        <div class="label"><% tran("ser_app.judg_open_state_of_pump_itv"); %></div>
+                        <input name="ser_judg_open_state_of_pump_itv" size="8" maxlength="5" onblur="valid_range(this,500,99999,ser_app.judg_open_state_of_pump_itv) " value="<% nvram_get("ser_judg_open_state_of_pump_itv"); %>"/><% tran("ser_app.millisec"); %>
+			<input type="checkbox" value="1" name="_open_check_send" <% nvram_checked("open_check_send", "1"); %> onclick="onclickopenchecksend(this.form)" />&nbsp;<% tran("ser_app.check_send"); %>
+                </div>
+		<div class="setting" id="id_ask_whether_open_pump">
+			<div class="setting">
+			<div class="label"><% tran("ser_app.ask_whether_open_pump_format"); %></div>
+			<input class="spaceradio" type="radio" value="1" name="ser_ask_whether_open_pump_format" <% nvram_checked("ser_ask_whether_open_pump_format","1"); %> /><% tran("share.ascii"); %>&nbsp;
+			<input class="spaceradio" type="radio" value="0" name="ser_ask_whether_open_pump_format" <% nvram_checked("ser_ask_whether_open_pump_format","0"); %> /><% tran("share.hex"); %>
+			</div>
+                        <div class="label"><% tran("ser_app.ask_whether_open_pump"); %></div>
+                        <input name="ser_ask_whether_open_pump" size="25" maxlength="50" value="<% nvram_get("ser_ask_whether_open_pump"); %>"/>
+                </div>
+		<div class="setting" id="id_ask_whether_open_pump_itv">
+                        <div class="label"><% tran("ser_app.ask_whether_open_pump_itv"); %></div>
+                        <input name="ser_ask_whether_open_pump_itv" size="8" maxlength="5" onblur="valid_range(this,500,99999,ser_app.read_electric_itv) " value="<% nvram_get("ser_ask_whether_open_pump_itv"); %>"/><% tran("ser_app.millisec"); %>
+			<input type="checkbox" value="1" name="_whether_check_send" <% nvram_checked("whether_check_send", "1"); %> onclick="onclickwhetherchecksend(this.form)" />&nbsp;<% tran("ser_app.check_send"); %>
+                </div>
+		<% ifndef("FF62535000274F2B_WATER_PUMP", "-->"); %>
+		
+		<div class="setting" id="id_hrt_packet">
+			<div class="setting">
+			<div class="label"><% tran("ser_app.heartbeatpacket"); %> HEX/ASC</div>
+			<input class="spaceradio" type="radio" value="1" name="tcst_hex_hrt" <% nvram_checked("tcst_hex_hrt","1"); %> />HEX&nbsp;
+			<input class="spaceradio" type="radio" value="0" name="tcst_hex_hrt" <% nvram_checked("tcst_hex_hrt","0"); %> />ASCII
+			</div>
+			<div class="label"><% tran("ser_app.heartbeatpacket"); %></div>
+			<input name="ser_tcp_custom_hrt" size="25" maxlength="50" value="<% nvram_get("ser_tcp_custom_hrt"); %>"/>
+		</div>
+		<div class="setting" id="id_reg_packet">
+			<div class="setting">
+			<div class="label"><% tran("ser_app.register"); %> HEX/ASC</div>
+			<input class="spaceradio" type="radio" value="1" name="tcst_hex" <% nvram_checked("tcst_hex","1"); %> />HEX&nbsp;
+			<input class="spaceradio" type="radio" value="0" name="tcst_hex" <% nvram_checked("tcst_hex","0"); %> />ASCII
+			</div>
+			<div class="setting">
+			<div class="label"><% tran("ser_app.register"); %></div>
+			<input name="ser_tcp_custom_reg" size="25" maxlength="50" value="<% nvram_get("ser_tcp_custom_reg"); %>"/>
+			</div>
+			<% ifndef("FF0520200506OJGI", "<!--"); %>
+			<div class="setting">
+			<div class="label"><% tran("ser_app.commupacket"); %></div>
+			<input name="ser_tcp_custom_commu" size="25" maxlength="160" value="<% nvram_get("ser_tcp_custom_commu"); %>"/>
+			</div>
+			<% ifndef("FF0520200506OJGI", "-->"); %>
+		</div>
+		<% ifndef("CHECK_SMS_ALARM", "<!--"); %>
+			<div id="idsms_alarm">
+					<div class= "setting" id="id_phonenum">
+                    			<div class = "label"><% tran("share.phonenum"); %></div>
+	                     	<input name="phonenum" size="80" maxlength="200" value="<% nvram_get("phonenum");%>"/>
+                       		</div>
+					<div class="setting">
+						<div class="label"><% tran("share.sms_msg"); %></div>
+						<textarea cols="60" rows="4" id="phonemsg" name="phonemsg"><% nvram_get("phonemsg"); %></textarea>
+					</div>
+			</div>
+			<div class="setting" id="listen_port_local">
+				<div class="label"><% tran("ser_app.listen_port"); %></div>
+				<input name="dev_local_port" size="8" maxlength="5" onblur="valid_range(this,0,65535,ser_app.listen_port) " value="<% nvram_get("dev_local_port"); %>"/>
+
+			</div>
+		<% ifndef("CHECK_SMS_ALARM", "-->"); %>
+		<% ifndef("SHLY", "<!--"); %>
+		<div class="setting" id="id_power_inter">
+                        <div class="label"><% tran("ser_app.reqst"); %></div>
+                        <input name="power_inter" size="8" maxlength="5" onblur="valid_range(this,1,99999,ser_app.reqst) " value="<% nvram_get("power_inter"); %>"/>
+                </div>
+                <% ifndef("SHLY", "-->"); %>
+        <% ifndef("FF62511000865170", "<!--"); %>       
+        <% show_save_serial_data(); %>
+        <% ifndef("FF62511000865170", "-->"); %>
+		<% ser_app_ioctl(); %>
+		<% ifndef("MAXON_MODBUS", "<!--"); %>
+		<div class="setting" id="id_slaveId">
+			<div class="setting">
+				<div class="label">wan access enable /disable</div>
+				<input class="spaceradio" type="radio" value="1" name="modbus_nat_en" <% nvram_checked("modbus_nat_en","1"); %> /><% tran("share.enable"); %>&nbsp;
+				<input class="spaceradio" type="radio" value="0" name="modbus_nat_en" <% nvram_checked("modbus_nat_en","0"); %> /><% tran("share.disable"); %>
+			</div>
+			<div class="setting">
+				<div class="label"><% tran("ser_app.slaveID"); %></div>
+				<input name="slaveID" size="8" maxlength="5" onblur="valid_range(this,0,255,ser_app.slaveID) " value="<% nvram_get("slaveID"); %>"/>
+			</div>
+		</div>
+		<% ifndef("MAXON_MODBUS", "-->"); %>
+		
+		<% ifndef("SER_HTTP", "<!--"); %>
+		<div class="setting" id="id_http_url">
+			<div class = "label"><% tran("ser_app.http_url"); %></div>
+			<input name="http_url" size="40" maxlength="80" onblur="valid_name(this,ser_app.http_url)" value="<% nvram_get("http_url"); %>"/>
+		</div>
+		<% ifndef("SER_HTTP", "-->"); %>
+
+<% ifndef("TYZG", "<!--"); %>
+		<div class="setting">
+			<div class="label"><% tran("ser_app.hex"); %></div>
+			<input class="spaceradio" type="radio" value="1" name="ser_hex_en" <% nvram_checked("ser_hex_en","1"); %> onclick="set_hex_en(this, true)" /><% tran("share.enable"); %>&nbsp;
+			<input class="spaceradio" type="radio" value="0" name="ser_hex_en" <% nvram_checked("ser_hex_en","0"); %> onclick="set_hex_en(this, false)" /><% tran("share.disable"); %>
+		</div>
+<% ifndef("TYZG", "-->"); %>
+<% ifndef_list("HZZY FF62544000314B91", "<!--"); %>
+		<div class="setting" id="id_inter">
+                        <div class="label"><% tran("ser_app.send_heartbeat"); %></div>
+                        <input name="send_heartbeat" size="8" maxlength="5" onblur="valid_range(this,1,99999,ser_app.heartbeat) " value="<% nvram_get("send_heartbeat"); %>"/>
+                </div>
+<% ifndef_list("HZZY FF62544000314B91", "-->"); %>
+<% ifndef("FF9020200429WBA7", "<!--"); %>
+		<div class="setting" id="id_ser_dbm_itv">
+                        <div class="label"><% tran("ser_app.ser_dbm_itv"); %></div>
+                        <input name="ser_dbm_itv" size="8" maxlength="5" onblur="valid_range(this,0,7200,ser_app.ser_dbm_itv) " value="<% nvram_get("ser_dbm_itv"); %>"/><% tran("ser_app.sec"); %>
+                </div>
+<% ifndef("FF9020200429WBA7", "-->"); %>
+		<% ifndef("FF79300000066997", "<!--"); %>
+		<div id="dataSleepId">
+		<div class="setting">
+			<div class="label">Data Delay(ms)</div>
+			<input name="data_sleep" size="8" maxlength="4" value="<% nvram_get("data_sleep");%>"/>
+		</div>
+		<div class="setting">
+			<div class="label">Data Length</div>
+			<input name="data_length" size="8" maxlength="4" value="<% nvram_get("data_length");%>"/>
+		</div>
+		</div>
+		<% ifndef("FF79300000066997", "-->"); %>
+		<% ifndef_list("F787000000909B3_IEC101104 1042101", "<!--"); %>
+		<div id="id_iec101">
+			<div class="setting">
+				<div class="label"><% tran("ser_app.comm_addr"); %></div>
+				<input name="comm_addr" size="8" maxlength="3" onblur="valid_range(this,0,255,ser_app.comm_addr) " value="<% nvram_get("comm_addr");%>"/>
+			</div>
+			<div class= "setting">
+			<div class = "label"><% tran("ser_app.resn_len"); %></div>
+				<select name="resn_len">
+					<script type="text/javascript">
+						//<![CDATA[
+						document.write("<option value=\"1\" <% nvram_selected_js("resn_len","1"); %> >" + "1" + "</option>");
+						document.write("<option value=\"2\" <% nvram_selected_js("resn_len","2"); %> >" + "2" + "</option>");
+						document.write("<option value=\"3\" <% nvram_selected_js("resn_len","3"); %> >" + "3" + "</option>");
+						//]]>
+						</script>
+				</select>
+			</div>
+			<div class= "setting">
+			<div class = "label"><% tran("ser_app.asdu_addr_len"); %></div>
+				<select name="asdu_addr_len">
+					<script type="text/javascript">
+						//<![CDATA[
+						document.write("<option value=\"1\" <% nvram_selected_js("asdu_addr_len","1"); %> >" + "1" + "</option>");
+						document.write("<option value=\"2\" <% nvram_selected_js("asdu_addr_len","2"); %> >" + "2" + "</option>");
+						document.write("<option value=\"3\" <% nvram_selected_js("asdu_addr_len","3"); %> >" + "3" + "</option>");
+						//]]>
+					</script>
+				</select>
+			</div>
+			<div class= "setting">
+				<div class = "label"><% tran("ser_app.info_addr_len"); %></div>
+				<select name="info_addr_len">
+					<script type="text/javascript">
+						//<![CDATA[
+						document.write("<option value=\"1\" <% nvram_selected_js("info_addr_len","1"); %> >" + "1" + "</option>");
+						document.write("<option value=\"2\" <% nvram_selected_js("info_addr_len","2"); %> >" + "2" + "</option>");
+						document.write("<option value=\"3\" <% nvram_selected_js("info_addr_len","3"); %> >" + "3" + "</option>");
+						//]]>
+					</script>
+				</select>
+			</div>
+			<div class="setting">
+				<div class="label"><% tran("ser_app.timesyn"); %></div>
+				<input name="timesyn" size="8" maxlength="5" value="<% nvram_get("timesyn");%>"/>
+			</div>
+			<div class="setting">
+				<div class="label"><% tran("ser_app.fullcall_cycle"); %></div>
+				<input name="fullcall_cycle" size="8" maxlength="5" value="<% nvram_get("fullcall_cycle");%>"/>
+			</div>
+			<div class="setting">
+				<div class="label"><% tran("ser_app.usr2call_cycle"); %></div>
+				<input name="usr2call_cycle" size="8" maxlength="5" value="<% nvram_get("usr2call_cycle");%>"/>
+			</div>
+			<div class="setting">
+				<div class="label"><% tran("ser_app.eleccall_cycle"); %></div>
+				<input name="eleccall_cycle" size="8" maxlength="5" value="<% nvram_get("eleccall_cycle");%>"/>
+			</div>
+			<div class="setting">
+				<div class="label"><% tran("ser_app.retrns"); %></div>
+				<input name="retrns1" size="8" maxlength="5" value="<% nvram_get("retrns1");%>"/>
+			</div>
+			<div class="setting" id="id_retrnscnt2">
+				<div class="label"><% tran("ser_app.retrnscnt"); %></div>
+				<input name="retrnscnt1" size="8" maxlength="5" value="<% nvram_get("retrnscnt1");%>"/>
+			</div>
+			
+			<div class="setting" id="id_iec_104_list">
+				<table class="table center" >
+					<% show_iec_104_list(); %>
+				</table>
+		
+				<script type="text/javascript">
+					//<![CDATA[ 
+					document.write("<input class=\"button\" type=\"button\" value=\"" + ser_app.addcmd + "\" onclick=\"add_iec_101_submit(this.form);\" />&nbsp;&nbsp;&nbsp;&nbsp;");
+					document.write("<input class=\"button\" type=\"button\" value=\"" + ser_app.delcmd + "\" onclick=\"del_iec_101_submit(this.form);\" />&nbsp;&nbsp;&nbsp;&nbsp;");
+					document.write("<input class=\"button\" type=\"button\" value=\"" + ser_app.addcmd + "\" onclick=\"add_iec_101_mut_submit(this.form);\" />");
+					document.write("<input name=\"cmd_iec104\" size=\"3\" maxlength=\"5\" value=\"\"/>");Capture(ser_app.points);
+					document.write("&nbsp;&nbsp;&nbsp;&nbsp;");
+					document.write("<input class=\"button\" type=\"button\" value=\"" + ser_app.savecmd + "\" onclick=\"save_iec_101_submit(this.form);\" />");  			
+					//]]>
+				</script>
+			</div>
+		</div>
+		<% ifndef_list("F787000000909B3_IEC101104 1042101", "-->"); %>		
+	</div>
+</fieldset><br/>
+<% ifndef_list("F787000000909B3_IEC101104 1042101", "<!--"); %>
+<div id="id_iec104">
+<fieldset>
+	<legend>104 protocol</legend>
+	<div class="setting">
+		<div class = "label"><% tran("ser_app.wkmode"); %></div> 
+		<select name="wkmode" onchange="wkmode_change(this.form.wkmode.selectedIndex,this.form)">
+			<script type="text/javascript">
+				//<![CDATA[
+				document.write("<option value=\"2\" <% nvram_selected_js("wkmode","2"); %> >" + ser_app.svr + "</option>");
+				document.write("<option value=\"1\" <% nvram_selected_js("wkmode","1"); %> >" + ser_app.cli + "</option>");
+				//]]>
+			</script>
+		</select>
+	</div>
+	<div class="setting" id="id_listen_port">
+		<div class="label"><% tran("ser_app.listen_port"); %></div>
+		<input name="listen_port" size="8" maxlength="5" onblur="valid_range(this,0,65535,ser_app.listen_port) " value="<% nvram_get("listen_port"); %>"/>
+	</div>
+	<div id="id_iec104_server">
+		<div class= "setting">
+			<div class = "label"><% tran("ser_app.server_addr"); %>&nbsp;1</div>
+			<input name="ser_remoteip2" size="25" maxlength="40" onblur="valid_name(this,ser_app.server_addr, 1)" value="<% nvram_get("ser_remoteip2"); %>"/>
+		</div>
+		<div class="setting">
+			<div class="label"><% tran("ser_app.server_port"); %>&nbsp;1</div>
+			<input name="ser_remoteport2" size="8" maxlength="5" onblur="valid_range(this,0,65535,ser_app.server_port) " value="<% nvram_get("ser_remoteport2"); %>"/>
+		</div>
+	</div>
+	<div class="setting">
+		<div class="label"><% tran("ser_app.linkaddr"); %></div>
+		<input name="linkaddr" size="8" maxlength="5" onblur="valid_range(this,0,65535,ser_app.linkaddr) " value="<% nvram_get("linkaddr"); %>"/>
+	</div>
+	<div class="setting">
+		<div class = "label"><% tran("ser_app.commlen"); %></div> 
+		<select name="commlen" >
+			<script type="text/javascript">
+				//<![CDATA[
+				document.write("<option value=\"2\" <% nvram_selected_js("commlen","2"); %> >" + "2" + "</option>");
+				document.write("<option value=\"1\" <% nvram_selected_js("commlen","1"); %> >" + "1" + "</option>");
+				//]]>
+			</script>
+		</select>
+	</div>
+	<div class="setting">
+		<div class = "label"><% tran("ser_app.resnlen"); %></div> 
+		<select name="resnlen" >
+			<script type="text/javascript">
+				//<![CDATA[
+				document.write("<option value=\"2\" <% nvram_selected_js("resnlen","2"); %> >" + "2" + "</option>");
+				document.write("<option value=\"1\" <% nvram_selected_js("resnlen","1"); %> >" + "1" + "</option>");
+				//]]>
+			</script>
+		</select>
+	</div>
+	<div class="setting">
+		<div class = "label"><% tran("ser_app.infolen"); %></div> 
+		<select name="infolen" >
+			<script type="text/javascript">
+				//<![CDATA[
+				document.write("<option value=\"3\" <% nvram_selected_js("infolen","3"); %> >" + "3" + "</option>");
+				document.write("<option value=\"1\" <% nvram_selected_js("infolen","1"); %> >" + "1" + "</option>");
+				document.write("<option value=\"2\" <% nvram_selected_js("infolen","2"); %> >" + "2" + "</option>");	
+				//]]>
+				</script>
+		</select>
+	</div>
+    <% show_iec104_settings(); %>
+</fieldset><br/>
+</div>
+<% ifndef_list("F787000000909B3_IEC101104 1042101", "-->"); %>
+<% ifndef("GPS101", "<!--"); %>
+<fieldset>
+		<legend><% tran("smtgw.comcfg"); %></legend>
+		<div class= "setting">
+			<div class = "label"><% tran("ser_app.baudrate"); %></div>
+			<select name="ser_baudrate1">
+				<script type="text/javascript">
+					//<![CDATA[
+					document.write("<option value=\"1\" <% nvram_selected_js("ser_baudrate1","1"); %> >" + ser_app.baudrate1 + "</option>");
+					document.write("<option value=\"2\" <% nvram_selected_js("ser_baudrate1","2"); %> >" + ser_app.baudrate2 + "</option>");
+					document.write("<option value=\"3\" <% nvram_selected_js("ser_baudrate1","3"); %> >" + ser_app.baudrate3 + "</option>");
+					document.write("<option value=\"4\" <% nvram_selected_js("ser_baudrate1","4"); %> >" + ser_app.baudrate4 + "</option>");
+					document.write("<option value=\"5\" <% nvram_selected_js("ser_baudrate1","5"); %> >" + ser_app.baudrate5 + "</option>");
+					document.write("<option value=\"6\" <% nvram_selected_js("ser_baudrate1","6"); %> >" + ser_app.baudrate6 + "</option>");
+					document.write("<option value=\"7\" <% nvram_selected_js("ser_baudrate1","7"); %> >" + ser_app.baudrate7 + "</option>");
+					document.write("<option value=\"8\" <% nvram_selected_js("ser_baudrate1","8"); %> >" + ser_app.baudrate8 + "</option>");
+					document.write("<option value=\"9\" <% nvram_selected_js("ser_baudrate1","9"); %> >" + ser_app.baudrate9 + "</option>");
+					document.write("<option value=\"10\" <% nvram_selected_js("ser_baudrate1","10"); %> >" + ser_app.baudrate10 + "</option>");
+					//document.write("<option value=\"11\" <% nvram_selected_js("ser_baudrate1","11"); %> >" + ser_app.baudrate11 + "</option>");
+					//]]>
+					</script>
+			</select>
+		</div>
+		<div class="setting">
+			 <div class = "label"><% tran("ser_app.databit"); %></div>	
+			 <select name="ser_databit1">
+					<script type="text/javascript">
+					//<![CDATA[
+					document.write("<option value=\"1\" <% nvram_selected_js("ser_databit1","1"); %> >" + ser_app.databit8 + "</option>");
+					document.write("<option value=\"2\" <% nvram_selected_js("ser_databit1","2"); %> >" + ser_app.databit7 + "</option>");
+					document.write("<option value=\"3\" <% nvram_selected_js("ser_databit1","3"); %> >" + ser_app.databit6 + "</option>");
+					document.write("<option value=\"4\" <% nvram_selected_js("ser_databit1","4"); %> >" + ser_app.databit5 + "</option>");
+					//]]>
+					</script>
+				</select>
+			</div>
+		<div class="setting">
+                         <div class = "label"><% tran("ser_app.stopbit"); %></div> 
+                         <select name="ser_stopbit1">
+                                <script type="text/javascript">
+                                //<![CDATA[
+                                document.write("<option value=\"1\" <% nvram_selected_js("ser_stopbit1","1"); %> >" + ser_app.stopbit1 + "</option>");
+                                document.write("<option value=\"2\" <% nvram_selected_js("ser_stopbit1","2"); %> >" + ser_app.stopbit2 + "</option>");
+                                //]]>
+                                </script>
+                        </select>
+                </div>
+		<div class="setting">
+                         <div class = "label"><% tran("ser_app.parity"); %></div>
+                         <select name="ser_parity1">
+                                <script type="text/javascript">
+                                //<![CDATA[
+                                document.write("<option value=\"1\" <% nvram_selected_js("ser_parity1","1"); %> >" + ser_app.parity_n + "</option>");
+                                document.write("<option value=\"2\" <% nvram_selected_js("ser_parity1","2"); %> >" + ser_app.parity_o + "</option>");
+								document.write("<option value=\"3\" <% nvram_selected_js("ser_parity1","3"); %> >" + ser_app.parity_e + "</option>");
+                                //]]>
+                                </script>
+                        </select>
+                </div>
+		 <div class="setting">
+                         <div class = "label"><% tran("ser_app.flowcontrol"); %></div>
+                         <select name="ser_flowcontrol1">
+                                <script type="text/javascript">
+                                //<![CDATA[
+                                document.write("<option value=\"1\" <% nvram_selected_js("ser_flowcontrol1","1"); %> >" + ser_app.flowcontrol_n + "</option>");
+                                document.write("<option value=\"2\" <% nvram_selected_js("ser_flowcontrol1","2"); %> >" + ser_app.flowcontrol_h + "</option>");
+                                document.write("<option value=\"3\" <% nvram_selected_js("ser_flowcontrol1","3"); %> >" + ser_app.flowcontrol_s + "</option>");
+                                //]]>
+                                </script>
+                        </select>
+                </div>
+	</fieldset><br/>
+<% ifndef("GPS101", "-->"); %>

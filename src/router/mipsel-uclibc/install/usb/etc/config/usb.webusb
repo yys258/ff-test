@@ -1,0 +1,36 @@
+<h2><% tran("usb.usb_legend"); %></h2>
+<fieldset>
+	<legend><% tran("usb.usb_legend"); %></legend>
+		<div class="setting">
+			<div class="label"><% tran("usb.usb_storage"); %></div>
+			<input class="spaceradio" type="radio" value="1" name="usb_storage_en" <% nvram_checked("usb_storage_en","1"); %> onclick="show_layer_ext(this, 'idusbstor', true)" /><% tran("share.enable"); %>&nbsp;
+			<input class="spaceradio" type="radio" value="0" name="usb_storage_en" <% nvram_checked("usb_storage_en","0"); %> onclick="show_layer_ext(this, 'idusbstor', false)" /><% tran("share.disable"); %>
+		</div>
+		<div class="setting" <% nvram_check_format(); %> >
+		<div class="label"><% tran("usb.isformat"); %></div>
+		<script type="text/javascript">
+		  //<![CDATA[
+		  document.write("<input class=\"button\" type=\"button\" value=\"" + usb.isformat + "\" onclick=\"do_emmc_(this.form);\" />");
+		  //]]>
+      </script>
+
+		</div>
+			<div id="idusbstor">
+						<div class="setting">
+                        		<div class="label"><% tran("usb.stat"); %></div>
+                        		<span id="usb_status"><% show_usb_status(); %></span><br />
+                		</div>
+						<div class="setting">
+                        		<div class="label"><% tran("usb.file"); %></div>
+                        		<span id="file_type"><% show_file_type(); %></span><br />
+                		</div>
+				<fieldset>	
+				<legend><% tran("usb.usb_diskinfo"); %></legend>
+					<div class="setting">
+					<span id="disk_status"><% show_usb_diskinfo(); %></span>&nbsp;
+					</div>
+				</fieldset><br />
+
+
+			</div>
+</fieldset><br/>

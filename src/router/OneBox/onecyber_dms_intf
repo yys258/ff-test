@@ -1,0 +1,548 @@
+#!/bin/sh
+
+module_intf=usb0
+
+get_OneBox_Info01()
+{
+    product_name=$(grep 'product_name' /tmp/third_party/data/infodate/OneBox_Info01 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    manufacturer=$(grep 'manufacturer' /tmp/third_party/data/infodate/OneBox_Info01 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    module_manufacturer=$(grep 'moduleManufacturer' /tmp/third_party/data/infodate/OneBox_Info01 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    module_type=$(grep 'moduleType' /tmp/third_party/data/infodate/OneBox_Info01 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    module_version=$(grep 'moduleVersion' /tmp/third_party/data/infodate/OneBox_Info01 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    cpu_model=$(grep 'cpuModel' /tmp/third_party/data/infodate/OneBox_Info01 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    ram_size=$(grep 'ramSize' /tmp/third_party/data/infodate/OneBox_Info01 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    flash_size=$(grep 'flashSize' /tmp/third_party/data/infodate/OneBox_Info01 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    module_mac=$(grep 'mac' /tmp/third_party/data/infodate/OneBox_Info01 | awk -F ':' '{print substr($0, length($1)+2)}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    module_ip=$(grep 'moduleIP' /tmp/third_party/data/infodate/OneBox_Info01 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+
+    echo "$product_name|$manufacturer|$module_manufacturer|$module_type|$module_version|$cpu_model|$ram_size|$flash_size|$module_mac|$module_ip"
+}
+
+get_OneBox_Info02()
+{
+    hardwareVersion=$(grep 'hardwareVersion' /tmp/third_party/data/infodate/OneBox_Info02 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    softwareVersion=$(grep 'softwareVersion' /tmp/third_party/data/infodate/OneBox_Info02 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    imei=$(grep 'imei' /tmp/third_party/data/infodate/OneBox_Info02 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    imsi=$(grep 'imsi' /tmp/third_party/data/infodate/OneBox_Info02 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    iccid=$(grep 'iccid' /tmp/third_party/data/infodate/OneBox_Info02 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    sn=$(nvram get SN)
+
+    # 没有物联卡时无法自动注册，可在指定文件中写入模拟IMSI和ICCID，删除后将使用实际卡信息
+    if [ -f "/tmp/third_party/data/test_simcard" ]; then
+        imsi=$(awk '{print $1}' /tmp/third_party/data/test_simcard)
+        iccid=$(awk '{print $2}' /tmp/third_party/data/test_simcard)
+    fi
+
+    echo "$hardwareVersion|$softwareVersion|$imei|$imsi|$iccid|$sn"
+}
+
+get_OneBox_Status()
+{
+    localTime=$(grep 'localTime' /tmp/third_party/data/infodate/OneBox_Status | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    runTime=$(grep 'runTime' /tmp/third_party/data/infodate/OneBox_Status | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    CPU=$(grep 'CPU' /tmp/third_party/data/infodate/OneBox_Status | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    RAM=$(grep 'RAM' /tmp/third_party/data/infodate/OneBox_Status | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    Flash=$(grep 'Flash' /tmp/third_party/data/infodate/OneBox_Status | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    temperature=$(grep 'temperature' /tmp/third_party/data/infodate/OneBox_Status | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+
+    echo "$localTime|$runTime|$CPU|$RAM|$Flash|$temperature"
+}
+
+get_OneBox_NetInfo01()
+{
+    downlinkSINR=$(grep 'downlinkSINR' /tmp/third_party/data/infodate/OneBox_NetInfo01 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    downlinkCQI=$(grep 'downlinkCQI' /tmp/third_party/data/infodate/OneBox_NetInfo01 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    uplinkMCS=$(grep 'uplinkMCS' /tmp/third_party/data/infodate/OneBox_NetInfo01 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    downlinkMCS=$(grep 'downlinkMCS' /tmp/third_party/data/infodate/OneBox_NetInfo01 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    downlinkBLER=$(grep 'downlinkBLER' /tmp/third_party/data/infodate/OneBox_NetInfo01 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    DevTransPower=$(grep 'DevTransPower' /tmp/third_party/data/infodate/OneBox_NetInfo01 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    uplinkPeakRate=
+    downlinkPeakRate=
+    uplinkAverageRate=
+    downlinkAverageRate=
+
+    echo "$downlinkSINR|$downlinkCQI|$uplinkMCS|$downlinkMCS|$downlinkBLER|$DevTransPower|$uplinkPeakRate|$downlinkPeakRate|$uplinkAverageRate|$downlinkAverageRate"
+}
+
+get_OneBox_NetInfo02()
+{
+    cellID=$(grep 'cellID' /tmp/third_party/data/infodate/OneBox_NetInfo02 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    sliceID=$(grep 'sliceID' /tmp/third_party/data/infodate/OneBox_NetInfo02 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    pci=$(grep 'PCI' /tmp/third_party/data/infodate/OneBox_NetInfo02 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    sysmode=$(grep 'sysmode' /tmp/third_party/data/infodate/OneBox_NetInfo02 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    CellEARFCN=$(grep 'CellEARFCN' /tmp/third_party/data/infodate/OneBox_NetInfo02 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    cellBandwidth=$(grep 'cellBandwidth' /tmp/third_party/data/infodate/OneBox_NetInfo02 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    APN_DNN=$(grep 'APN_DNN' /tmp/third_party/data/infodate/OneBox_NetInfo02 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+
+    echo "$cellID|$sliceID|$pci|$sysmode|$CellEARFCN|$cellBandwidth|$APN_DNN"
+}
+
+get_OneNET_LBS()
+{
+    mnc=$(grep 'mnc' /tmp/third_party/data/infodate/OneNET_LBS | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    mcc=$(grep 'mcc' /tmp/third_party/data/infodate/OneNET_LBS | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    lac=$(grep 'lac' /tmp/third_party/data/infodate/OneNET_LBS | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    cid=$(grep 'cid' /tmp/third_party/data/infodate/OneNET_LBS | awk -F ':' '{print $2}' |sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    networkType=$(grep 'networkType' /tmp/third_party/data/infodate/OneNET_LBS | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    ss=$(grep 'ss' /tmp/third_party/data/infodate/OneNET_LBS | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    signalLength=$(grep 'signalLength' /tmp/third_party/data/infodate/OneNET_LBS | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    ta=$(grep 'ta' /tmp/third_party/data/infodate/OneNET_LBS | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    flag=$(grep 'flag' /tmp/third_party/data/infodate/OneNET_LBS | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+
+    echo "$mnc|$mcc|$lac|$cid|$networkType|$ss|$signalLength|$ta|$flag"
+}
+
+get_OneBox_RSRP()
+{
+    cmcc=$(grep 'cmcc' /tmp/third_party/data/infodate/downlinkRSRP | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    cucc=$(grep 'cucc' /tmp/third_party/data/infodate/downlinkRSRP | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    ctcc=$(grep 'ctcc' /tmp/third_party/data/infodate/downlinkRSRP | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+
+    echo "$cmcc|$cucc|$ctcc"
+}
+
+get_OneBox_RSSI()
+{
+    cmcc=$(grep 'cmcc' /tmp/third_party/data/infodate/downlinkRSSI | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    cucc=$(grep 'cucc' /tmp/third_party/data/infodate/downlinkRSSI | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    ctcc=$(grep 'ctcc' /tmp/third_party/data/infodate/downlinkRSSI | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+
+    echo "$cmcc|$cucc|$ctcc"
+}
+
+get_OneBox_AccessDevice()
+{
+    sub_devs=$(grep -r "br0" /proc/net/arp)
+
+    if [ -n "$sub_devs" ]; then
+        sub_devs_num=$(grep -r "br0" /proc/net/arp | wc -l)
+        echo -n "$sub_devs_num;"
+
+        echo "$sub_devs" | while read -r sub_dev; do
+            ip=$(echo "$sub_dev" | awk '{print $1}')
+            mac=$(echo "$sub_dev" | awk '{print $4}')
+            name=$(grep -i "$mac" /tmp/dnsmasq.leases | awk '{print $4}')
+
+            flags=$(echo "$sub_dev" | awk '{print $3}')
+            if [ "$flags" = "0x2" ]; then
+                online=1
+            elif [ "$flags" = "0x0" ]; then
+                online=0
+            fi
+
+            wifi_24G_on=$(nvram get wl0_net_mode)
+            wifi_58G_on=$(nvram get wl0_5G_net_mode)
+
+            if [ -n "$wifi_24G_on" ] && [ "$wifi_24G_on" != "disabled" ]; then
+                iwinfo_24G_exist=$(wlanconfig ath0 list sta | grep -i "$mac")
+            fi
+
+            if [ -n "$wifi_58G_on" ] && [ "$wifi_58G_on" != "disabled" ]; then
+                iwinfo_58G_exist=$(wlanconfig ath1 list sta | grep -i "$mac")
+            fi
+
+            if [ -n "$iwinfo_24G_exist" ] || [ -n "$iwinfo_58G_exist" ]; then
+                wirelessconnet=1
+            else
+                wirelessconnet=0
+            fi
+
+            uplinkRate=
+            downlinkRate=
+            uplink5minsum=
+            downlink5minsum=
+
+            echo -n "$wirelessconnet|$name|$online|$ip|$mac|$uplinkRate|$downlinkRate|$uplink5minsum|$downlink5minsum;"
+        done
+    fi
+
+    echo -e "\n"    
+}
+
+get_OneBox_WifiInfo()
+{
+    if [ "$1" = "2.4G" ]; then
+        wifi_intf=wl0
+    elif [ "$1" = "5.8G" ]; then
+        wifi_intf=wl0_5G
+    fi
+
+    wifi_on=$(nvram get ${wifi_intf}_net_mode)
+    wifi_broadcast=$(nvram get ${wifi_intf}_closed)
+    wifi_ssid=$(nvram get ${wifi_intf}_ssid)
+    wifi_password=$(nvram get ${wifi_intf}_wpa_psk)
+    wifi_encryption=$(nvram get ${wifi_intf}_security_mode)
+    wifi_algorithm=$(nvram get ${wifi_intf}_crypto)
+
+    if [ "$wifi_on" = "disabled" ]; then
+        wifi_on=2
+    else
+        wifi_on=1
+    fi
+
+    if [ "$wifi_broadcast" = "0" ]; then
+        wifi_broadcast=1
+    elif [ "$wifi_broadcast" = "1" ]; then
+        wifi_broadcast=2
+    fi
+
+    if [ -n "$wifi_encryption" ]; then
+        case $wifi_encryption in
+            "psk" | "wpa") wifi_encryption="WPA";;
+            "psk2" | "wpa2") wifi_encryption="WPA2";;
+            "psk psk2" | "wpa wpa2") wifi_encryption="WPA2 Mixed";;
+            "disabled") wifi_encryption="none";;
+        esac
+    fi
+
+    if [ -n "$wifi_algorithm" ]; then
+        case $wifi_algorithm in
+            "tkip+aes") wifi_algorithm=1;;
+            "tkip") wifi_algorithm=2;;
+            "aes") wifi_algorithm=3;;
+            "off") wifi_algorithm=0;;
+        esac
+    fi
+
+    echo "$wifi_on|$wifi_broadcast|$wifi_ssid|$wifi_algorithm|$wifi_encryption|$wifi_password"
+}
+
+set_OneBox_WifiInfo()
+{
+    type=$(echo "$@" | awk -F ', ' '{print $1}' | sed 's/,//g')
+    on=$(echo "$@" | awk -F ', ' '{print $2}' | sed 's/,//g')
+    broadcast=$(echo "$@" | awk -F ', ' '{print $3}' | sed 's/,//g')
+    ssid=$(echo "$@" | awk -F ', ' '{print $4}' | sed 's/,//g')
+    algorithm=$(echo "$@" | awk -F ', ' '{print $5}' | sed 's/,//g')
+    encryption=$(echo "$@" | awk -F ', ' '{print $6}' | sed 's/,//g')
+    password=$(echo "$@" | awk -F ', ' '{print $7}' | sed 's/,//g')
+
+    if [ "$type" = "2.4G" ]; then
+        wifi_intf=wl0
+        net_mode=mixed
+    elif [ "$type" = "5.8G" ]; then
+        wifi_intf=wl0_5G
+        net_mode=ac
+    else
+        return 1
+    fi
+
+    if [ "$on" = "1" ]; then
+        nvram set ${wifi_intf}_net_mode="$net_mode"
+    elif [ "$on" = "2" ]; then
+        nvram set ${wifi_intf}_net_mode=disabled
+    else
+        return 1
+    fi
+
+    if [ "$broadcast" = "1" ]; then
+        nvram set ${wifi_intf}_closed=0
+    elif [ "$broadcast" = "2" ]; then
+        nvram set ${wifi_intf}_closed=1
+    else
+        return 1
+    fi
+
+    [ -n "$ssid" ] && nvram set ${wifi_intf}_ssid="$ssid"
+
+    if [ -n "$password" ]; then
+        nvram set ${wifi_intf}_wpa_psk="$password"
+    else
+        nvram set ${wifi_intf}_wpa_psk=""
+    fi
+
+    if [ -n "$encryption" ] && [ -n "$algorithm" ]; then
+        case $encryption in
+        "none") nvram set ${wifi_intf}_security_mode="disabled";;
+        "WPA") nvram set ${wifi_intf}_security_mode="psk";;
+        "WPA2") nvram set ${wifi_intf}_security_mode="psk2";;
+        "WPA2 Mixed") nvram set ${wifi_intf}_security_mode="psk psk2";;
+        *) return 2
+        esac
+
+        if [ "$encryption_crypto" != "none" ]; then
+            case $algorithm in
+            1) nvram set ${wifi_intf}_crypto=tkip+aes;;
+            2) nvram set ${wifi_intf}_crypto=tkip;;
+            3) nvram set ${wifi_intf}_crypto=aes;;
+            0) nvram set ${wifi_intf}_crypto="off";;
+            *) return 2
+            esac
+        fi
+    fi
+
+    # 设置默认值 #
+    #nvram set ${wifi_intf}_mode=ap
+    #nvram set ${wifi_intf}_channel=0
+    #nvram set ${wifi_intf}_nbw=Auto
+
+    nvram commit
+
+    {
+        sleep 3
+        startservice configurewifi
+    } &
+
+    return 0
+}
+
+get_OneBox_WifiBlackWhite()
+{
+    BlackWhiteEnable=$(nvram get macfilter_enable)
+
+    if [ "$BlackWhiteEnable" = "0" ]; then
+        BlackWhite=1
+    else
+        BlackWhitePolicy=$(nvram get macfilter_policy)
+        if [ "$BlackWhitePolicy" = "DROP" ]; then
+            BlackWhite=2
+        elif [ "$BlackWhitePolicy" = "ACCEPT" ]; then
+            BlackWhite=3
+        fi
+
+        mac_amount=$(nvram get macfilter_amount)
+        #mac_lists=$(nvram get macfilter_entries | awk -F '|' '{for (i=1; i<=NF; i++) {gsub(/^ +| +$/, "", $i); print $i}}')
+		mac_lists=$(nvram get macfilter_entries | tr -s '\n' ' ' | awk -F '|' '{for (i=1; i<=NF; i++) {gsub(/^ +| +$/, "", $i);if (length($i) > 0) print $i}}')
+    fi
+
+    echo -n "$BlackWhite;"
+
+    if [ -n "$mac_lists" ]; then
+        echo -n "$mac_amount;"
+
+        echo "$mac_lists" | while read -r mac; do
+            remark=$(grep -i "$mac" /proc/net/arp | grep 'br0' | awk '{print $1}')
+            enableRule=1
+
+            echo -n "$mac,$remark,$enableRule;"
+        done
+    fi
+
+    echo -e "\n"
+}
+
+set_OneBox_WifiBlackWhite()
+{
+    BlackWhite=$(echo "$1" | sed 's/,//')
+
+    shift 1
+    mac_amount=$(echo "$@" | awk -F ', ' '{print NF}')
+    mac_lists=$(echo "$@" | sed 's/, / | /g' | sed 's/,//')
+
+    if [ "$BlackWhite" = "1" ]; then
+        nvram set macfilter_enable=0
+    elif [ "$BlackWhite" = "2" ] && [ "$mac_amount" -gt 0 ]; then
+        nvram set macfilter_enable=1
+        nvram set macfilter_policy=DROP
+    elif [ "$BlackWhite" = "3" ] && [ "$mac_amount" -gt 0 ]; then
+        nvram set macfilter_enable=1
+        nvram set macfilter_policy=ACCEPT
+    else
+        return -1
+    fi
+
+    nvram set macfilter_amount="$mac_amount"
+    nvram set macfilter_amount_temp="$mac_amount"
+    nvram set macfilter_entries="$mac_lists"
+    nvram set macfilter_entries_temp="$mac_lists"
+
+    nvram commit
+
+    {
+        sleep 3
+
+        startservice macfilter
+        startservice wan_done
+    } &
+
+    return 0
+}
+
+get_OneBox_OtaInfo()
+{
+    version=$(grep 'softwareVersion' /tmp/third_party/data/infodate/OneBox_Info02 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    module="default"
+
+    echo "$version|$module"
+}
+
+Set_OneBox_OtaUpgrade()
+{
+    if [ -z "$1" ] || [ -z "$2" ]; then
+        return 1
+    fi
+
+    url=$1
+    md5Check=$2
+    saveFile="/tmp/upgrade.bin"
+
+    [ -n "$url" ] && wget -O "$saveFile" "$url" -q 2>&1
+    if [ ! -f "$saveFile" ]; then
+        return 2
+    fi
+
+    [ -n "$md5Check" ] && ret=$(md5sum "$saveFile" | awk '{print $1}')
+    if [ "$ret" != "$md5Check" ]; then
+        return 3
+    fi
+
+    ret=$(/usr/sbin/sysupgrade.sh "$saveFile" | grep 'Upgrade completed!')
+    if [ -z "ret" ]; then
+        return 4
+    fi
+
+    return 0
+}
+
+get_OneBox_ServAddr()
+{
+    ManageAddr=$(grep 'ManageAddr' /tmp/third_party/data/app | awk -F ':' '{print substr($0, length($1)+2)}' | sed -e 's/\r//g' -e 's/ //g')
+    ConnectAddr=$(grep 'ConnectAddr' /tmp/third_party/data/app | awk -F ':' '{print substr($0, length($1)+2)}' | sed -e 's/\r//g' -e 's/ //g')
+    ConnectType=$(grep 'ConnectType' /tmp/third_party/data/app | awk -F ':' '{print substr($0, length($1)+2)}' | sed -e 's/\r//g' -e 's/ //g')
+    ReportPeriod=$(grep 'ReportPeriod' /tmp/third_party/data/app | awk -F ':' '{print substr($0, length($1)+2)}' | sed -e 's/\r//g' -e 's/ //g')
+    RemoteManage=$(grep 'RemoteManage' /tmp/third_party/data/app | awk -F ':' '{print substr($0, length($1)+2)}' | sed -e 's/\r//g' -e 's/ //g')
+
+    echo "$ManageAddr|$ConnectAddr|$ConnectType|$ReportPeriod|$RemoteManage"
+}
+
+get_OneBox_AutoRegToken()
+{
+    deviceModel=$(grep product_name /tmp/third_party/data/infodate/OneBox_Info01 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    manufacturer=$(grep manufacturer /tmp/third_party/data/infodate/OneBox_Info01 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+    imei=$(grep imei /tmp/third_party/data/infodate/OneBox_Info02 | awk -F ':' '{print $2}' | sed -e 's/\r//g' -e 's/^[ ]*//g' -e 's/[ ]*$//g')
+
+    key=$(echo -n "$manufacturer.$deviceModel" | md5sum | awk '{print substr($0, 17, 16)}')
+    token=$(echo -n "$key.$imei" | md5sum | awk '{print $1}')
+
+    echo "$token"
+}
+
+get_OneBox_enableLAN()
+{
+    enableLANChain=$(iptables -L -t mangle | grep 'Chain enableLAN')
+    if [ -n "$enableLANChain" ]; then
+        policy=$(iptables -t mangle -L enableLAN --line-numbers | awk 'NR==3 {print $2}')
+        if [ "$policy" = "ACCEPT" ]; then
+            enableLAN="true"
+        elif [ "$policy" = "DROP" ]; then
+            enableLAN="false"
+        fi
+    else
+        enableLAN="true"
+    fi
+
+    echo "$enableLAN"
+}
+
+set_OneBox_enableLAN()
+{
+    enableLANChain=$(iptables -L -t mangle | grep 'Chain enableLAN')
+    if [ -z "$enableLANChain" ]; then
+        iptables -t mangle -N enableLAN
+        iptables -t mangle -I enableLAN -j ACCEPT
+        iptables -t mangle -A FORWARD -j enableLAN
+		
+		ip6tables -t mangle -N enableLAN
+        ip6tables -t mangle -I enableLAN -j ACCEPT
+        ip6tables -t mangle -A FORWARD -j enableLAN
+    fi
+
+    if [ "$1" = "true" ]; then
+        iptables -t mangle -R enableLAN 1 -j ACCEPT
+    else
+        iptables -t mangle -R enableLAN 1 -j DROP
+    fi
+
+    return 0
+}
+
+get_OneBox_wan_flow_period()
+{
+    if [ "$1" = "rx" ]; then
+        if [ "$2" = "1" ]; then
+            flow=$(grep "$module_intf" /proc/net/dev | awk '{print $2}')
+
+            echo "$flow" > /tmp/third_party/data/wan_flow_rx
+            sync
+        else
+            prev_flow=$(cat /tmp/third_party/data/wan_flow_rx)
+
+            flow=$(grep "$module_intf" /proc/net/dev | awk '{print $2}')
+
+            echo "$flow" > /tmp/third_party/data/wan_flow_rx
+            sync
+
+            flow=$(($flow - $prev_flow))
+        fi
+    elif [ "$1" = "tx" ]; then
+        if [ "$2" = "1" ]; then
+            flow=$(grep "$module_intf" /proc/net/dev | awk '{print $10}')
+
+            echo "$flow" > /tmp/third_party/data/wan_flow_tx
+            sync
+        else
+            prev_flow=$(cat /tmp/third_party/data/wan_flow_tx)
+
+            flow=$(grep "$module_intf" /proc/net/dev | awk '{print $10}')
+
+            echo "$flow" > /tmp/third_party/data/wan_flow_tx
+            sync
+
+            flow=$(($flow - $prev_flow))
+        fi
+    fi
+
+    echo "$flow"
+}
+################################################################################
+if [ $# = 0 ]; then
+    logger -t "$0" "No input parameters"
+else
+    if [ "$1" = "Get_Info01" ]; then
+        get_OneBox_Info01
+    elif [ "$1" = "Get_Info02" ]; then
+        get_OneBox_Info02
+    elif [ "$1" = "Get_Status" ]; then
+        get_OneBox_Status
+    elif [ "$1" = "Get_NetInfo01" ]; then
+        get_OneBox_NetInfo01
+    elif [ "$1" = "Get_NetInfo02" ]; then
+        get_OneBox_NetInfo02
+    elif [ "$1" = "Get_LBS" ]; then
+        get_OneNET_LBS
+    elif [ "$1" = "Get_RSRP" ]; then
+        get_OneBox_RSRP
+    elif [ "$1" = "Get_RSSI" ]; then
+        get_OneBox_RSSI
+    elif [ "$1" = "Get_AccessDevice" ]; then
+        get_OneBox_AccessDevice
+    elif [ "$1" = "Get_WiFi" ]; then
+        shift 1
+        get_OneBox_WifiInfo "$@"
+    elif [ "$1" = "Set_WiFi" ]; then
+        shift 1
+        set_OneBox_WifiInfo "$@"
+    elif [ "$1" = "Get_WiFiBlackWhite" ]; then
+        get_OneBox_WifiBlackWhite
+    elif [ "$1" = "Set_WiFiBlackWhite" ]; then
+        shift 1
+        set_OneBox_WifiBlackWhite "$@"
+    elif [ "$1" = "Get_OtaInfo" ]; then
+        get_OneBox_OtaInfo
+    elif [ "$1" = "Set_OtaUpgrade" ]; then
+        shift 1
+        Set_OneBox_OtaUpgrade "$@"
+    elif [ "$1" = "Get_ServAddr" ]; then
+        get_OneBox_ServAddr
+    elif [ "$1" = "Get_AutoRegToken" ]; then
+        get_OneBox_AutoRegToken
+    elif [ "$1" = "Get_enableLAN" ]; then
+        get_OneBox_enableLAN
+    elif [ "$1" = "Set_enableLAN" ]; then
+        shift 1
+        set_OneBox_enableLAN "$@"
+    elif [ "$1" = "Get_wan_flow_period" ]; then
+        shift 1
+        get_OneBox_wan_flow_period "$@"
+    fi
+fi

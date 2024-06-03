@@ -1,0 +1,68 @@
+#!/bin/sh
+
+
+# udhcpc script edited by Tim Riker <Tim@Rikers.org>
+ 
+[ -z "$1" ] && echo "Error: should be called from udhcpc" && exit 1
+ 
+RESOLV_CONF="/etc/resolv.conf"
+[ -n "$broadcast" ] && BROADCAST="broadcast $broadcast"
+[ -n "$subnet" ] && NETMASK="netmask $subnet"
+
+do_deconfig()
+{
+	nvram set ${interface}_ipaddr 	"0.0.0.0"
+	nvram set ${interface}_netmask   "0.0.0.0"
+	nvram set ${interface}_gateway   "0.0.0.0"
+	nvram unset ${interface}_dns 
+}
+
+save_nvram()
+{
+	nvram set ${interface}_ipaddr 	 $ip
+	nvram set ${interface}_netmask   $subnet
+	nvram set ${interface}_gateway   $router
+	nvram set ${interface}_dns       $dns
+}
+
+use_sub_link_gw=`nvram get use_sub_link_gw`
+
+case "$1" in
+	deconfig)
+    #echo "udhcpc default.script deconfig set 1.11" > /tmp/1.txt
+		#/sbin/ifconfig $interface 192.168.1.11 #0.0.0.0
+		
+		do_deconfig $interface
+		
+		;; 
+	renew|bound)
+		/sbin/ifconfig $interface $ip $BROADCAST $NETMASK
+		
+		if [ -n "$router" ] ; then
+			echo "Deleting routers"
+			while route del default gw 0.0.0.0 dev $interface 2>/dev/null ; do
+				:
+			done
+ 
+			save_nvram
+			
+			if [ "$use_sub_link_gw" = "1" ]; then
+				for i in $router ; do
+					/sbin/route add default gw $i dev $interface
+				done
+			fi
+		fi
+	 
+		if [ "$use_sub_link_gw" = "1" ]; then
+			echo -n > $RESOLV_CONF
+			[ -n "$domain" ] && echo search $domain >> $RESOLV_CONF
+			for i in $dns ; do
+				echo adding dns $i
+				echo nameserver $i >> $RESOLV_CONF
+			done
+		fi
+
+		;;
+esac
+
+exit 0

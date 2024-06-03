@@ -1,0 +1,31 @@
+multicall.o: multicall.c \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdc-predef.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdio.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/features.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/glibc-types.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/cdefs.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/alltypes.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/string.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/strings.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdbool.h \
+ ../config.h
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdc-predef.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdio.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/features.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/glibc-types.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/cdefs.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/alltypes.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/string.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/strings.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdbool.h:
+
+../config.h:

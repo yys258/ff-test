@@ -1,0 +1,945 @@
+<h2><% tran("service.l2tp_legend"); %></h2>
+<fieldset>
+	<legend><% tran("service.l2tp_legend"); %></legend>
+	<div class="setting">
+		<div class="label"><% tran("service.l2tp_option"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_client_enable" value="1" <% nvram_checked("l2tp_client_enable", "1"); %> onclick="show_layer_ext(this, 'idl2tpcli', true)" /><% tran("share.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_client_enable" value="0" <% nvram_checked("l2tp_client_enable", "0"); %> onclick="show_layer_ext(this, 'idl2tpcli', false)" /><% tran("share.disable"); %>
+	</div>
+<div id="idl2tpcli">
+<div class="setting">
+	<div class="label"><% tran("service.l2tp_name"); %></div>
+	<input name="l2tp_hostname" size="40" maxlength="63" onblur="valid_name(this,service.l2tp_name)" value="<% nvram_get("l2tp_hostname"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.usrname"); %></div>
+	<input name="l2tp_username" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_username"); %>" />
+</div>
+<% ifdef("HAVE_OUHUA", "<!--"); %>
+<div class="setting">
+	<div class="label"><% tran("share.passwd"); %></div>
+	<input id="l2tp_passwd" name="l2tp_passwd" size="40" maxlength="63" onblur="valid_name(this,share.passwd)" type="password" value="<% nvram_get("l2tp_passwd"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_passwd_unmask" value="0" onclick="setElementMask('l2tp_passwd', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<% ifdef("HAVE_OUHUA", "-->"); %>
+<% ifndef("HAVE_OUHUA", "<!--"); %>
+<div class="setting">
+	<div class="label"><% tran("share.passwd"); %></div>
+	<input id="l2tp_passwd" name="l2tp_passwd" size="40" maxlength="63" onblur="valid_name(this,share.passwd)" type="password" value="<% nvram_get("l2tp_passwd"); %>" />&nbsp;&nbsp;&nbsp;
+</div>
+<div class="setting">
+	<div class="label"><% tran("management.pass_conf"); %></div>
+	<input name="l2tp_passwd1" size="40" maxlength="63" onblur="valid_name(this,share.passwd)" type="password" value="<% nvram_get("l2tp_passwd1"); %>" />&nbsp;&nbsp;&nbsp;
+</div>
+<% ifndef("HAVE_OUHUA", "-->"); %>
+<div class="setting">
+	<div class="label"><% tran("service.tunnel_auth_pwd"); %></div>
+	<input id="l2tp_cli_tunel_auth_pswd" name="l2tp_cli_tunel_auth_pswd" size="40" maxlength="63" onblur="valid_name(this,service.tunnel_auth_pwd)" type="password" value="<% nvram_get("l2tp_cli_tunel_auth_pswd"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_cli_tunnel_auth_pwd_unmask" value="0" onclick="setElementMask('l2tp_cli_tunel_auth_pswd', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("idx_l.srv"); %></div>
+	<input name="l2tp_client_servername" size="40" maxlength="63" onblur="valid_ip_domain(this,idx_l.srv)" value="<% nvram_get("l2tp_client_servername"); %>" />
+</div>
+<% ifndef("HAVE_L2TP2SRV", "<!--"); %>
+<div class="setting">
+	<div class="label"><% tran("idx_l.srv"); %> 2</div>
+	<input name="l2tp_client_servername2" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_client_servername2"); %>" />
+</div>
+<% ifndef("HAVE_L2TP2SRV", "-->"); %>
+<% ifdef("HAVE_OUHUA", "<!--"); %>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnet"); %></div>
+	<input type="hidden" name="l2tp_client_srvsub" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub_0" onblur="valid_range(this,0,255,service.pptpd_subnet)" value="<% get_single_ip("l2tp_client_srvsub","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub_1" onblur="valid_range(this,0,255,service.pptpd_subnet)" value="<% get_single_ip("l2tp_client_srvsub","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub_2" onblur="valid_range(this,0,255,service.pptpd_subnet)" value="<% get_single_ip("l2tp_client_srvsub","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub_3" onblur="valid_range(this,0,255,service.pptpd_subnet)" value="<% get_single_ip("l2tp_client_srvsub","3"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnetmask"); %></div>
+	<input type="hidden" name="l2tp_client_srvsubmsk" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk_0" onblur="valid_range(this,0,255,service.pptpd_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk_1" onblur="valid_range(this,0,255,service.pptpd_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk_2" onblur="valid_range(this,0,255,service.pptpd_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk_3" onblur="valid_range(this,0,255,service.pptpd_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk","3"); %>" />
+</div>
+<% ifdef("HAVE_OUHUA", "-->"); %>
+<div class="setting">
+			<div class="label"><% tran("service.pptpd_encry"); %></div>
+			<input size="27" name="l2tp_client_srvsec" value="<% nvram_get("l2tp_client_srvsec"); %>" />
+		</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mtu"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmtu" onblur="valid_range(this,0,1500,service.l2tp_mtu)" value="<% nvram_get("l2tp_client_srvmtu"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mru"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmru" onblur="valid_range(this,0,1500,service.l2tp_mru)" value="<% nvram_get("l2tp_client_srvmru"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_nat"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_nat" value="1" <% nvram_checked("l2tp_client_nat", "1"); %> /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_nat" value="0" <% nvram_checked("l2tp_client_nat", "0"); %> /><% tran("share.disable"); %>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_assign"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_assign" value="1" <% nvram_checked("l2tp_client_assign", "1"); %> onclick="show_layer_ext(this, 'idl2tpassign', true)" /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_assign" value="0" <% nvram_checked("l2tp_client_assign", "0"); %> onclick="show_layer_ext(this, 'idl2tpassign', false)" /><% tran("share.disable"); %>
+</div>
+<div id="idl2tpassign">
+	<div class="setting">
+		<div class="label"><% tran("service.pptpd_assignip"); %></div>
+		<input type="hidden" name="l2tp_client_assignip" value="0.0.0.0" />
+		<input size="3" maxlength="3" class="num" name="l2tp_client_assignip_0" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip_1" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip_2" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip_3" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip","3"); %>" />
+	</div>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_chap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_chap" value="yes" <% nvram_checked("l2tp_req_chap", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_chap" value="no" <% nvram_checked("l2tp_req_chap", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.ref_pap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap" value="yes" <% nvram_checked("l2tp_ref_pap", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap" value="no" <% nvram_checked("l2tp_ref_pap", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_auth"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_auth" value="yes" <% nvram_checked("l2tp_req_auth", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_auth" value="no" <% nvram_checked("l2tp_req_auth", "no"); %> /><% tran("share.no"); %>
+</div>
+<% ifndef_list("L2TP_PING", "<!--"); %>
+<div class="setting">
+	<div class="label"><% tran("share.KpOnlineMode"); %></div>
+	<select name="IpsecKpOnlineMode" onChange="l2tp_kpline_change(this.form)">
+		<option value="1" <% nvram_selmatch("IpsecKpOnlineMode", "1", "selected"); %> >None</option>
+		<option value="2" <% nvram_selmatch("IpsecKpOnlineMode", "2", "selected"); %> >Ping</option>
+	</select>
+</div>
+<div id="Ipseckponlinetime">
+	<div class="setting">
+		<div class="label"><% tran("share.KpOnlineInterval"); %></div>
+		<input class="num" maxlength="4" size="5" name="IpsecKpOnlineInterval" value="<% nvram_get("IpsecKpOnlineInterval"); %>" /><% tran("share.secs"); %>
+	</div>
+	<% ipsec_ping_wico_add(); %>
+</div>
+<div id="Ipseckponlineaddr">
+	<div class="setting">
+		<div class="label"><% tran("share.KpOnlineIcmpDest"); %></div>
+		<input type="hidden" name="IpsecKpOnlineIcmpDest" value="0.0.0.0" />
+		<input size="3" maxlength="3" class="num" name="IpsecKpOnlineIcmpDest_0" onblur="valid_range(this,0,255,share.KpOnlineIcmpDest)" value="<% get_single_ip("IpsecKpOnlineIcmpDest","0"); %>" />.<input size="3" maxlength="3" class="num" name="IpsecKpOnlineIcmpDest_1" onblur="valid_range(this,0,255,share.KpOnlineIcmpDest)" value="<% get_single_ip("IpsecKpOnlineIcmpDest","1"); %>" />.<input size="3" maxlength="3" class="num" name="IpsecKpOnlineIcmpDest_2" onblur="valid_range(this,0,255,share.KpOnlineIcmpDest)" value="<% get_single_ip("IpsecKpOnlineIcmpDest","2"); %>" />.<input size="3" maxlength="3" class="num" name="IpsecKpOnlineIcmpDest_3" onblur="valid_range(this,0,255,share.KpOnlineIcmpDest)" value="<% get_single_ip("IpsecKpOnlineIcmpDest","3"); %>" />
+	</div>
+</div>
+<% ifndef_list("L2TP_PING", "-->"); %>
+</div>
+</fieldset><br />
+<% ifndef_list("SUPPORT2TUN FF62552000161408 RK_PROJECT", "<!--"); %>
+<fieldset>
+	<legend><% tran("service.l2tp_legend"); %> 2</legend>
+	<div class="setting">
+		<div class="label"><% tran("service.l2tp_option"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_client_1enable" value="1" <% nvram_checked("l2tp_client_1enable", "1"); %> onclick="show_layer_ext(this, 'idl2tpcli1', true)" /><% tran("share.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_client_1enable" value="0" <% nvram_checked("l2tp_client_1enable", "0"); %> onclick="show_layer_ext(this, 'idl2tpcli1', false)" /><% tran("share.disable"); %>
+	</div>
+<div id="idl2tpcli1">
+
+<div class="setting">
+	<div class="label"><% tran("service.l2tp_name"); %></div>
+	<input name="l2tp_hostname1" size="40" maxlength="63" onblur="valid_name(this,service.l2tp_name)" value="<% nvram_get("l2tp_hostname1"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.usrname"); %></div>
+	<input name="l2tp_username1" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_username1"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.passwd"); %></div>
+	<input id="l2tp_passwd1" name="l2tp_passwd1" size="40" maxlength="63" onblur="valid_name(this,share.passwd)" type="password" value="<% nvram_get("l2tp_passwd1"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_passwd_unmask1" value="0" onclick="setElementMask('l2tp_passwd1', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.tunnel_auth_pwd"); %></div>
+	<input id="l2tp_cli_tunel_auth_pswd1" name="l2tp_cli_tunel_auth_pswd1" size="40" maxlength="63" onblur="valid_name(this,service.tunnel_auth_pwd)" type="password" value="<% nvram_get("l2tp_cli_tunel_auth_pswd1"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_cli_tunnel_auth_pwd_unmask1" value="0" onclick="setElementMask('l2tp_cli_tunel_auth_pswd1', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("idx_l.srv"); %></div>
+	<input name="l2tp_client_servername1" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_client_servername1"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnet"); %></div>
+	<input type="hidden" name="l2tp_client_srvsub1" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub1_0" onblur="valid_range(this,0,255,service.pptpd_subnet)" value="<% get_single_ip("l2tp_client_srvsub1","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub1_1" onblur="valid_range(this,0,255,service.pptpd_subnet)" value="<% get_single_ip("l2tp_client_srvsub1","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub1_2" onblur="valid_range(this,0,255,service.pptpd_subnet)" value="<% get_single_ip("l2tp_client_srvsub1","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub1_3" onblur="valid_range(this,0,255,service.pptpd_subnet)" value="<% get_single_ip("l2tp_client_srvsub1","3"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnetmask"); %></div>
+	<input type="hidden" name="l2tp_client_srvsubmsk1" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk1_0" onblur="valid_range(this,0,255,service.pptpd_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk1","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk1_1" onblur="valid_range(this,0,255,service.pptpd_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk1","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk1_2" onblur="valid_range(this,0,255,service.pptpd_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk1","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk1_3" onblur="valid_range(this,0,255,service.pptpd_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk1","3"); %>" />
+</div>
+<div class="setting">
+			<div class="label"><% tran("service.pptpd_encry"); %></div>
+			<input size="27" name="l2tp_client_srvsec1" value="<% nvram_get("l2tp_client_srvsec1"); %>" />
+		</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mtu"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmtu1" onblur="valid_range(this,0,1500,service.l2tp_mtu)" value="<% nvram_get("l2tp_client_srvmtu1"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mru"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmru1" onblur="valid_range(this,0,1500,service.l2tp_mru)" value="<% nvram_get("l2tp_client_srvmru1"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_nat"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_nat1" value="1" <% nvram_checked("l2tp_client_nat1", "1"); %> /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_nat1" value="0" <% nvram_checked("l2tp_client_nat1", "0"); %> /><% tran("share.disable"); %>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_assign"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_assign1" value="1" <% nvram_checked("l2tp_client_assign1", "1"); %> onclick="show_layer_ext(this, 'idl2tpassign1', true)" /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_assign1" value="0" <% nvram_checked("l2tp_client_assign1", "0"); %> onclick="show_layer_ext(this, 'idl2tpassign1', false)" /><% tran("share.disable"); %>
+</div>
+<div id="idl2tpassign1">
+	<div class="setting">
+		<div class="label"><% tran("service.pptpd_assignip"); %></div>
+		<input type="hidden" name="l2tp_client_assignip1" value="0.0.0.0" />
+		<input size="3" maxlength="3" class="num" name="l2tp_client_assignip1_0" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip1","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip1_1" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip1","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip1_2" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip1","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip1_3" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip1","3"); %>" />
+	</div>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_chap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_chap1" value="yes" <% nvram_checked("l2tp_req_chap1", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_chap1" value="no" <% nvram_checked("l2tp_req_chap1", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.ref_pap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap1" value="yes" <% nvram_checked("l2tp_ref_pap1", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap1" value="no" <% nvram_checked("l2tp_ref_pap1", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_auth"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_auth1" value="yes" <% nvram_checked("l2tp_req_auth1", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_auth1" value="no" <% nvram_checked("l2tp_req_auth1", "no"); %> /><% tran("share.no"); %>
+</div>
+</div>
+</fieldset><br />
+<% ifndef_list("SUPPORT2TUN FF62552000161408 RK_PROJECT", "-->"); %>
+
+<% ifndef_list("FF62552000161408 RK_PROJECT", "<!--"); %>
+<fieldset>
+	<legend><% tran("service.l2tp_legend"); %> 3</legend>
+	<div class="setting">
+		<div class="label"><% tran("service.l2tp_option"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_client_2enable" value="1" <% nvram_checked("l2tp_client_2enable", "1"); %> onclick="show_layer_ext(this, 'idl2tpcli2', true)" /><% tran("share.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_client_2enable" value="0" <% nvram_checked("l2tp_client_2enable", "0"); %> onclick="show_layer_ext(this, 'idl2tpcli2', false)" /><% tran("share.disable"); %>
+	</div>
+<div id="idl2tpcli2">
+
+<div class="setting">
+	<div class="label"><% tran("service.l2tp_name"); %></div>
+	<input name="l2tp_hostname2" size="40" maxlength="63" onblur="valid_name(this,service.l2tp_name)" value="<% nvram_get("l2tp_hostname2"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.usrname"); %></div>
+	<input name="l2tp_username2" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_username2"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.passwd"); %></div>
+	<input id="l2tp_passwd2" name="l2tp_passwd2" size="40" maxlength="63" onblur="valid_name(this,share.passwd)" type="password" value="<% nvram_get("l2tp_passwd2"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_passwd_unmask2" value="0" onclick="setElementMask('l2tp_passwd2', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.tunnel_auth_pwd"); %></div>
+	<input id="l2tp_cli_tunel_auth_pswd2" name="l2tp_cli_tunel_auth_pswd2" size="40" maxlength="63" onblur="valid_name(this,service.tunnel_auth_pwd)" type="password" value="<% nvram_get("l2tp_cli_tunel_auth_pswd2"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_cli_tunnel_auth_pwd_unmask2" value="0" onclick="setElementMask('l2tp_cli_tunel_auth_pswd2', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("idx_l.srv"); %></div>
+	<input name="l2tp_client_servername2" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_client_servername2"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnet"); %></div>
+	<input type="hidden" name="l2tp_client_srvsub2" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub2_0" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub2","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub2_1" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub2","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub2_2" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub2","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub2_3" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub2","3"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnetmask"); %></div>
+	<input type="hidden" name="l2tp_client_srvsubmsk2" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk2_0" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk2","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk2_1" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk2","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk2_2" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk2","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk2_3" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk2","3"); %>" />
+</div>
+<div class="setting">
+			<div class="label"><% tran("service.pptpd_encry"); %></div>
+			<input size="27" name="l2tp_client_srvsec2" value="<% nvram_get("l2tp_client_srvsec2"); %>" />
+		</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mtu"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmtu2" onblur="valid_range(this,0,1500,service.l2tp_mtu)" value="<% nvram_get("l2tp_client_srvmtu2"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mru"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmru2" onblur="valid_range(this,0,1500,service.l2tp_mru)" value="<% nvram_get("l2tp_client_srvmru2"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_nat"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_nat2" value="1" <% nvram_checked("l2tp_client_nat2", "1"); %> /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_nat2" value="0" <% nvram_checked("l2tp_client_nat2", "0"); %> /><% tran("share.disable"); %>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_assign"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_assign2" value="1" <% nvram_checked("l2tp_client_assign2", "1"); %> onclick="show_layer_ext(this, 'idl2tpassign2', true)" /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_assign2" value="0" <% nvram_checked("l2tp_client_assign2", "0"); %> onclick="show_layer_ext(this, 'idl2tpassign2', false)" /><% tran("share.disable"); %>
+</div>
+<div id="idl2tpassign2">
+	<div class="setting">
+		<div class="label"><% tran("service.pptpd_assignip"); %></div>
+		<input type="hidden" name="l2tp_client_assignip2" value="0.0.0.0" />
+		<input size="3" maxlength="3" class="num" name="l2tp_client_assignip2_0" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip2","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip2_1" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip2","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip2_2" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip2","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip2_3" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip2","3"); %>" />
+	</div>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_chap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_chap2" value="yes" <% nvram_checked("l2tp_req_chap2", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_chap2" value="no" <% nvram_checked("l2tp_req_chap2", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.ref_pap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap2" value="yes" <% nvram_checked("l2tp_ref_pap2", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap2" value="no" <% nvram_checked("l2tp_ref_pap2", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_auth"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_auth2" value="yes" <% nvram_checked("l2tp_req_auth2", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_auth2" value="no" <% nvram_checked("l2tp_req_auth2", "no"); %> /><% tran("share.no"); %>
+</div>
+</div>
+</fieldset><br />
+
+<fieldset>
+	<legend><% tran("service.l2tp_legend"); %> 4</legend>
+	<div class="setting">
+		<div class="label"><% tran("service.l2tp_option"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_client_3enable" value="1" <% nvram_checked("l2tp_client_3enable", "1"); %> onclick="show_layer_ext(this, 'idl2tpcli3', true)" /><% tran("share.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_client_3enable" value="0" <% nvram_checked("l2tp_client_3enable", "0"); %> onclick="show_layer_ext(this, 'idl2tpcli3', false)" /><% tran("share.disable"); %>
+	</div>
+<div id="idl2tpcli3">
+
+<div class="setting">
+	<div class="label"><% tran("service.l2tp_name"); %></div>
+	<input name="l2tp_hostname3" size="40" maxlength="63" onblur="valid_name(this,service.l2tp_name)" value="<% nvram_get("l2tp_hostname3"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.usrname"); %></div>
+	<input name="l2tp_username3" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_username3"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.passwd"); %></div>
+	<input id="l2tp_passwd3" name="l2tp_passwd3" size="40" maxlength="63" onblur="valid_name(this,share.passwd)" type="password" value="<% nvram_get("l2tp_passwd3"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_passwd_unmask3" value="0" onclick="setElementMask('l2tp_passwd3', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.tunnel_auth_pwd"); %></div>
+	<input id="l2tp_cli_tunel_auth_pswd3" name="l2tp_cli_tunel_auth_pswd3" size="40" maxlength="63" onblur="valid_name(this,service.tunnel_auth_pwd)" type="password" value="<% nvram_get("l2tp_cli_tunel_auth_pswd3"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_cli_tunnel_auth_pwd_unmask3" value="0" onclick="setElementMask('l2tp_cli_tunel_auth_pswd3', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("idx_l.srv"); %></div>
+	<input name="l2tp_client_servername3" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_client_servername3"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnet"); %></div>
+	<input type="hidden" name="l2tp_client_srvsub3" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub3_0" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub3","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub3_1" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub3","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub3_2" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub3","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub3_3" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub3","3"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnetmask"); %></div>
+	<input type="hidden" name="l2tp_client_srvsubmsk3" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk3_0" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk3","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk3_1" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk3","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk3_2" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk3","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk3_3" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk3","3"); %>" />
+</div>
+<div class="setting">
+			<div class="label"><% tran("service.pptpd_encry"); %></div>
+			<input size="27" name="l2tp_client_srvsec3" value="<% nvram_get("l2tp_client_srvsec3"); %>" />
+		</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mtu"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmtu3" onblur="valid_range(this,0,1500,service.l2tp_mtu)" value="<% nvram_get("l2tp_client_srvmtu3"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mru"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmru3" onblur="valid_range(this,0,1500,service.l2tp_mru)" value="<% nvram_get("l2tp_client_srvmru3"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_nat"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_nat3" value="1" <% nvram_checked("l2tp_client_nat3", "1"); %> /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_nat3" value="0" <% nvram_checked("l2tp_client_nat3", "0"); %> /><% tran("share.disable"); %>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_assign"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_assign3" value="1" <% nvram_checked("l2tp_client_assign3", "1"); %> onclick="show_layer_ext(this, 'idl2tpassign3', true)" /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_assign3" value="0" <% nvram_checked("l2tp_client_assign3", "0"); %> onclick="show_layer_ext(this, 'idl2tpassign3', false)" /><% tran("share.disable"); %>
+</div>
+<div id="idl2tpassign3">
+	<div class="setting">
+		<div class="label"><% tran("service.pptpd_assignip"); %></div>
+		<input type="hidden" name="l2tp_client_assignip3" value="0.0.0.0" />
+		<input size="3" maxlength="3" class="num" name="l2tp_client_assignip3_0" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip3","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip3_1" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip3","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip3_2" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip3","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip3_3" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip3","3"); %>" />
+	</div>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_chap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_chap3" value="yes" <% nvram_checked("l2tp_req_chap3", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_chap3" value="no" <% nvram_checked("l2tp_req_chap3", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.ref_pap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap3" value="yes" <% nvram_checked("l2tp_ref_pap3", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap3" value="no" <% nvram_checked("l2tp_ref_pap3", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_auth"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_auth3" value="yes" <% nvram_checked("l2tp_req_auth3", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_auth3" value="no" <% nvram_checked("l2tp_req_auth3", "no"); %> /><% tran("share.no"); %>
+</div>
+</div>
+</fieldset><br />
+
+<fieldset>
+	<legend><% tran("service.l2tp_legend"); %> 5</legend>
+	<div class="setting">
+		<div class="label"><% tran("service.l2tp_option"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_client_4enable" value="1" <% nvram_checked("l2tp_client_4enable", "1"); %> onclick="show_layer_ext(this, 'idl2tpcli4', true)" /><% tran("share.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_client_4enable" value="0" <% nvram_checked("l2tp_client_4enable", "0"); %> onclick="show_layer_ext(this, 'idl2tpcli4', false)" /><% tran("share.disable"); %>
+	</div>
+<div id="idl2tpcli4">
+
+<div class="setting">
+	<div class="label"><% tran("service.l2tp_name"); %></div>
+	<input name="l2tp_hostname4" size="40" maxlength="63" onblur="valid_name(this,service.l2tp_name)" value="<% nvram_get("l2tp_hostname4"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.usrname"); %></div>
+	<input name="l2tp_username4" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_username4"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.passwd"); %></div>
+	<input id="l2tp_passwd4" name="l2tp_passwd4" size="40" maxlength="63" onblur="valid_name(this,share.passwd)" type="password" value="<% nvram_get("l2tp_passwd4"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_passwd_unmask4" value="0" onclick="setElementMask('l2tp_passwd4', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.tunnel_auth_pwd"); %></div>
+	<input id="l2tp_cli_tunel_auth_pswd4" name="l2tp_cli_tunel_auth_pswd4" size="40" maxlength="63" onblur="valid_name(this,service.tunnel_auth_pwd)" type="password" value="<% nvram_get("l2tp_cli_tunel_auth_pswd4"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_cli_tunnel_auth_pwd_unmask4" value="0" onclick="setElementMask('l2tp_cli_tunel_auth_pswd4', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("idx_l.srv"); %></div>
+	<input name="l2tp_client_servername4" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_client_servername4"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnet"); %></div>
+	<input type="hidden" name="l2tp_client_srvsub4" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub4_0" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub4","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub4_1" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub4","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub4_2" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub4","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub4_3" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub4","3"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnetmask"); %></div>
+	<input type="hidden" name="l2tp_client_srvsubmsk4" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk4_0" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk4","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk4_1" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk4","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk4_2" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk4","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk4_3" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk4","3"); %>" />
+</div>
+<div class="setting">
+			<div class="label"><% tran("service.pptpd_encry"); %></div>
+			<input size="27" name="l2tp_client_srvsec4" value="<% nvram_get("l2tp_client_srvsec4"); %>" />
+		</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mtu"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmtu4" onblur="valid_range(this,0,1500,service.l2tp_mtu)" value="<% nvram_get("l2tp_client_srvmtu4"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mru"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmru4" onblur="valid_range(this,0,1500,service.l2tp_mru)" value="<% nvram_get("l2tp_client_srvmru4"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_nat"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_nat4" value="1" <% nvram_checked("l2tp_client_nat4", "1"); %> /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_nat4" value="0" <% nvram_checked("l2tp_client_nat4", "0"); %> /><% tran("share.disable"); %>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_assign"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_assign4" value="1" <% nvram_checked("l2tp_client_assign4", "1"); %> onclick="show_layer_ext(this, 'idl2tpassign4', true)" /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_assign4" value="0" <% nvram_checked("l2tp_client_assign4", "0"); %> onclick="show_layer_ext(this, 'idl2tpassign4', false)" /><% tran("share.disable"); %>
+</div>
+<div id="idl2tpassign4">
+	<div class="setting">
+		<div class="label"><% tran("service.pptpd_assignip"); %></div>
+		<input type="hidden" name="l2tp_client_assignip4" value="0.0.0.0" />
+		<input size="3" maxlength="3" class="num" name="l2tp_client_assignip4_0" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip4","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip4_1" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip4","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip4_2" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip4","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip4_3" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip4","3"); %>" />
+	</div>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_chap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_chap4" value="yes" <% nvram_checked("l2tp_req_chap4", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_chap4" value="no" <% nvram_checked("l2tp_req_chap4", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.ref_pap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap4" value="yes" <% nvram_checked("l2tp_ref_pap4", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap4" value="no" <% nvram_checked("l2tp_ref_pap4", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_auth"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_auth4" value="yes" <% nvram_checked("l2tp_req_auth4", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_auth4" value="no" <% nvram_checked("l2tp_req_auth4", "no"); %> /><% tran("share.no"); %>
+</div>
+</div>
+</fieldset><br />
+
+<fieldset>
+	<legend><% tran("service.l2tp_legend"); %> 6</legend>
+	<div class="setting">
+		<div class="label"><% tran("service.l2tp_option"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_client_5enable" value="1" <% nvram_checked("l2tp_client_5enable", "1"); %> onclick="show_layer_ext(this, 'idl2tpcli5', true)" /><% tran("share.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_client_5enable" value="0" <% nvram_checked("l2tp_client_5enable", "0"); %> onclick="show_layer_ext(this, 'idl2tpcli5', false)" /><% tran("share.disable"); %>
+	</div>
+<div id="idl2tpcli5">
+
+<div class="setting">
+	<div class="label"><% tran("service.l2tp_name"); %></div>
+	<input name="l2tp_hostname5" size="40" maxlength="63" onblur="valid_name(this,service.l2tp_name)" value="<% nvram_get("l2tp_hostname5"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.usrname"); %></div>
+	<input name="l2tp_username5" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_username5"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.passwd"); %></div>
+	<input id="l2tp_passwd5" name="l2tp_passwd5" size="40" maxlength="63" onblur="valid_name(this,share.passwd)" type="password" value="<% nvram_get("l2tp_passwd5"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_passwd_unmask5" value="0" onclick="setElementMask('l2tp_passwd5', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.tunnel_auth_pwd"); %></div>
+	<input id="l2tp_cli_tunel_auth_pswd5" name="l2tp_cli_tunel_auth_pswd5" size="40" maxlength="63" onblur="valid_name(this,service.tunnel_auth_pwd)" type="password" value="<% nvram_get("l2tp_cli_tunel_auth_pswd5"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_cli_tunnel_auth_pwd_unmask5" value="0" onclick="setElementMask('l2tp_cli_tunel_auth_pswd5', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("idx_l.srv"); %></div>
+	<input name="l2tp_client_servername5" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_client_servername5"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnet"); %></div>
+	<input type="hidden" name="l2tp_client_srvsub5" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub5_0" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub5","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub5_1" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub5","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub5_2" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub5","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub5_3" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub5","3"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnetmask"); %></div>
+	<input type="hidden" name="l2tp_client_srvsubmsk5" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk5_0" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk5","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk5_1" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk5","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk5_2" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk5","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk5_3" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk5","3"); %>" />
+</div>
+<div class="setting">
+			<div class="label"><% tran("service.pptpd_encry"); %></div>
+			<input size="27" name="l2tp_client_srvsec5" value="<% nvram_get("l2tp_client_srvsec5"); %>" />
+		</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mtu"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmtu5" onblur="valid_range(this,0,1500,service.l2tp_mtu)" value="<% nvram_get("l2tp_client_srvmtu5"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mru"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmru5" onblur="valid_range(this,0,1500,service.l2tp_mru)" value="<% nvram_get("l2tp_client_srvmru5"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_nat"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_nat5" value="1" <% nvram_checked("l2tp_client_nat5", "1"); %> /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_nat5" value="0" <% nvram_checked("l2tp_client_nat5", "0"); %> /><% tran("share.disable"); %>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_assign"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_assign5" value="1" <% nvram_checked("l2tp_client_assign5", "1"); %> onclick="show_layer_ext(this, 'idl2tpassign5', true)" /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_assign5" value="0" <% nvram_checked("l2tp_client_assign5", "0"); %> onclick="show_layer_ext(this, 'idl2tpassign5', false)" /><% tran("share.disable"); %>
+</div>
+<div id="idl2tpassign5">
+	<div class="setting">
+		<div class="label"><% tran("service.pptpd_assignip"); %></div>
+		<input type="hidden" name="l2tp_client_assignip5" value="0.0.0.0" />
+		<input size="3" maxlength="3" class="num" name="l2tp_client_assignip5_0" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip5","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip5_1" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip5","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip5_2" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip5","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip5_3" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip5","3"); %>" />
+	</div>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_chap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_chap5" value="yes" <% nvram_checked("l2tp_req_chap5", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_chap5" value="no" <% nvram_checked("l2tp_req_chap5", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.ref_pap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap5" value="yes" <% nvram_checked("l2tp_ref_pap5", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap5" value="no" <% nvram_checked("l2tp_ref_pap5", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_auth"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_auth5" value="yes" <% nvram_checked("l2tp_req_auth5", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_auth5" value="no" <% nvram_checked("l2tp_req_auth5", "no"); %> /><% tran("share.no"); %>
+</div>
+</div>
+</fieldset><br />
+
+<fieldset>
+	<legend><% tran("service.l2tp_legend"); %> 7</legend>
+	<div class="setting">
+		<div class="label"><% tran("service.l2tp_option"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_client_6enable" value="1" <% nvram_checked("l2tp_client_6enable", "1"); %> onclick="show_layer_ext(this, 'idl2tpcli6', true)" /><% tran("share.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_client_6enable" value="0" <% nvram_checked("l2tp_client_6enable", "0"); %> onclick="show_layer_ext(this, 'idl2tpcli6', false)" /><% tran("share.disable"); %>
+	</div>
+<div id="idl2tpcli6">
+
+<div class="setting">
+	<div class="label"><% tran("service.l2tp_name"); %></div>
+	<input name="l2tp_hostname6" size="40" maxlength="63" onblur="valid_name(this,service.l2tp_name)" value="<% nvram_get("l2tp_hostname6"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.usrname"); %></div>
+	<input name="l2tp_username6" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_username6"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.passwd"); %></div>
+	<input id="l2tp_passwd6" name="l2tp_passwd6" size="40" maxlength="63" onblur="valid_name(this,share.passwd)" type="password" value="<% nvram_get("l2tp_passwd6"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_passwd_unmask6" value="0" onclick="setElementMask('l2tp_passwd6', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.tunnel_auth_pwd"); %></div>
+	<input id="l2tp_cli_tunel_auth_pswd6" name="l2tp_cli_tunel_auth_pswd6" size="40" maxlength="63" onblur="valid_name(this,service.tunnel_auth_pwd)" type="password" value="<% nvram_get("l2tp_cli_tunel_auth_pswd6"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_cli_tunnel_auth_pwd_unmask6" value="0" onclick="setElementMask('l2tp_cli_tunel_auth_pswd6', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("idx_l.srv"); %></div>
+	<input name="l2tp_client_servername6" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_client_servername6"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnet"); %></div>
+	<input type="hidden" name="l2tp_client_srvsub6" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub6_0" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub6","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub6_1" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub6","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub6_2" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub6","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub6_3" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub6","3"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnetmask"); %></div>
+	<input type="hidden" name="l2tp_client_srvsubmsk6" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk6_0" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk6","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk6_1" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk6","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk6_2" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk6","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk6_3" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk6","3"); %>" />
+</div>
+<div class="setting">
+			<div class="label"><% tran("service.pptpd_encry"); %></div>
+			<input size="27" name="l2tp_client_srvsec6" value="<% nvram_get("l2tp_client_srvsec6"); %>" />
+		</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mtu"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmtu6" onblur="valid_range(this,0,1500,service.l2tp_mtu)" value="<% nvram_get("l2tp_client_srvmtu6"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mru"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmru6" onblur="valid_range(this,0,1500,service.l2tp_mru)" value="<% nvram_get("l2tp_client_srvmru6"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_nat"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_nat6" value="1" <% nvram_checked("l2tp_client_nat6", "1"); %> /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_nat6" value="0" <% nvram_checked("l2tp_client_nat6", "0"); %> /><% tran("share.disable"); %>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_assign"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_assign6" value="1" <% nvram_checked("l2tp_client_assign6", "1"); %> onclick="show_layer_ext(this, 'idl2tpassign6', true)" /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_assign6" value="0" <% nvram_checked("l2tp_client_assign6", "0"); %> onclick="show_layer_ext(this, 'idl2tpassign6', false)" /><% tran("share.disable"); %>
+</div>
+<div id="idl2tpassign6">
+	<div class="setting">
+		<div class="label"><% tran("service.pptpd_assignip"); %></div>
+		<input type="hidden" name="l2tp_client_assignip6" value="0.0.0.0" />
+		<input size="3" maxlength="3" class="num" name="l2tp_client_assignip6_0" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip6","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip6_1" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip6","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip6_2" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip6","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip6_3" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip6","3"); %>" />
+	</div>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_chap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_chap6" value="yes" <% nvram_checked("l2tp_req_chap6", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_chap6" value="no" <% nvram_checked("l2tp_req_chap6", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.ref_pap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap6" value="yes" <% nvram_checked("l2tp_ref_pap6", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap6" value="no" <% nvram_checked("l2tp_ref_pap6", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_auth"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_auth6" value="yes" <% nvram_checked("l2tp_req_auth6", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_auth6" value="no" <% nvram_checked("l2tp_req_auth6", "no"); %> /><% tran("share.no"); %>
+</div>
+</div>
+</fieldset><br />
+
+<fieldset>
+	<legend><% tran("service.l2tp_legend"); %> 8</legend>
+	<div class="setting">
+		<div class="label"><% tran("service.l2tp_option"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_client_7enable" value="1" <% nvram_checked("l2tp_client_7enable", "1"); %> onclick="show_layer_ext(this, 'idl2tpcli7', true)" /><% tran("share.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_client_7enable" value="0" <% nvram_checked("l2tp_client_7enable", "0"); %> onclick="show_layer_ext(this, 'idl2tpcli7', false)" /><% tran("share.disable"); %>
+	</div>
+<div id="idl2tpcli7">
+
+<div class="setting">
+	<div class="label"><% tran("service.l2tp_name"); %></div>
+	<input name="l2tp_hostname7" size="40" maxlength="63" onblur="valid_name(this,service.l2tp_name)" value="<% nvram_get("l2tp_hostname7"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.usrname"); %></div>
+	<input name="l2tp_username7" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_username7"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.passwd"); %></div>
+	<input id="l2tp_passwd7" name="l2tp_passwd7" size="40" maxlength="63" onblur="valid_name(this,share.passwd)" type="password" value="<% nvram_get("l2tp_passwd7"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_passwd_unmask7" value="0" onclick="setElementMask('l2tp_passwd7', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.tunnel_auth_pwd"); %></div>
+	<input id="l2tp_cli_tunel_auth_pswd7" name="l2tp_cli_tunel_auth_pswd7" size="40" maxlength="63" onblur="valid_name(this,service.tunnel_auth_pwd)" type="password" value="<% nvram_get("l2tp_cli_tunel_auth_pswd7"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_cli_tunnel_auth_pwd_unmask7" value="0" onclick="setElementMask('l2tp_cli_tunel_auth_pswd7', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("idx_l.srv"); %></div>
+	<input name="l2tp_client_servername7" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_client_servername7"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnet"); %></div>
+	<input type="hidden" name="l2tp_client_srvsub7" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub7_0" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub7","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub7_1" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub7","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub7_2" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub7","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub7_3" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub7","3"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnetmask"); %></div>
+	<input type="hidden" name="l2tp_client_srvsubmsk7" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk7_0" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk7","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk7_1" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk7","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk7_2" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk7","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk7_3" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk7","3"); %>" />
+</div>
+<div class="setting">
+			<div class="label"><% tran("service.pptpd_encry"); %></div>
+			<input size="27" name="l2tp_client_srvsec7" value="<% nvram_get("l2tp_client_srvsec7"); %>" />
+		</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mtu"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmtu7" onblur="valid_range(this,0,1500,service.l2tp_mtu)" value="<% nvram_get("l2tp_client_srvmtu7"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mru"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmru7" onblur="valid_range(this,0,1500,service.l2tp_mru)" value="<% nvram_get("l2tp_client_srvmru7"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_nat"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_nat7" value="1" <% nvram_checked("l2tp_client_nat7", "1"); %> /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_nat7" value="0" <% nvram_checked("l2tp_client_nat7", "0"); %> /><% tran("share.disable"); %>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_assign"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_assign7" value="1" <% nvram_checked("l2tp_client_assign7", "1"); %> onclick="show_layer_ext(this, 'idl2tpassign7', true)" /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_assign7" value="0" <% nvram_checked("l2tp_client_assign7", "0"); %> onclick="show_layer_ext(this, 'idl2tpassign7', false)" /><% tran("share.disable"); %>
+</div>
+<div id="idl2tpassign7">
+	<div class="setting">
+		<div class="label"><% tran("service.pptpd_assignip"); %></div>
+		<input type="hidden" name="l2tp_client_assignip7" value="0.0.0.0" />
+		<input size="3" maxlength="3" class="num" name="l2tp_client_assignip7_0" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip7","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip7_1" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip7","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip7_2" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip7","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip7_3" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip7","3"); %>" />
+	</div>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_chap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_chap7" value="yes" <% nvram_checked("l2tp_req_chap7", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_chap7" value="no" <% nvram_checked("l2tp_req_chap7", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.ref_pap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap7" value="yes" <% nvram_checked("l2tp_ref_pap7", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap7" value="no" <% nvram_checked("l2tp_ref_pap7", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_auth"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_auth7" value="yes" <% nvram_checked("l2tp_req_auth7", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_auth7" value="no" <% nvram_checked("l2tp_req_auth7", "no"); %> /><% tran("share.no"); %>
+</div>
+</div>
+</fieldset><br />
+
+<fieldset>
+	<legend><% tran("service.l2tp_legend"); %> 9</legend>
+	<div class="setting">
+		<div class="label"><% tran("service.l2tp_option"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_client_8enable" value="1" <% nvram_checked("l2tp_client_8enable", "1"); %> onclick="show_layer_ext(this, 'idl2tpcli8', true)" /><% tran("share.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_client_8enable" value="0" <% nvram_checked("l2tp_client_8enable", "0"); %> onclick="show_layer_ext(this, 'idl2tpcli8', false)" /><% tran("share.disable"); %>
+	</div>
+<div id="idl2tpcli8">
+
+<div class="setting">
+	<div class="label"><% tran("service.l2tp_name"); %></div>
+	<input name="l2tp_hostname8" size="40" maxlength="63" onblur="valid_name(this,service.l2tp_name)" value="<% nvram_get("l2tp_hostname8"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.usrname"); %></div>
+	<input name="l2tp_username8" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_username8"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.passwd"); %></div>
+	<input id="l2tp_passwd8" name="l2tp_passwd8" size="40" maxlength="63" onblur="valid_name(this,share.passwd)" type="password" value="<% nvram_get("l2tp_passwd8"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_passwd_unmask8" value="0" onclick="setElementMask('l2tp_passwd8', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.tunnel_auth_pwd"); %></div>
+	<input id="l2tp_cli_tunel_auth_pswd8" name="l2tp_cli_tunel_auth_pswd8" size="40" maxlength="63" onblur="valid_name(this,service.tunnel_auth_pwd)" type="password" value="<% nvram_get("l2tp_cli_tunel_auth_pswd8"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_cli_tunnel_auth_pwd_unmask2" value="0" onclick="setElementMask('l2tp_cli_tunel_auth_pswd8', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("idx_l.srv"); %></div>
+	<input name="l2tp_client_servername8" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_client_servername8"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnet"); %></div>
+	<input type="hidden" name="l2tp_client_srvsub8" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub8_0" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub8","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub8_1" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub8","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub8_2" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub8","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub8_3" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub8","3"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnetmask"); %></div>
+	<input type="hidden" name="l2tp_client_srvsubmsk8" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk8_0" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk8","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk8_1" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk8","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk8_2" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk8","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk8_3" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk8","3"); %>" />
+</div>
+<div class="setting">
+			<div class="label"><% tran("service.pptpd_encry"); %></div>
+			<input size="27" name="l2tp_client_srvsec8" value="<% nvram_get("l2tp_client_srvsec8"); %>" />
+		</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mtu"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmtu8" onblur="valid_range(this,0,1500,service.l2tp_mtu)" value="<% nvram_get("l2tp_client_srvmtu8"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mru"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmru8" onblur="valid_range(this,0,1500,service.l2tp_mru)" value="<% nvram_get("l2tp_client_srvmru8"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_nat"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_nat8" value="1" <% nvram_checked("l2tp_client_nat8", "1"); %> /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_nat8" value="0" <% nvram_checked("l2tp_client_nat8", "0"); %> /><% tran("share.disable"); %>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_assign"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_assign8" value="1" <% nvram_checked("l2tp_client_assign8", "1"); %> onclick="show_layer_ext(this, 'idl2tpassign8', true)" /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_assign8" value="0" <% nvram_checked("l2tp_client_assign8", "0"); %> onclick="show_layer_ext(this, 'idl2tpassign8', false)" /><% tran("share.disable"); %>
+</div>
+<div id="idl2tpassign8">
+	<div class="setting">
+		<div class="label"><% tran("service.pptpd_assignip"); %></div>
+		<input type="hidden" name="l2tp_client_assignip8" value="0.0.0.0" />
+		<input size="3" maxlength="3" class="num" name="l2tp_client_assignip8_0" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip8","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip8_1" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip8","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip8_2" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip8","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip8_3" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip8","3"); %>" />
+	</div>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_chap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_chap8" value="yes" <% nvram_checked("l2tp_req_chap8", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_chap8" value="no" <% nvram_checked("l2tp_req_chap8", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.ref_pap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap8" value="yes" <% nvram_checked("l2tp_ref_pap8", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap8" value="no" <% nvram_checked("l2tp_ref_pap8", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_auth"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_auth8" value="yes" <% nvram_checked("l2tp_req_auth8", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_auth8" value="no" <% nvram_checked("l2tp_req_auth8", "no"); %> /><% tran("share.no"); %>
+</div>
+</div>
+</fieldset><br />
+
+<fieldset>
+	<legend><% tran("service.l2tp_legend"); %> 10</legend>
+	<div class="setting">
+		<div class="label"><% tran("service.l2tp_option"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_client_9enable" value="1" <% nvram_checked("l2tp_client_9enable", "1"); %> onclick="show_layer_ext(this, 'idl2tpcli9', true)" /><% tran("share.enable"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_client_9enable" value="0" <% nvram_checked("l2tp_client_9enable", "0"); %> onclick="show_layer_ext(this, 'idl2tpcli9', false)" /><% tran("share.disable"); %>
+	</div>
+<div id="idl2tpcli9">
+
+<div class="setting">
+	<div class="label"><% tran("service.l2tp_name"); %></div>
+	<input name="l2tp_hostname9" size="40" maxlength="63" onblur="valid_name(this,service.l2tp_name)" value="<% nvram_get("l2tp_hostname9"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.usrname"); %></div>
+	<input name="l2tp_username9" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_username9"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("share.passwd"); %></div>
+	<input id="l2tp_passwd9" name="l2tp_passwd9" size="40" maxlength="63" onblur="valid_name(this,share.passwd)" type="password" value="<% nvram_get("l2tp_passwd9"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_passwd_unmask9" value="0" onclick="setElementMask('l2tp_passwd9', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.tunnel_auth_pwd"); %></div>
+	<input id="l2tp_cli_tunel_auth_pswd9" name="l2tp_cli_tunel_auth_pswd9" size="40" maxlength="63" onblur="valid_name(this,service.tunnel_auth_pwd)" type="password" value="<% nvram_get("l2tp_cli_tunel_auth_pswd9"); %>" />&nbsp;&nbsp;&nbsp;
+	<input type="checkbox" name="_l2tp_cli_tunnel_auth_pwd_unmask9" value="0" onclick="setElementMask('l2tp_cli_tunel_auth_pswd9', this.checked)" >&nbsp;<% tran("share.unmask"); %></input>
+</div>
+<div class="setting">
+	<div class="label"><% tran("idx_l.srv"); %></div>
+	<input name="l2tp_client_servername9" size="40" maxlength="63" onblur="valid_name(this,share.usrname)" value="<% nvram_get("l2tp_client_servername9"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnet"); %></div>
+	<input type="hidden" name="l2tp_client_srvsub9" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub9_0" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub9","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub9_1" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub9","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub9_2" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub9","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsub9_3" onblur="valid_range(this,0,255,service.l2tp_subnet)" value="<% get_single_ip("l2tp_client_srvsub9","3"); %>" />
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_subnetmask"); %></div>
+	<input type="hidden" name="l2tp_client_srvsubmsk9" value="0.0.0.0" />
+	<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk9_0" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk9","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk9_1" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk9","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk9_2" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk9","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_srvsubmsk9_3" onblur="valid_range(this,0,255,service.l2tp_subnetmask)" value="<% get_single_ip("l2tp_client_srvsubmsk9","3"); %>" />
+</div>
+<div class="setting">
+			<div class="label"><% tran("service.pptpd_encry"); %></div>
+			<input size="27" name="l2tp_client_srvsec9" value="<% nvram_get("l2tp_client_srvsec9"); %>" />
+		</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mtu"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmtu9" onblur="valid_range(this,0,1500,service.l2tp_mtu)" value="<% nvram_get("l2tp_client_srvmtu9"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_mru"); %></div>
+	<input class="num" maxlength="4" size="5" name="l2tp_client_srvmru9" onblur="valid_range(this,0,1500,service.l2tp_mru)" value="<% nvram_get("l2tp_client_srvmru9"); %>" />&nbsp;
+	<span class="default"><script type="text/javascript">document.write("(" + share.deflt + ": 1450)");</script></span>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_nat"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_nat9" value="1" <% nvram_checked("l2tp_client_nat9", "1"); %> /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_nat9" value="0" <% nvram_checked("l2tp_client_nat9", "0"); %> /><% tran("share.disable"); %>
+</div>
+<div class="setting">
+	<div class="label"><% tran("service.pptpd_assign"); %></div>
+	<input class="spaceradio" type="radio" name="l2tp_client_assign9" value="1" <% nvram_checked("l2tp_client_assign9", "1"); %> onclick="show_layer_ext(this, 'idl2tpassign9', true)" /><% tran("share.enable"); %>&nbsp;
+	<input class="spaceradio" type="radio" name="l2tp_client_assign9" value="0" <% nvram_checked("l2tp_client_assign9", "0"); %> onclick="show_layer_ext(this, 'idl2tpassign9', false)" /><% tran("share.disable"); %>
+</div>
+<div id="idl2tpassign9">
+	<div class="setting">
+		<div class="label"><% tran("service.pptpd_assignip"); %></div>
+		<input type="hidden" name="l2tp_client_assignip9" value="0.0.0.0" />
+		<input size="3" maxlength="3" class="num" name="l2tp_client_assignip9_0" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip9","0"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip9_1" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip9","1"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip9_2" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip9","2"); %>" />.<input size="3" maxlength="3" class="num" name="l2tp_client_assignip9_3" onblur="valid_range(this,0,255,service.pptpd_assignip)" value="<% get_single_ip("l2tp_client_assignip9","3"); %>" />
+	</div>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_chap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_chap9" value="yes" <% nvram_checked("l2tp_req_chap9", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_chap9" value="no" <% nvram_checked("l2tp_req_chap9", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.ref_pap"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap9" value="yes" <% nvram_checked("l2tp_ref_pap9", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_ref_pap9" value="no" <% nvram_checked("l2tp_ref_pap9", "no"); %> /><% tran("share.no"); %>
+</div>
+<div class="setting">
+		<div class="label"><% tran("idx_l.req_auth"); %></div>
+		<input class="spaceradio" type="radio" name="l2tp_req_auth9" value="yes" <% nvram_checked("l2tp_req_auth9", "yes"); %> /><% tran("share.yes"); %>&nbsp;
+		<input class="spaceradio" type="radio" name="l2tp_req_auth9" value="no" <% nvram_checked("l2tp_req_auth9", "no"); %> /><% tran("share.no"); %>
+</div>
+</div>
+</fieldset>
+<% ifndef_list("FF62552000161408 RK_PROJECT", "-->"); %>

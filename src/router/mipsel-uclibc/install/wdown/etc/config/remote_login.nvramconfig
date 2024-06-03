@@ -1,0 +1,5 @@
+"remote_login_svr_enable"  "Remote Login enable"  "CHOICE" "2"	"0"  "1"  "FALSE" "0"
+"remote_login_svr_ip"  "Remote Login SrvIP" "NULL" "FALSE" "0"
+"remote_login_svr_ip2"  "Remote Login SrvIP" "NULL" "FALSE" "0"
+"remote_login_svr_port" "Remote Login Port"  "RANGE"	"0"  "65535"  "TRUE" "0"
+"remote_login_svr_port2" "Remote Login Port"  "RANGE"    "0"  "65535"  "TRUE" "0"

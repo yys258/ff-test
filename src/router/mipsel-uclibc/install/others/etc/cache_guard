@@ -1,0 +1,12 @@
+#!/bin/sh
+
+while [ true ]; do
+	free_size=`free | grep 'Mem' | awk '{print $4}' | tr -d " "`
+	[ $free_size -lt 40000 ] && {
+		sync
+		sync
+		echo 1 >/proc/sys/vm/drop_caches
+	}
+
+	sleep 2
+done

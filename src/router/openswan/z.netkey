@@ -1,0 +1,24 @@
+./lib/libipsecconf/keywords.c:168:    { "netkey",       USE_NETKEY },
+./lib/libpluto/pluto_constants.c:54:  "netkey",
+./programs/pluto/kernel_netlink.c:1726:    DBG(DBG_CONTROL, DBG_log("request to %s a %s policy with netkey kernel --- experimental"
+./programs/pluto/kernel_netlink.c:2150:netkey_do_command(struct connection *c, struct spd_route *sr
+./programs/pluto/kernel_netlink.c:2200:const struct kernel_ops netkey_kernel_ops = {
+./programs/pluto/kernel_netlink.c:2201:    kern_name: "netkey",
+./programs/pluto/kernel_netlink.c:2220:    docommand: netkey_do_command,
+./programs/pluto/kernel_netlink.h:17:extern const struct kernel_ops netkey_kernel_ops;
+./programs/pluto/plutomain.c:170:	    " [--use-netkey]"
+./programs/pluto/plutomain.c:208:	    " [--debug-netkey]"
+./programs/pluto/plutomain.c:409:	    { "usenetkey", no_argument, NULL, 'K' },
+./programs/pluto/plutomain.c:410:	    { "use-netkey", no_argument, NULL, 'K' },
+./programs/pluto/plutomain.c:457:	    { "debug-netkey", no_argument, NULL, DBG_NETKEY + DBG_OFFSET },
+./programs/pluto/plutomain.c:595:	case 'K':       /* --use-netkey */
+./programs/pluto/plutomain.c:923:					IPSECLIBDIR"/_startnetkey",
+./programs/pluto/plutomain.c:928:					IPSECLIBDIR"/_updown.netkey", 
+./programs/pluto/kernel.c:2226:	    openswan_log("using protostack={klips,netkey,mast}");
+./programs/pluto/kernel.c:2239:	    kernel_ops = &netkey_kernel_ops;
+./programs/readwriteconf/readwriteconf.c:59: * #include "ipsecconf/netkey.h"
+./include/ipsecconf/netkey.h:1:/* Openswan netkey init/cleanup (netkey.h)
+./include/ipsecconf/netkey.h:18:void starter_netkey_cleanup (void);
+./include/ipsecconf/netkey.h:19:void starter_netkey_clear (void);
+./include/ipsecconf/netkey.h:20:int starter_netkey_init (void);
+./include/ipsecconf/netkey.h:21:int starter_netkey_set_config (struct starter_config *);

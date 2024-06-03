@@ -1,0 +1,161 @@
+#!/bin/sh
+
+tf_path=/tmp/sda1/app/bin
+jffs_path=/jffs/app/bin
+
+python_name=".py"
+#get app cpu
+app_name1=$(nvram get app_name1)
+app_name2=$(nvram get app_name2)
+app_name3=$(nvram get app_name3)
+app_name4=$(nvram get app_name4)
+app_name5=$(nvram get app_name5)
+
+app_path1=$(nvram get app_path_buf1)/$app_name1
+app_path2=$(nvram get app_path_buf2)/$app_name2
+app_path3=$(nvram get app_path_buf3)/$app_name3
+app_path4=$(nvram get app_path_buf4)/$app_name4
+app_path5=$(nvram get app_path_buf5)/$app_name5
+
+#echo "$app_name1"
+
+if echo "$app_name1" | grep -q -E '\.py$'
+then
+        app_pid1=$(ps | grep $app_name1 | grep python3 | awk '{print $1}')
+else
+        app_pid1=$(pidof $app_name1)
+fi
+
+if echo "$app_name2" | grep -q -E '\.py$'
+then
+        app_pid2=$(ps | grep $app_name2 | grep python3 | awk '{print $1}')
+else
+        app_pid2=$(pidof $app_name2)
+fi
+
+if echo "$app_name3" | grep -q -E '\.py$'
+then
+        app_pid3=$(ps | grep $app_name3 | grep python3 | awk '{print $1}')
+else
+        app_pid3=$(pidof $app_name3)
+fi
+
+if echo "$app_name4" | grep -q -E '\.py$'
+then
+        app_pid4=$(ps | grep $app_name4 | grep python3 | awk '{print $1}')
+else
+        app_pid4=$(pidof $app_name4)
+fi
+
+if echo "$app_name5" | grep -q -E '\.py$'
+then
+        app_pid5=$(ps | grep $app_name5 | grep python3 | awk '{print $1}')
+else
+        app_pid5=$(pidof $app_name5)
+fi
+
+nvram set app_pid_buf1=$app_pid1
+nvram set app_pid_buf2=$app_pid2
+nvram set app_pid_buf3=$app_pid3
+nvram set app_pid_buf4=$app_pid4
+nvram set app_pid_buf5=$app_pid5
+
+#app1_cpu=$(top -n 1 |grep $app_pid1 | awk '{print $7}'|sed -n '1p')
+#app2_cpu=$(top -n 1 |grep $app_pid2 | awk '{print $7}'|sed -n '1p')
+#app3_cpu=$(top -n 1 |grep $app_pid3 | awk '{print $7}'|sed -n '1p')
+#app4_cpu=$(top -n 1 |grep $app_pid4 | awk '{print $7}'|sed -n '1p')
+#app5_cpu=$(top -n 1 |grep $app_pid5 | awk '{print $7}'|sed -n '1p')
+
+#nvram set app_cpu1=$app1_cpu
+#nvram set app_cpu2=$app2_cpu
+#nvram set app_cpu3=$app3_cpu
+#nvram set app_cpu4=$app4_cpu
+#nvram set app_cpu5=$app5_cpu
+
+app_ram1=$(ls -l $app_path1|awk '{print $5}')
+app_ram2=$(ls -l $app_path2|awk '{print $5}')
+app_ram3=$(ls -l $app_path3|awk '{print $5}')
+app_ram4=$(ls -l $app_path4|awk '{print $5}')
+app_ram5=$(ls -l $app_path5|awk '{print $5}')
+
+tf_ram=$(df /tmp/sda1/ |sed -n '2,2p'| awk '{print $2}')/1024
+
+if [ "$(nvram get app_path_buf1)" == "$jffs_path" ];then
+app1_used=$(awk 'BEGIN{printf "%.0f",('$app_ram1'/1048576)*100}')
+fi
+if [ "$(nvram get app_path_buf2)" == "$jffs_path" ];then
+app2_used=$(awk 'BEGIN{printf "%.0f",('$app_ram2'/1048576)*100}')
+fi
+if [ "$(nvram get app_path_buf3)" == "$jffs_path" ];then
+app3_used=$(awk 'BEGIN{printf "%.0f",('$app_ram3'/1048576)*100}')
+fi
+if [ "$(nvram get app_path_buf4)" == "$jffs_path" ];then
+app4_used=$(awk 'BEGIN{printf "%.0f",('$app_ram4'/1048576)*100}')
+fi
+if [ "$(nvram get app_path_buf5)" == "$jffs_path" ];then
+app5_used=$(awk 'BEGIN{printf "%.0f",('$app_ram5'/1048576)*100}')
+fi
+
+if [ "$(nvram get app_path_buf1)" == "$tf_path" ];then
+app1_used=$(awk 'BEGIN{printf "%.6f",('$app_ram1'/'$tf_ram')*100}')
+fi
+if [ "$(nvram get app_path_buf2)" == "$tf_path" ];then
+app2_used=$(awk 'BEGIN{printf "%.6f",('$app_ram2'/'$tf_ram')*100}')
+fi
+if [ "$(nvram get app_path_buf3)" == "$tf_path" ];then
+app3_used=$(awk 'BEGIN{printf "%.6f",('$app_ram3'/'$tf_ram')*100}')
+fi
+if [ "$(nvram get app_path_buf4)" == "$tf_path" ];then
+app4_used=$(awk 'BEGIN{printf "%.6f",('$app_ram4'/'$tf_ram')*100}')
+fi
+if [ "$(nvram get app_path_buf5)" == "$tf_path" ];then
+app5_used=$(awk 'BEGIN{printf "%.6f",('$app_ram5'/'$tf_ram')*100}')
+fi
+
+nvram set app_ram1=$app1_used
+nvram set app_ram2=$app2_used
+nvram set app_ram3=$app3_used
+nvram set app_ram4=$app4_used
+nvram set app_ram5=$app5_used
+
+#can be used size
+tf_used=$(df |grep /tmp/sda1 | awk '{print $5}')
+jffs_used=$(df | grep /jffs | awk '{print $5}')
+jffs_aval=$(df | grep /jffs | awk '{print $4}')
+tf_aval=$(df |grep /tmp/sda1 | awk '{print $4}')
+
+nvram set tf_used=$tf_used
+nvram set jffs_used=$jffs_used
+nvram set jffs_aval=$jffs_aval
+nvram set tf_aval=$tf_aval
+
+app_cpu1=$(nvram get app_cpu1)
+app_cpu2=$(nvram get app_cpu2)
+app_cpu3=$(nvram get app_cpu3)
+app_cpu4=$(nvram get app_cpu4)
+app_cpu5=$(nvram get app_cpu5)
+
+STATUS_DIR="/tmp/app_dev"
+mkdir -p $STATUS_DIR
+echo "$app1_cpu"		> $STATUS_DIR/app1_cpu
+echo "$app2_cpu"		> $STATUS_DIR/app2_cpu
+echo "$app3_cpu"		> $STATUS_DIR/app3_cpu
+echo "$app4_cpu"		> $STATUS_DIR/app4_cpu
+echo "$app5_cpu"		> $STATUS_DIR/app5_cpu
+
+echo "$app_pid1"		> $STATUS_DIR/app1_pid
+echo "$app_pid2"		> $STATUS_DIR/app2_pid
+echo "$app_pid3"		> $STATUS_DIR/app3_pid
+echo "$app_pid4"		> $STATUS_DIR/app4_pid
+echo "$app_pid5"		> $STATUS_DIR/app5_pid
+
+echo "$app1_used% "		> $STATUS_DIR/app1_usedper
+echo "$app2_used% "              > $STATUS_DIR/app2_usedper
+echo "$app3_used% "              > $STATUS_DIR/app3_usedper
+echo "$app4_used% "              > $STATUS_DIR/app4_usedper
+echo "$app5_used% "              > $STATUS_DIR/app5_usedper
+
+echo "$tf_ram b"			> $STATUS_DIR/tf_ram
+
+echo "$tf_used"			> $STATUS_DIR/tf_used
+echo "$jffs_used"		> $STATUS_DIR/jffs_used

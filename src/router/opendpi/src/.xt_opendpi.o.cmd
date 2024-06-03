@@ -1,0 +1,1 @@
+cmd_/home/dd-wrt/src/router/opendpi/src/xt_opendpi.o := ccache /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/bin/x86_64-linux-uclibc-ld -m elf_x86_64  -z max-page-size=0x200000   -r -o /home/dd-wrt/src/router/opendpi/src/xt_opendpi.o /home/dd-wrt/src/router/opendpi/src/main.o ; scripts/mod/modpost /home/dd-wrt/src/router/opendpi/src/xt_opendpi.o

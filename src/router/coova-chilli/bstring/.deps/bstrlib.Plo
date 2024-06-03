@@ -1,0 +1,52 @@
+bstrlib.lo: bstrlib.c \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdc-predef.h \
+ ../config.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdio.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/features.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/glibc-types.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/cdefs.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/alltypes.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stddef.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdarg.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdlib.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/alloca.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/string.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/strings.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/ctype.h \
+ bstrlib.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/limits.h \
+ /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/limits.h
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdc-predef.h:
+
+../config.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdio.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/features.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/glibc-types.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/sys/cdefs.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/alltypes.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stddef.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdarg.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/stdlib.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/alloca.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/string.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/strings.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/ctype.h:
+
+bstrlib.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/limits.h:
+
+/home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/include/bits/limits.h:

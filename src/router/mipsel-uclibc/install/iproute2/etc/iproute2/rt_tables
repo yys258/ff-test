@@ -1,0 +1,15 @@
+#
+# reserved values
+#
+255	local
+254	main
+253	default
+151	wan1
+152	wan2
+0	unspec
+155	wan3
+156	wan4
+#
+# local
+#
+#1	inr.ruhep

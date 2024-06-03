@@ -1,0 +1,153 @@
+# Source bases
+export HOSTTOOLS:=$(shell pwd)/../../tools
+export FSSRC:=$(shell pwd)/../../fs.src
+export PLATFORM LINUXDIR LIBDIR USRLIBDIR
+export TOP := $(shell pwd)
+export SRCBASE := $(shell (cd $(TOP)/.. && pwd -P))
+#
+# Cross-compile environment variables
+#
+export TOOLCHAINVERSION3:=/opt/3.4.6-uclibc-0.9.28 
+ifeq ($(CONFIG_LORA_GW),y)
+export TOOLCHAINVERSION4:=/opt/4.9.2_0.9.33
+else ifeq ($(CONFIG_GCC49),y)
+export TOOLCHAINVERSION4:=/opt/4.9.2_0.9.33
+else ifeq ($(CONFIG_IPQ4019_OLD),y)
+export TOOLCHAINVERSION4:=/opt/gcc-5.2
+else ifeq ($(CONFIG_GCC52),y)
+export TOOLCHAINVERSION4:=/opt/gcc-5.2.0
+else ifeq ($(PLATFORM),mips)
+export TOOLCHAINVERSION4:=/opt/gcc-4.9
+#export TOOLCHAINVERSION4:=/opt/gcc-4.6.3
+else ifeq ($(CONFIG_GCC54),y)
+export TOOLCHAINVERSION4:=/opt/gcc-5.4
+else ifeq ($(CONFIG_GCC540),y)
+export TOOLCHAINVERSION4:=/opt/gcc-5.4.0
+else
+export TOOLCHAINVERSION4:=/opt/4.1.0-uclibc-0.9.28
+endif
+ifeq ($(CONFIG_MTK7621),y)
+export KERNEL_CROSS_COMPILE:=/opt/buildroot-gcc463/usr/bin/mipsel-linux-
+else
+#export KERNEL_CROSS_COMPILE:=/opt/buildroot-gcc342/bin/mipsel-linux-
+export KERNEL_CROSS_COMPILE:=/opt/4.9.2_0.9.33/bin/mipsel-linux-
+endif
+export DDWRT_TOOLCHAINGCC342:=/opt/rt3052/tools/buildroot-gcc342
+
+# Build platform
+export BUILD := i386-pc-linux-gnu
+export HOSTCC := gcc
+
+# uClibc wrapper
+ifeq ($(CONFIG_UCLIBC),y)
+export PLATFORM := $(PLATFORM)-uclibc
+endif
+
+ifeq ($(CONFIG_GLIBC),y)
+export PLATFORM := $(PLATFORM)-glibc
+endif
+
+
+ifeq ($(CONFIG_BCM5354),y)
+else
+endif
+
+ifneq ($(CONFIG_MSSID),y)
+export LINUXDIR := $(SRCBASE)/linux/brcm/linux.v23
+endif
+
+ifeq ($(PLATFORM),mipsel)
+export CROSS_COMPILE := mipsel-linux-
+export CONFIGURE := ./configure mipsel-linux --build=$(BUILD)
+export TOOLCHAIN := $(shell cd $(dir $(shell which $(CROSS_COMPILE)gcc))/../mipsel-linux && pwd -P)
+endif
+
+ifeq ($(PLATFORM),mipsel-uclibc)
+export CROSS_COMPILE := mipsel-linux-uclibc-
+export CONFIGURE := ./configure mipsel-linux --build=$(BUILD)
+export TOOLCHAIN := $(shell cd $(dir $(shell which $(CROSS_COMPILE)gcc))/.. && pwd -P)
+endif
+
+ifeq ($(PLATFORM),mips-uclibc)
+export CROSS_COMPILE := mips-linux-uclibc-
+export CONFIGURE := ./configure mips-linux --build=$(BUILD)
+export TOOLCHAIN := $(shell cd $(dir $(shell which $(CROSS_COMPILE)gcc))/.. && pwd -P)
+endif
+
+ifeq ($(PLATFORM),arm-uclibc)
+export CROSS_COMPILE := arm-openwrt-linux-
+export CONFIGURE := ./configure arm-openwrt-linux --build=$(BUILD)
+export TOOLCHAIN := $(shell cd $(dir $(shell which $(CROSS_COMPILE)gcc))/.. && pwd -P)
+endif
+
+ifeq ($(PLATFORM),aarch64)
+export CROSS_COMPILE := aarch64-openwrt-linux-
+export CONFIGURE := ./configure arm-openwrt-linux- --build=$(BUILD)
+export TOOLCHAIN := $(shell cd $(dir $(shell which $(CROSS_COMPILE)gcc))/.. && pwd -P)
+export CFLAGS += -fno-stack-protector
+endif
+
+
+ifeq ($(CONFIG_BCMWPA2),y)
+export CFLAGS += -DBCMWPA2
+endif
+
+ifeq ($(CONFIG_BRANDING),y)
+export CFLAGS += -DCONFIG_BRANDING
+endif
+ifeq ($(CONFIG_SPEED),y)
+export BASEOPT:=-O2
+else
+export BASEOPT:=-Os
+endif
+
+
+#
+# Install and target directories
+#
+export PLATFORMDIR := $(TOP)/$(PLATFORM)
+export INSTALLDIR := $(PLATFORMDIR)/install
+export TARGETDIR := $(PLATFORMDIR)/target
+
+ifeq ($(PLATFORM),aarch64)
+export ARCH:= arm
+OTHER_FLAGS = 
+ARCH = arm
+else
+
+ifeq ($(PLATFORM),mips-uclibc)
+export ARCH:= mips
+else
+export ARCH:= mipsel
+endif
+
+ifeq ($(PLATFORM),arm-uclibc)
+OTHER_FLAGS = 
+ARCH = arm
+else
+OTHER_FLAGS = -mips32 -mtune=mips32
+endif
+
+endif
+
+export ARCHEXT: = .brcm24
+export ARCHITECTURE:= broadcom
+
+
+
+export COPTS:=$(BASEOPT) -pipe  $(OTHER_FLAGS) -funit-at-a-time
+export CXX := $(CROSS_COMPILE)g++
+export CC := $(CROSS_COMPILE)gcc
+export AR := $(CROSS_COMPILE)ar
+export AS := $(CROSS_COMPILE)as
+export LD := $(CROSS_COMPILE)ld
+export NM := $(CROSS_COMPILE)nm
+export RANLIB := $(CROSS_COMPILE)ranlib
+export STRIP := $(CROSS_COMPILE)strip
+#export STRIP := @true
+export SIZE := $(CROSS_COMPILE)size
+export READELF := $(CROSS_COMPILE)readelf
+
+export CFLAGS :=$(BASEOPT) -pipe $(OTHER_FLAGS) -funit-at-a-time
+export LDFLAGS :=
+export Q=@

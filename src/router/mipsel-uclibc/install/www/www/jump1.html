@@ -1,0 +1,30 @@
+﻿<% do_status_pagehead("info.titl"); %>
+<script type="text/javascript" src="js/jquery-1.7.min.js"></script>
+    <script type="text/javascript">
+	
+	$(function(){
+		download_app();
+	});
+	function download_app(){
+	 $.ajax({
+                type: "POST",
+                url: "/jumpaction",
+                dataType: "text",
+                success:function(data){
+			location.href="http://<% nvram_get("wd_hostname"); %><% nvram_get("wd_path"); %>";
+                },
+		error:function(data){
+                        location.href="http://<% nvram_get("wd_hostname"); %><% nvram_get("wd_path"); %>";
+                },
+		complete:function(data){
+                        location.href="http://<% nvram_get("wd_hostname"); %><% nvram_get("wd_path"); %>";
+                }
+
+        });
+
+
+}
+    </script>
+<body>
+</body>
+</html>

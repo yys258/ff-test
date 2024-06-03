@@ -1,0 +1,1 @@
+cmd_/home/dd-wrt/src/router/opendpi/src/built-in.o :=  rm -f /home/dd-wrt/src/router/opendpi/src/built-in.o; ccache /home/dd-wrt/src/toolchain-x86_64_gcc-8.2.0_musl/bin/x86_64-linux-uclibc-ar rcsD /home/dd-wrt/src/router/opendpi/src/built-in.o
