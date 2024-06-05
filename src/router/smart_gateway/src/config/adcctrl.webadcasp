@@ -1,0 +1,96 @@
+<fieldset>
+<legend>ADC</legend>
+<div class="setting">
+	   <div class = "label"><% tran("smtgw.bindcenter"); %></div>	
+	   <select name="adcbindcenter">
+                        <script type="text/javascript">
+                        //<![CDATA[
+                        document.write("<option value=\"1\" <% nvram_selected_js("adcbindcenter","1"); %> >" + smtgw.datacenter1 + "</option>");
+                        document.write("<option value=\"2\" <% nvram_selected_js("adcbindcenter","2"); %> >" + smtgw.datacenter2 + "</option>");
+                        document.write("<option value=\"3\" <% nvram_selected_js("adcbindcenter","3"); %> >" + smtgw.datacenter3 + "</option>");
+                        document.write("<option value=\"4\" <% nvram_selected_js("adcbindcenter","4"); %> >" + smtgw.datacenter4 + "</option>");
+                        document.write("<option value=\"5\" <% nvram_selected_js("adcbindcenter","5"); %> >" + smtgw.datacenter5 + "</option>");
+                        document.write("<option value=\"0\" <% nvram_selected_js("adcbindcenter","0"); %> >" + smtgw.allcenter1 + "</option>");
+                        document.write("<option value=\"6\" <% nvram_selected_js("adcbindcenter","6"); %> >" + smtgw.disable + "</option>");
+                        //]]>
+                        </script>
+          </select>
+</div>
+
+<div class= "setting">
+	<div class = "label"><% tran("smtgw.aplproto"); %></div>
+		<select name="adcaplpro">
+                    <script type="text/javascript">
+                    //<![CDATA[
+                    document.write("<option value=\"0\" <% nvram_selected_js("adcaplpro","0"); %> >" + smtgw.acqmode + "</option>");
+                    //]]>
+                    </script>
+         </select>
+</div>
+
+<div class= "setting">
+	<div class = "label"><% tran("smtgw.adc_type"); %></div>
+		<select name="adc_type">
+                    <script type="text/javascript">
+                    //<![CDATA[
+                    document.write("<option value=\"0\" <% nvram_selected_js("adc_type","0"); %> >" + smtgw.adc_type1 + "</option>");
+					document.write("<option value=\"1\" <% nvram_selected_js("adc_type","1"); %> >" + smtgw.adc_type2 + "</option>");
+					document.write("<option value=\"2\" <% nvram_selected_js("adc_type","2"); %> >" + smtgw.adc_type3 + "</option>");
+                    //]]>
+                    </script>
+         </select>
+</div>
+
+<div id="id_mqtt_adcctl">
+		<!--
+		<div class="setting" >
+			<div class="label"><% tran("smtgw.acq_intv"); %></div>                    
+			<input name="adcacq_intv" size="8" maxlength="5" onblur="valid_range(this,0,65535,smtgw.acq_intv) " value="<% nvram_get("adcacq_intv"); %>"/>
+		</div>
+		-->
+
+        <div class="setting" id="id_adc_in1">
+                <div class="label">ADC1</div>
+                <input name="adc_in1_id" size="10" maxlength="32" value="<% nvram_get("adc_in1_id"); %>"/>&nbsp;
+                <input type="checkbox" value="1" name="adc_in1_acq" <% nvram_checked("adc_in1", "1"); %> />
+        </div>
+		<div class="setting" id="id_adc_in2">
+                <div class="label">ADC2</div>
+                <input name="adc_in2_id" size="10" maxlength="32" value="<% nvram_get("adc_in2_id"); %>"/>&nbsp;
+                <input type="checkbox" value="1" name="adc_in2_acq" <% nvram_checked("adc_in2", "1"); %> />
+        </div>
+		<div class="setting" id="id_adc_in3">
+                <div class="label">ADC3</div>
+                <input name="adc_in3_id" size="10" maxlength="32" value="<% nvram_get("adc_in3_id"); %>"/>&nbsp;
+                <input type="checkbox" value="1" name="adc_in3_acq" <% nvram_checked("adc_in3", "1"); %> />
+        </div>
+		<div class="setting" id="id_adc_in4">
+                <div class="label">ADC4</div>
+                <input name="adc_in4_id" size="10" maxlength="32" value="<% nvram_get("adc_in4_id"); %>"/>&nbsp;
+                <input type="checkbox" value="1" name="adc_in4_acq" <% nvram_checked("adc_in4", "1"); %> />
+        </div>
+		<div class="setting" id="id_adc_in5">
+                <div class="label">ADC5</div>
+                <input name="adc_in5_id" size="10" maxlength="32" value="<% nvram_get("adc_in5_id"); %>"/>&nbsp;
+                <input type="checkbox" value="1" name="adc_in5_acq" <% nvram_checked("adc_in5", "1"); %> />
+        </div>
+		<div class="setting" id="id_adc_in6">
+                <div class="label">ADC6</div>
+                <input name="adc_in6_id" size="10" maxlength="32" value="<% nvram_get("adc_in6_id"); %>"/>&nbsp;
+                <input type="checkbox" value="1" name="adc_in6_acq" <% nvram_checked("adc_in6", "1"); %> />
+        </div>
+		<div class="setting" id="id_adc_in7">
+                <div class="label">ADC7</div>
+                <input name="adc_in7_id" size="10" maxlength="32" value="<% nvram_get("adc_in7_id"); %>"/>&nbsp;
+                <input type="checkbox" value="1" name="adc_in7_acq" <% nvram_checked("adc_in7", "1"); %> />
+        </div>
+		<div class="setting" id="id_adc_in8">
+                <div class="label">ADC8</div>
+                <input name="adc_in8_id" size="10" maxlength="32" value="<% nvram_get("adc_in8_id"); %>"/>&nbsp;
+                <input type="checkbox" value="1" name="adc_in8_acq" <% nvram_checked("adc_in8", "1"); %> />
+        </div>
+	
+
+</div>
+</fieldset>
+

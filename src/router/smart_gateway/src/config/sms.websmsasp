@@ -1,0 +1,23 @@
+<fieldset>
+<legend>SMS</legend>
+<div class="setting" id="idphone">
+	<div class="label">Phone Number</div>
+	<input name="phonenum" size="60" maxlength="80" onblur="valid_name(this,\"Phone Number\")" value="<% nvram_get("phonenum"); %>"/>
+</div>
+<div class="setting">
+        <div class="label">Message Edit</div>
+        <textarea cols="60" rows="4" id="phonemsg" name="phonemsg"><% nvram_get("phonemsg"); %></textarea>
+</div>
+<table class="table center" >
+<% show_alarm_threshold(); %>
+</table>
+<script type="text/javascript">
+		//<![CDATA[ 
+			document.write("<input class=\"button\" type=\"button\" value=\"" + smtgw.addcmd + "\" onclick=\"add_alarm_threshold_submit(this.form);\" />&nbsp;&nbsp;&nbsp;&nbsp;");
+			document.write("<input class=\"button\" type=\"button\" value=\"" + smtgw.delcmd + "\" onclick=\"del_alarm_threshold_submit(this.form);\" />&nbsp;&nbsp;&nbsp;&nbsp;");
+		
+			document.write("<input class=\"button\" type=\"button\" value=\"" + smtgw.savecmd + "\" onclick=\"save_alarm_threshold_submit(this.form);\" />");
+			
+		//]]>
+</script>
+</fieldset>
