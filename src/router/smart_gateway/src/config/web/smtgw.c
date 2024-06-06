@@ -175,6 +175,35 @@ gw_nvram_param_t gw_nvram_param[] = {
 	{"relay_id", 1},
 	{"delete_lanid", 1},
 	{"add_lan", 1},
+<<<<<<< HEAD
+=======
+#ifdef HAVE_FF33202403282IOD
+	{"flt32_order_modbus_tcp_up", MAXCHN},
+#endif
+#ifdef HAVE_FGD100_V1_1
+	{"adcbindcenter", 1},
+	{"adcaplpro", 1},
+	{"adcacq_intv", 1},
+	//	{"adcchange", 1},
+	//	{"adc_data_calc",0},
+	{"adc_in1_id", 1},
+	{"adc_in1", 1},
+	{"adc_in2_id", 1},
+	{"adc_in2", 1},
+	{"adc_in3_id", 1},
+	{"adc_in3", 1},
+	{"adc_in4_id", 1},
+	{"adc_in4", 1},
+	{"adc_in5_id", 1},
+	{"adc_in5", 1},
+	{"adc_in6_id", 1},
+	{"adc_in6", 1},
+	{"adc_in7_id", 1},
+	{"adc_in7", 1},
+	{"adc_in8_id", 1},
+	{"adc_in8", 1},
+#endif
+>>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
 #ifdef HAVE_FF6255000124101E
 	{"mqtt_aename", CENTERCNT},
 	{"mqtt_eventname", CENTERCNT},
@@ -457,6 +486,24 @@ void FF77300000086E5A_nvram_update()
 }
 #endif
 
+#ifdef HAVE_IOT_PLATFORM_ACCESS_PROTOCOL
+void iot_alram_engine_update(char **port)
+{
+	char alarm_config[][64]={"alarmType","alarmTypeName","warn_type","warn_name",};
+	int i = 0;
+
+	int cnt = sizeof(alarm_config)/sizeof(alarm_config[0]);
+	for(i=0;i<cnt;i++) {
+		char *p;
+		char strval[64]="";
+		if(p=strsep(&(*port), ",")) strcpy(strval, p);
+		nvram_set(alarm_config[i], strval);
+		APP_TRACE("[%s](%d)set %s=%s", __func__, __LINE__,alarm_config[i],strval);
+	}
+	APP_TRACE("[%s](%d)", __func__, __LINE__);
+}
+#endif
+
 void rule_engine_update(char *index)
 {
 	APP_TRACE("[%s](%d)", __func__, __LINE__);
@@ -510,6 +557,9 @@ void rule_engine_update(char *index)
 				nvram_set("variableval_up", variableval_up);
 				nvram_set("variableval_down", variableval_down);
 				nvram_set("variablename", variableid);
+#ifdef HAVE_IOT_PLATFORM_ACCESS_PROTOCOL
+				iot_alram_engine_update(&port);
+#endif
 				APP_TRACE("[%s](%d)", __func__, __LINE__);
 				break;
 			}
@@ -583,6 +633,40 @@ void smtgw_line_match(char *line)
 	{
 		nvram_set("import_index", "1");
 	}
+#ifdef HAVE_FF6620231109EUWD
+	if (p = strstr(line, "numcmp_v25.asp?dataid=")) {
+    p += strlen("numcmp_v25.asp?dataid=");
+    char *p0 = p;
+    char index[64] = "";
+    char devname[64] = "";
+
+    while (*p != '&' && *p != ' ' && *p != '\0') {
+        p++;
+    }
+    strncpy(index, p0, p - p0);
+    index[p - p0] = '\0'; 
+
+    if (*p == '&') {
+        p++; // ���� '&'
+        if (strncmp(p, "devname=", strlen("devname=")) == 0) {
+            p += strlen("devname=");
+            p0 = p;
+            while (*p != ' ' && *p != '\0') {
+                p++;
+            }
+            strncpy(devname, p0, p - p0);
+            devname[p - p0] = '\0';
+        }
+    }
+
+    APP_TRACE("[%s](%d)dataid=%s, devname=%s\n", __func__, __LINE__, index, devname);
+    nvram_set("dataid", index);
+    if (strlen(devname) > 0) {
+        nvram_set("devname", devname);
+    }
+}
+
+#else
 	if (p = strstr(line, "numcmp_v25.asp?dataid="))
 	{
 		p += strlen("numcmp_v25.asp?dataid=");
@@ -591,10 +675,10 @@ void smtgw_line_match(char *line)
 			p++;
 		char index[64] = "";
 		strncpy(index, p0, p - p0);
-		APP_TRACE("[%s](%d)index=%s\n", __func__, __LINE__, index);
+		APP_TRACE("[%s][%s][%d]index=%s\n",__FILE__,__FUNCTION__,__LINE__, index);
 		nvram_set("dataid", index);
 	}
-
+#endif
 #if defined(HAVE_FF2820220530I7RW)||defined(HAVE_FF7980000009287F)
 	if(p=strstr(line, "alarm.asp?index=")) {
 		p+=strlen("alarm.asp?index=");
@@ -764,8 +848,8 @@ int get_delimiter_cnt(char *str, char delimiter)
 
 int modbus_plc_type_match(char *tp)
 {
-	if(smtgw_nv_match_int(tp, PLC_MDBS_RTU)||smtgw_nv_match_int(tp, PLC_MDBS_TCP)||smtgw_nv_match_int(tp, PLC_KELIUJI)
-		||smtgw_nv_match_int(tp, PLC_MDBS_ASCII)) {
+	if (smtgw_nv_match_int(tp, PLC_MDBS_RTU) || smtgw_nv_match_int(tp, PLC_MDBS_TCP) || smtgw_nv_match_int(tp, PLC_KELIUJI) || smtgw_nv_match_int(tp, PLC_MDBS_ASCII))
+	{
 		return 1;
 	}
 
@@ -776,7 +860,8 @@ int modbus_plc_type_match(char *tp)
 int LS_XGB_CNET_plc_match(char *tp)
 {
 
-	if(smtgw_nv_match_int(tp, PLC_LS_XGB_CNET)||smtgw_nv_match_int(tp, PLC_LS_XGB_CNET_TCP)) {
+	if (smtgw_nv_match_int(tp, PLC_LS_XGB_CNET) || smtgw_nv_match_int(tp, PLC_LS_XGB_CNET_TCP))
+	{
 		return 1;
 	}
 
@@ -784,7 +869,8 @@ int LS_XGB_CNET_plc_match(char *tp)
 }
 int dlt645_plctype_match(char *tp)
 {
-	if(smtgw_nv_match_int(tp, PLC_DLT645_1997)||smtgw_nv_match_int(tp, PLC_DLT645_2007)) {
+	if (smtgw_nv_match_int(tp, PLC_DLT645_1997) || smtgw_nv_match_int(tp, PLC_DLT645_2007))
+	{
 		return 1;
 	}
 
@@ -793,22 +879,22 @@ int dlt645_plctype_match(char *tp)
 
 int rockwell_plctype_match(char *tp)
 {
-	if(smtgw_nv_match_int(tp, PLC_ROCKWELL_MIRCOLOGIX)) {
+	if (smtgw_nv_match_int(tp, PLC_ROCKWELL_MIRCOLOGIX))
+	{
 		return 1;
 	}
 
 	return 0;
 }
 
-
 int SIEMENS_show_cpu_type_match(char *tp)
 {
-	if(smtgw_nv_match_int(tp, PLC_S7_300_MPI)||smtgw_nv_match_int(tp, PLC_S7_300_TCP)
-		||smtgw_nv_match_int(tp, PLC_S7_1200)
+	if (smtgw_nv_match_int(tp, PLC_S7_300_MPI) || smtgw_nv_match_int(tp, PLC_S7_300_TCP) || smtgw_nv_match_int(tp, PLC_S7_1200)
 #ifdef HAVE_MQTT_ONENET
-		||smtgw_nv_match_int(tp, PLC_S7_SMT200_TCP)
+		|| smtgw_nv_match_int(tp, PLC_S7_SMT200_TCP)
 #endif
-		) {
+	)
+	{
 		return 1;
 	}
 
@@ -817,9 +903,8 @@ int SIEMENS_show_cpu_type_match(char *tp)
 
 int SIEMENS_PLC_Type_Match(char *tp)
 {
-	if(smtgw_nv_match_int(tp, PLC_S7_300_MPI)||smtgw_nv_match_int(tp, PLC_S7_300_TCP)
-		||smtgw_nv_match_int(tp, PLC_S7_SMT200_TCP)||smtgw_nv_match_int(tp, PLC_S7_1200)
-		||smtgw_nv_match_int(tp, PLC_S7_SMT200)||smtgw_nv_match_int(tp, PLC_PROFINET)) {
+	if (smtgw_nv_match_int(tp, PLC_S7_300_MPI) || smtgw_nv_match_int(tp, PLC_S7_300_TCP) || smtgw_nv_match_int(tp, PLC_S7_SMT200_TCP) || smtgw_nv_match_int(tp, PLC_S7_1200) || smtgw_nv_match_int(tp, PLC_S7_SMT200) || smtgw_nv_match_int(tp, PLC_PROFINET))
+	{
 		return 1;
 	}
 
@@ -829,7 +914,8 @@ int SIEMENS_PLC_Type_Match(char *tp)
 int SIEMENS_PLC_S7200_PPI_Match(char *tp)
 {
 
-	if(smtgw_nv_match_int(tp, PLC_S7_200_PPI)) {
+	if (smtgw_nv_match_int(tp, PLC_S7_200_PPI))
+	{
 		return 1;
 	}
 
@@ -838,190 +924,205 @@ int SIEMENS_PLC_S7200_PPI_Match(char *tp)
 
 int MITSUBSHI_PLC_Type_Match(char *tp)
 {
-	
-	if(smtgw_nv_match_int(tp, PLC_FX1S)||smtgw_nv_match_int(tp, PLC_FX3U_3G)||smtgw_nv_match_int(tp, PLC_FX5U)
-		||smtgw_nv_match_int(tp, PLC_FX3U_ETH)||smtgw_nv_match_int(tp, PLC_MITSUBSHI_MELSEC_ETHASCII)
-		||smtgw_nv_match_int(tp, PLC_MITSUBSHI_MELSEC_ETHBIN)||smtgw_nv_match_int(tp, PLC_MITSUBISHI_Q02)
-		||smtgw_nv_match_int(tp, PLC_MITSUBISHI_Q02U)||smtgw_nv_match_int(tp, PLC_MITSUBISHI_MELSEC4C_QL)) {
+
+	if (smtgw_nv_match_int(tp, PLC_FX1S) || smtgw_nv_match_int(tp, PLC_FX3U_3G) || smtgw_nv_match_int(tp, PLC_FX5U) || smtgw_nv_match_int(tp, PLC_FX3U_ETH) || smtgw_nv_match_int(tp, PLC_MITSUBSHI_MELSEC_ETHASCII) || smtgw_nv_match_int(tp, PLC_MITSUBSHI_MELSEC_ETHBIN) || smtgw_nv_match_int(tp, PLC_MITSUBISHI_Q02) || smtgw_nv_match_int(tp, PLC_MITSUBISHI_Q02U) || smtgw_nv_match_int(tp, PLC_MITSUBISHI_MELSEC4C_QL))
+	{
 		return 1;
 	}
 
 	return 0;
 }
-
 
 int INOVANCE_PLC_Match(char *tp)
 {
-	if(smtgw_nv_match_int(tp, PLC_INVANCE_H1UH2U_RTU)||smtgw_nv_match_int(tp, PLC_INVANCE_H1UH2U_TCP)
-		||smtgw_nv_match_int(tp, PLC_INVANCE_H3U_RTU)||smtgw_nv_match_int(tp, PLC_INVANCE_H3U_TCP)
-		||smtgw_nv_match_int(tp, PLC_INVANCE_H5U_RTU)||smtgw_nv_match_int(tp, PLC_INVANCE_H5U_TCP)) {
+	if (smtgw_nv_match_int(tp, PLC_INVANCE_H1UH2U_RTU) || smtgw_nv_match_int(tp, PLC_INVANCE_H1UH2U_TCP) || smtgw_nv_match_int(tp, PLC_INVANCE_H3U_RTU) || smtgw_nv_match_int(tp, PLC_INVANCE_H3U_TCP) || smtgw_nv_match_int(tp, PLC_INVANCE_H5U_RTU) || smtgw_nv_match_int(tp, PLC_INVANCE_H5U_TCP))
+	{
 		return 1;
 	}
 
 	return 0;
 }
 
-
 int misc_plc_match(char *tp)
 {
-	if(SIEMENS_PLC_S7200_PPI_Match(tp)||SIEMENS_PLC_Type_Match(tp)) {
-		return 0;
-	}
-	
-	if(MITSUBSHI_PLC_Type_Match(tp)) {
+	if (SIEMENS_PLC_S7200_PPI_Match(tp) || SIEMENS_PLC_Type_Match(tp))
+	{
 		return 0;
 	}
 
-	if(dlt645_plctype_match(tp)) {
+	if (MITSUBSHI_PLC_Type_Match(tp))
+	{
 		return 0;
 	}
 
-	if(LS_XGB_CNET_plc_match(tp)) {
+	if (dlt645_plctype_match(tp))
+	{
 		return 0;
 	}
-	if(modbus_plc_type_match(tp)) {
+
+	if (LS_XGB_CNET_plc_match(tp))
+	{
 		return 0;
 	}
-	
+	if (modbus_plc_type_match(tp))
+	{
+		return 0;
+	}
+
 	return 1;
 }
 
 
 void get_plc_count(char *count)
 {
-	char devtyp[32]="";
+	char devtyp[32] = "";
 	sprintf(devtyp, "devtyp%s", nvram_safe_get("chn"));
-	unsigned char devtype_val[32]="";
+	unsigned char devtype_val[32] = "";
 	strcpy(devtype_val, nvram_safe_get(devtyp));
-	if(dlt645_plctype_match(devtype_val)){
-		sprintf(count,"dlt645_cnt%s",nvram_safe_get("chn"));
-	}
-	else if(SIEMENS_PLC_Type_Match(devtype_val)){
-		sprintf(count,"s7_300_cmd_cnt%s",nvram_safe_get("chn"));
-	}
-	else if(SIEMENS_PLC_S7200_PPI_Match(devtype_val)){
-		sprintf(count,"s7_200_cmd_cnt%s",nvram_safe_get("chn"));
-	}
-	else if(LS_XGB_CNET_plc_match(devtype_val))
+	if (dlt645_plctype_match(devtype_val))
 	{
-		sprintf(count,"ls_cmd_cnt%s",nvram_safe_get("chn"));
+		sprintf(count, "dlt645_cnt%s", nvram_safe_get("chn"));
 	}
-	else if(MITSUBSHI_PLC_Type_Match(devtype_val))
+	else if (SIEMENS_PLC_Type_Match(devtype_val))
 	{
-		sprintf(count,"fx1s_cmd_cnt%s",nvram_safe_get("chn"));
-	}else if(nvram_match_int(devtyp, PLC_S7_200_PPI)){
-		sprintf(count,"s7_200_cmd_cnt%s",nvram_safe_get("chn"));
+		sprintf(count, "s7_300_cmd_cnt%s", nvram_safe_get("chn"));
 	}
-	else if(modbus_plc_type_match(devtype_val))
+	else if (SIEMENS_PLC_S7200_PPI_Match(devtype_val))
 	{
-		sprintf(count,"mdbscmd_cnt%s",nvram_safe_get("chn"));
-	}else if(nvram_match_int(devtyp, PLC_OPC_UA)) {
-		sprintf(count,"opcua_cnt%s",nvram_safe_get("chn"));
-	}else if(nvram_match_int(devtyp, PLC_M_BUS))
+		sprintf(count, "s7_200_cmd_cnt%s", nvram_safe_get("chn"));
+	}
+	else if (LS_XGB_CNET_plc_match(devtype_val))
 	{
-		sprintf(count,"mbus_cnt%s",nvram_safe_get("chn"));
-	}else {
-		sprintf(count,"tm200_cnt%s",nvram_safe_get("chn"));
+		sprintf(count, "ls_cmd_cnt%s", nvram_safe_get("chn"));
+	}
+	else if (MITSUBSHI_PLC_Type_Match(devtype_val))
+	{
+		sprintf(count, "fx1s_cmd_cnt%s", nvram_safe_get("chn"));
+	}
+	else if (nvram_match_int(devtyp, PLC_S7_200_PPI))
+	{
+		sprintf(count, "s7_200_cmd_cnt%s", nvram_safe_get("chn"));
+	}
+	else if (modbus_plc_type_match(devtype_val))
+	{
+		sprintf(count, "mdbscmd_cnt%s", nvram_safe_get("chn"));
+	}
+	else if (nvram_match_int(devtyp, PLC_OPC_UA))
+	{
+		sprintf(count, "opcua_cnt%s", nvram_safe_get("chn"));
+	}
+	else if (nvram_match_int(devtyp, PLC_M_BUS))
+	{
+		sprintf(count, "mbus_cnt%s", nvram_safe_get("chn"));
+	}
+	else
+	{
+		sprintf(count, "tm200_cnt%s", nvram_safe_get("chn"));
 	}
 }
-
 
 int get_table(char *cmd, unsigned int devtyp)
 {
 	int skipcnt = 0;
-	
-	if(devtyp==PLC_MITSUBSHI_MELSEC_ETHBIN||devtyp==PLC_MITSUBSHI_MELSEC_ETHASCII
-		||devtyp==PLC_FX1S||devtyp==PLC_FX3U_3G||devtyp==PLC_MITSUBISHI_Q02
-		||devtyp==PLC_FX5U||devtyp==PLC_FX3U_ETH||devtyp==PLC_MITSUBISHI_Q02U
-		||devtyp==PLC_MITSUBISHI_MELSEC4C_QL) {
+
+	if (devtyp == PLC_MITSUBSHI_MELSEC_ETHBIN || devtyp == PLC_MITSUBSHI_MELSEC_ETHASCII || devtyp == PLC_FX1S || devtyp == PLC_FX3U_3G || devtyp == PLC_MITSUBISHI_Q02 || devtyp == PLC_FX5U || devtyp == PLC_FX3U_ETH || devtyp == PLC_MITSUBISHI_Q02U || devtyp == PLC_MITSUBISHI_MELSEC4C_QL)
+	{
 		sprintf(cmd, "fx1s_cmd");
 		skipcnt = 7;
 	}
-	else if(devtyp==PLC_MDBS_RTU||devtyp==PLC_MDBS_TCP||devtyp==PLC_MDBS_ASCII) {
+	else if (devtyp == PLC_MDBS_RTU || devtyp == PLC_MDBS_TCP || devtyp == PLC_MDBS_ASCII)
+	{
 		sprintf(cmd, "mdbscmd_list");
 		skipcnt = 6;
 	}
-	else if(devtyp==PLC_DLT645_1997||devtyp==PLC_DLT645_2007) {
+	else if (devtyp == PLC_DLT645_1997 || devtyp == PLC_DLT645_2007)
+	{
 		sprintf(cmd, "dlt645_cmd");
 		skipcnt = 6;
 	}
-	else if(devtyp==PLC_LS_XGB_CNET||devtyp==PLC_LS_XGB_CNET_TCP) {
+	else if (devtyp == PLC_LS_XGB_CNET || devtyp == PLC_LS_XGB_CNET_TCP)
+	{
 		sprintf(cmd, "ls_cmd");
 		skipcnt = 7;
 	}
-	else if(devtyp==PLC_S7_200_PPI) {
+	else if (devtyp == PLC_S7_200_PPI)
+	{
 		sprintf(cmd, "s7_200_cmd");
 		skipcnt = 7;
 	}
-	else if(devtyp==PLC_OPC_UA) {
+	else if (devtyp == PLC_OPC_UA)
+	{
 		sprintf(cmd, "opcua_cmd");
 		skipcnt = 6;
 	}
-	else if(devtyp==PLC_S7_300_MPI||devtyp==PLC_S7_300_TCP||devtyp==PLC_S7_SMT200
-	     ||devtyp==PLC_S7_SMT200_TCP||devtyp==PLC_S7_1200) {
+	else if (devtyp == PLC_S7_300_MPI || devtyp == PLC_S7_300_TCP || devtyp == PLC_S7_SMT200 || devtyp == PLC_S7_SMT200_TCP || devtyp == PLC_S7_1200)
+	{
 		sprintf(cmd, "s7_300_cmd");
 		skipcnt = 8;
 	}
-	else {
+	else
+	{
 		sprintf(cmd, "tm200_cmd");
 		skipcnt = 7;
 	}
 	return skipcnt;
 }
 
-
 void get_plc_nvram_cfg(char *name, char *count)
 {
 
-	unsigned char devtype[32]="";
-	unsigned char devtype_val[32]="";
+	unsigned char devtype[32] = "";
+	unsigned char devtype_val[32] = "";
 	sprintf(devtype, "devtyp%s", nvram_safe_get("chn"));
 	strcpy(devtype_val, nvram_safe_get(devtype));
-	
-	if(SIEMENS_PLC_Type_Match(devtype_val)) {
+
+	if (SIEMENS_PLC_Type_Match(devtype_val))
+	{
 		sprintf(count, "s7_300_cmd_cnt");
 		sprintf(name, "s7_300_cmd");
-		
-	}else if(SIEMENS_PLC_S7200_PPI_Match(devtype_val)) {
+	}
+	else if (SIEMENS_PLC_S7200_PPI_Match(devtype_val))
+	{
 		sprintf(count, "s7_200_cmd_cnt");
 		sprintf(name, "s7_200_cmd");
-		
 	}
-	else if(MITSUBSHI_PLC_Type_Match(devtype_val)) {
+	else if (MITSUBSHI_PLC_Type_Match(devtype_val))
+	{
 		sprintf(count, "fx1s_cmd_cnt");
 		sprintf(name, "fx1s_cmd");
-		
 	}
-	else if(LS_XGB_CNET_plc_match(devtype_val)) {
+	else if (LS_XGB_CNET_plc_match(devtype_val))
+	{
 		sprintf(count, "ls_cmd_cnt");
 		sprintf(name, "ls_cmd");
-		
 	}
-	else if(modbus_plc_type_match(devtype_val)) {
+	else if (modbus_plc_type_match(devtype_val))
+	{
 		sprintf(count, "mdbscmd_cnt");
 		sprintf(name, "mdbscmd_list");
 	}
-	else if(dlt645_plctype_match(devtype_val)) {
+	else if (dlt645_plctype_match(devtype_val))
+	{
 		sprintf(count, "dlt645_cnt");
 		sprintf(name, "dlt645_cmd");
 	}
-	else {
+	else
+	{
 		sprintf(count, "tm200_cnt");
 		sprintf(name, "tm200_cmd");
-		
 	}
 }
 
 extern unsigned char smtgw_cfg_import_ret;
 
-
 #define MAXLEN 240000
-typedef struct nvram_param {
+typedef struct nvram_param
+{
 	unsigned char name[64];
 	unsigned char mode;
-}nvram_param_t;
+} nvram_param_t;
 
-nvram_param_t nvram_param[] ={
+nvram_param_t nvram_param[] = {
 	{"chn_en", 0},
 	{"com_baudrate", 0},
 	{"com_databit", 0},
@@ -1065,6 +1166,10 @@ nvram_param_t nvram_param[] ={
 #ifdef HAVE_FF2620220721BP5V
 	{"hainay_subdev_cnt", 0},
 	{"hainay_subdev_list", 1},
+#endif
+#ifdef HAVE_FF052023111658JO
+	{"snmp_cnt", 0},
+	{"snmp_cmd", 1},
 #endif
 	{"NULL", 0},
 
@@ -1295,8 +1400,17 @@ void get_cur_point_table(int chn, char *count, char *name, char *tabhead)
 				#endif
 
 				break;
-			}
-			default:
+	}
+	#ifdef HAVE_FF052023111658JO
+	case PLC_SNMP:
+	{
+		sprintf(count, "snmp_cnt%s", nvram_safe_get("chn"));
+		sprintf(name, "snmp_cmd%s", nvram_safe_get("chn"));
+		sprintf(tabhead, "plc addr,snmp oid,snmp ro,data count,data id,snmp rw");
+		break;
+	}
+	#endif
+	default:
 			{
 				if(SIEMENS_PLC_S7200_PPI_Match(plctype))
 				{
@@ -1536,11 +1650,28 @@ int judge_data_fmt(int dp, char *buf)
 			strcpy(datatype,strsep(&p,","));
 			break;
 		}
-		case 1:case 4:case 3:case 7:
-		case 10:case 11:case 13:case 14:
-		case 15:case 16:case 17:case 18:case 19:case 20:
-		case 21:case 22:case 23:case 24:case 25:case 26:case 27:
-		{
+	case 1:
+	case 4:
+	case 3:
+	case 7:
+	case 10:
+	case 11:
+	case 13:
+	case 14:
+	case 15:
+	case 16:
+	case 17:
+	case 18:
+	case 19:
+	case 20:
+	case 21:
+	case 22:
+	case 23:
+	case 24:
+	case 25:
+	case 26:
+	case 27:
+	{
 			strsep(&p,",");
 			strcpy(datatype,strsep(&p,","));
 			break;
@@ -1572,7 +1703,7 @@ int get_csv_data()
 
 	if(!fp) return -1;
 
-	char buf[128]="";
+	char buf[1024] = "";
 #ifdef HAVE_FF2620220721BP5V
 	int issubdev = 0;
 #endif
@@ -1893,6 +2024,227 @@ void smtgw_history_data_out(struct mime_handler *handler, char *path, webs_t wp,
 	return;
 }
 
+int smtgw_data_point_table_get_timestamp(char *timedate)
+{
+	time_t timep;
+
+	struct tm *p, pp;
+	time(&timep);
+	//timep -= 8 * 3600;
+
+	localtime_r(&timep, &pp);
+	p = &pp;
+
+	return sprintf(timedate, "%04d%02d%02d%02d%02d%02d", p->tm_year + 1900, p->tm_mon + 1, p->tm_mday, p->tm_hour, p->tm_min, p->tm_sec);
+}
+
+int smtgw_get_file_contex(char *filename, char **contex)
+{
+	struct stat buf;
+	int fd = open(filename, O_RDONLY);
+	APP_TRACE("[%s](%d)open %s", __func__, __LINE__, filename);
+	if(fd<0) return 0;
+	fstat(fd, &buf);
+	APP_TRACE("file %s size:%lu\n ", filename, buf.st_size);
+	if(buf.st_size>0) {
+		*contex = (char *)malloc(buf.st_size+1);
+		memset(*contex,0,buf.st_size+1);
+		read(fd, *contex, buf.st_size);
+		//APP_TRACE("contex =%s\n", *contex);
+	}
+	close(fd);
+	return buf.st_size;
+}
+
+void smtgw_data_point_table_int_to_buf(int datalen, unsigned char *buf)
+{
+	buf[3] =datalen;
+	buf[2] =datalen>>8;
+	buf[1] =datalen>>16;
+	buf[0] =datalen>>24;
+}
+
+void smtgw_nvram_config_data_out(struct mime_handler *handler, char *path, webs_t wp, char *query)
+{
+
+#define GW_CONFIG_FILE "/tmp/gw_config"
+	APP_TRACE("[%s](%d)", __func__, __LINE__);
+	
+	char localfile[64] = "";
+	char remote_file[64] = "";
+	system("smtgw nvram_value_get");
+
+	char timestamp[32]="";
+	char *contex = NULL;
+	smtgw_data_point_table_get_timestamp(timestamp);
+	sprintf(localfile, "/tmp/config_%s_%s", nvram_safe_get("SN"), timestamp);
+	sprintf(remote_file, "config_%s_%s", nvram_safe_get("SN"), timestamp);
+	unsigned int filesize = smtgw_get_file_contex(GW_CONFIG_FILE, &contex);
+		
+	if(contex) {
+		FILE *newfp = fopen(localfile,"wb");
+		APP_TRACE("get  file size:%lu", filesize);
+		if(newfp) {
+			unsigned char  len_buf[4]="";
+			smtgw_data_point_table_int_to_buf(filesize, len_buf);
+			fwrite(len_buf, 1, 4, newfp);
+			fwrite(contex, 1, filesize, newfp);
+			fclose(newfp);
+		}
+		free(contex);
+	}
+	unlink(GW_CONFIG_FILE);
+	
+	do_file_attach(handler, localfile, wp, query, remote_file);
+
+	unlink(localfile);
+
+	return;
+}
+
+void smtgw_data_point_table_contex_parser(unsigned char *buf, unsigned int len)
+{
+	int idx = 0;
+	int nvcnt = 0;
+	while(idx<len) {
+		int nvname_length = buf[idx++];
+		char nvname[128]="";
+		memcpy(nvname, buf+idx, nvname_length);idx+=nvname_length;
+		int nvval_length = buf[idx++];
+		nvval_length = nvval_length*256+buf[idx++];
+		nvval_length = nvval_length*256+buf[idx++];
+		nvval_length = nvval_length*256+buf[idx++];
+		char nvvalue[1024*1024]="";
+		memcpy(nvvalue, buf+idx, nvval_length);idx+=nvval_length;
+		//APP_TRACE("nvname_length:%d, nvval_length:%d\n", nvname_length, nvval_length);
+		if(nvval_length<1024) {
+			APP_TRACE("%s=%s\n", nvname, nvvalue);
+		}
+		nvram_set(nvname, nvvalue);
+		nvcnt++;
+	}
+	nvram_commit();
+	APP_TRACE("total:%d\n", nvcnt);
+}
+
+int smtgw_config_restore(char *config_file)
+{
+	char *contex = NULL;
+	int ret = 0;
+
+	int filesize = smtgw_get_file_contex(config_file, &contex);
+	if(contex&&filesize) {
+		unsigned char len_buf[4]="";
+		memcpy(len_buf, contex, 4);
+		int filelen = len_buf[0];
+		filelen = filelen*256+len_buf[1];
+		filelen = filelen*256+len_buf[2];
+		filelen = filelen*256+len_buf[3];
+		APP_TRACE("length:%d\n", filelen);
+		if(filesize!=filelen+4) {
+			APP_TRACE("length no match!!!\n");
+		}
+		else {
+			smtgw_data_point_table_contex_parser((unsigned char *)contex+4, filelen);
+			ret =1;
+		}
+		free(contex);
+	}
+
+	return ret;
+}
+
+void smtgw_config_file_in(char *url, webs_t wp, int len, char *boundary)
+{
+	APP_TRACE("[%s](%d)", __func__, __LINE__);
+	char buf[1024];
+	smtgw_cfg_import_ret =0;
+
+	//restore_ret = EINVAL;
+#ifdef HAVE_REGISTER
+	if (!isregistered_real()) {
+		return;
+	}
+#endif
+
+	/*
+	 * Look for our part 
+	 */
+	while (len > 0) {
+		if (!wfgets(buf, MIN(len + 1, sizeof(buf)), wp))
+			return;
+		len -= strlen(buf);
+		if (!strncasecmp(buf, "Content-Disposition:", 20)) {
+			if (strstr(buf, "name=\"file\"")) {
+				break;
+			}
+		}
+	}
+	/*
+	 * Skip boundary and headers 
+	 */
+	while (len > 0) {
+		if (!wfgets(buf, sizeof(buf), wp))
+			return;
+		len -= strlen(buf);
+		if (!strcmp(buf, "\n") || !strcmp(buf, "\r\n"))
+			break;
+	}
+
+	APP_TRACE("upgrade: ...... bin file len=%d, boundary:%s", len,boundary);
+	int skiplen = strlen(boundary)+8;
+	
+	// fprintf (stderr, "file write");
+	unsigned short count;
+	
+	FILE *fp = fopen("/tmp/gwrestore.bin", "wb");
+	
+	char *mem = malloc(len);
+	int size = BUFSIZ;
+	#ifdef HAVE_HTTPS
+	int total = len;
+	char szBuf[BUFSIZ];
+	extern int do_ssl;
+	if(do_ssl){
+		while(total > 0){
+			if (size > total)
+				size = total;
+			count = wfread(szBuf, 1, size, wp);
+
+			total -= count;
+			safe_fwrite(szBuf, 1, count, fp);
+			
+		}
+	} else
+	#endif
+	{
+	wfread(mem, len, 1, wp);
+	fwrite(mem, len-skiplen, 1, fp);
+
+	}
+	fclose(fp);
+
+	smtgw_cfg_import_ret =smtgw_config_restore("/tmp/gwrestore.bin");
+	
+	//eval("rm", "-f", "/tmp/gwrestore.bin");
+	chdir("/www");
+}
+
+void smtgw_config_file_import_cgi(struct mime_handler *handler, char *path, webs_t wp,
+		   char *query)
+{
+	APP_TRACE("[%s](%d)", __func__, __LINE__);
+	if (0 == smtgw_cfg_import_ret)
+	{
+		do_ej(handler, "smtgw_ca_fail.asp", wp, NULL);
+	}
+	else
+	{
+		do_ej(handler, "smtgw_ca_succ_v25.asp", wp, NULL);
+
+	}
+}
+
 void smtgw_iec104_points_out(struct mime_handler *handler, char *path, webs_t wp,
 		 char *query)
 {
@@ -2023,6 +2375,48 @@ void smtgw_numerical_computation_out(struct mime_handler *handler, char *path, w
 	return;
 }
 
+#ifdef HAVE_FF77202203077N74
+
+int ks_get_file_contex(char *filename, char **contex)
+{
+	struct stat buf;
+	int fd = open(filename, O_RDONLY);
+	
+	if(fd<0) return 0;
+	fstat(fd, &buf);
+	APP_TRACE("file %s size:%lu\n ", filename, buf.st_size);
+	if(buf.st_size>0) {
+		*contex = (char *)malloc(buf.st_size+1);
+		memset(*contex,0,buf.st_size+1);
+		read(fd, *contex, buf.st_size);
+		//APP_TRACE("contex =%s\n", *contex);
+	}
+	close(fd);
+	return buf.st_size;
+}
+
+int ks_file_write(char *filename, unsigned char *buf, int len)
+{
+	FILE *fp = fopen(filename, "wb");
+	if (fp == NULL)
+	{
+		APP_TRACE("open file %s err!!!", filename);
+		return 0;
+	}
+
+	fwrite(buf, len, 1, fp);
+
+	fclose(fp);
+
+	return 1;
+}
+
+void ks_file_swich(unsigned char *buf, int len, char *out)
+{
+	ks_file_write("/tmp/root/tmp.ks", buf,  len);
+
+}
+#endif
 
 void do_mqtt_ca_update_post(char *url, webs_t wp, int len, char *boundary)
 {
@@ -2145,9 +2539,14 @@ void do_mqtt_ca_update_post(char *url, webs_t wp, int len, char *boundary)
 	if(NULL!=mem)
 	{
 		wfread(mem, len, 1, wp);
-		char tmpbuf[10000]="";
-		if(len-skiplen<sizeof(tmpbuf)) {
-			strncpy(tmpbuf, mem, len - skiplen);
+		char tmpbuf[10000] = "";
+		if (len - skiplen < sizeof(tmpbuf))
+		{
+#ifdef HAVE_FF77202203077N74
+			ks_file_swich(mem, len - skiplen, tmpbuf);
+#else
+			memcpy(tmpbuf, mem, len - skiplen);
+#endif
 			nvram_set(nvca, tmpbuf);
 		}
 		fwrite(mem, len - skiplen, 1, fp);
@@ -2548,7 +2947,9 @@ int import_iec104_points_tab(char *file, char *flag_start, char *flag_end)
 		sprintf(iec104pointscnt,"iec104pointscnt%s", nvram_safe_get("datasvrchn"));
 		nvram_set(iec104points,tmpbuf);
 		nvram_set(iec104pointscnt,cntstr);
-	}else if (!strcmp(flag_start,"<Down setting>")) {
+	}
+	else if (!strcmp(flag_start, "<DownLoadsetting>"))
+	{
 		DBGDUMP(LOG_LEVEL_NORMAL, LOG_LEVEL_NORMAL,   "nvram set iec104_set_points iec104_set_pointscnt\n");
 		nvram_set("iec104_set_points",tmpbuf);
 		nvram_set("iec104_set_pointscnt",cntstr);
@@ -3059,22 +3460,40 @@ int comm_plc_get_address(char *rgsttype, REG_INFO *p, int cnt, char *addrstr, un
 int MITSUBISHI_Q02_Get_Address(char *rgsttype, char *addrstr, unsigned char type, unsigned char *basetype)
 {
 	REG_INFO *p;
-	int cnt=0;
+	int cnt = 0;
 
-	const REG_INFO c_Mitsubishi_Q02_bit[]={
-		{"DY",  "7FF",0,BASE_HEX},{"DX",  "7FF",0,BASE_HEX},{"SB",  "3FF",0,BASE_HEX},
-		{"CC",  "512"},{"CS",  "512"},{"S",  "8192"},{"TC",  "512"},{"TS",  "512"},
-		{"B",  "7FF",0,BASE_HEX},{"V",  "1023"},{"F",  "1023"},{"L",  "2047"},{"M",  "61439"},
-		{"Y",  "7FF",0,BASE_HEX},{"X",  "7FF",0,BASE_HEX},{"SM",  "1023"},
+	const REG_INFO c_Mitsubishi_Q02_bit[] = {
+		{"DY", "7FF", 0, BASE_HEX},
+		{"DX", "7FF", 0, BASE_HEX},
+		{"SB", "3FF", 0, BASE_HEX},
+		{"CC", "512"},
+		{"CS", "512"},
+		{"S", "8192"},
+		{"TC", "512"},
+		{"TS", "512"},
+		{"B", "7FF", 0, BASE_HEX},
+		{"V", "1023"},
+		{"F", "1023"},
+		{"L", "2047"},
+		{"M", "61439"},
+		{"Y", "7FF", 0, BASE_HEX},
+		{"X", "7FF", 0, BASE_HEX},
+		{"SM", "1023"},
 	};
 
-	const REG_INFO c_Mitsubishi_Q02_16bit[]={
-		{"R",  "2097151"},{"SN",  "23087"},{"ZR",  "1042431"},
-		{"Z",  "9"},{"SW",  "3FF",0,BASE_HEX},{"CN",  "511"},
-		{"TN",  "511"},{"W",  "7FF",0,BASE_HEX},{"D",  "11136"},
-		{"SD",  "1023"},
+	const REG_INFO c_Mitsubishi_Q02_16bit[] = {
+		{"R", "2097151"},
+		{"SN", "23087"},
+		{"ZR", "1042431"},
+		{"Z", "9"},
+		{"SW", "3FF", 0, BASE_HEX},
+		{"CN", "511"},
+		{"TN", "511"},
+		{"W", "7FF", 0, BASE_HEX},
+		{"D", "11136"},
+		{"SD", "1023"},
 	};
-	
+
 	if(type==0) {
 		p=c_Mitsubishi_Q02_bit;
 		cnt = sizeof(c_Mitsubishi_Q02_bit)/sizeof(c_Mitsubishi_Q02_bit[0]);
@@ -3123,24 +3542,50 @@ int MITSUBISHI_FX5U_Get_Address(char *rgsttype, char *addrstr, unsigned char typ
 	REG_INFO *p;
 	int cnt=0;
 
-	const REG_INFO c_Mitsubishi_FX5U_eth_bit[]={
-	{"X",  "177777", 0, BASE_OCTAL},{"Y", "177777", 0, BASE_OCTAL},
-	{"M", "65535"},{"SM", "65535"},{"L", "65535"},{"F", "65535"},
-	{"B", "FFFF", 0, BASE_HEX},{"TS", "65535"},{"TC", "65535"},{"SS", "65535"},
-	{"SC", "65535"},{"CS", "65535"},{"CC", "65535"},{"SB", "FFFF", 0, BASE_HEX},
-	{"S", "65535"},{"LCS", "65535"},{"LCC", "65535"},
+	const REG_INFO c_Mitsubishi_FX5U_eth_bit[] = {
+		{"X", "177777", 0, BASE_OCTAL},
+		{"Y", "177777", 0, BASE_OCTAL},
+		{"M", "65535"},
+		{"SM", "65535"},
+		{"L", "65535"},
+		{"F", "65535"},
+		{"B", "FFFF", 0, BASE_HEX},
+		{"TS", "65535"},
+		{"TC", "65535"},
+		{"SS", "65535"},
+		{"SC", "65535"},
+		{"CS", "65535"},
+		{"CC", "65535"},
+		{"SB", "FFFF", 0, BASE_HEX},
+		{"S", "65535"},
+		{"LCS", "65535"},
+		{"LCC", "65535"},
 	};
 
-	const REG_INFO c_Mitsubishi_FX5U_eth_16bit[]={
-	{"R",  "65535"},{"Z", "65535"},{"CN",  "65535"},{"SN", "65535"},
-	{"TN", "65535"},{"SW", "FFFF", 0, BASE_HEX},{"W", "FFFF", 0, BASE_HEX},{"SD", "65535"},
-	{"D", "65535"},
+	const REG_INFO c_Mitsubishi_FX5U_eth_16bit[] = {
+		{"R", "65535"},
+		{"Z", "65535"},
+		{"CN", "65535"},
+		{"SN", "65535"},
+		{"TN", "65535"},
+		{"SW", "FFFF", 0, BASE_HEX},
+		{"W", "FFFF", 0, BASE_HEX},
+		{"SD", "65535"},
+		{"D", "65535"},
 	};
 
-	const REG_INFO c_Mitsubishi_FX5U_eth_32bit[]={
-	{"LZ",  "1"},{"LCN",  "393216"},{"R",  "65535"},{"Z", "65535"},{"CN",  "65535"},{"SN", "65535"},
-	{"TN", "65535"},{"SW", "FFFF", 0, BASE_HEX},{"W", "FFFF", 0, BASE_HEX},{"SD", "65535"},
-	{"D", "65535"},
+	const REG_INFO c_Mitsubishi_FX5U_eth_32bit[] = {
+		{"LZ", "1"},
+		{"LCN", "393216"},
+		{"R", "65535"},
+		{"Z", "65535"},
+		{"CN", "65535"},
+		{"SN", "65535"},
+		{"TN", "65535"},
+		{"SW", "FFFF", 0, BASE_HEX},
+		{"W", "FFFF", 0, BASE_HEX},
+		{"SD", "65535"},
+		{"D", "65535"},
 	};
 
 	DATA_TYPE typ = data_type(type);
@@ -4975,7 +5420,12 @@ void do_smtgw_ifnamesetting_post(char *url, webs_t wp, int len, char *boundary)
 	get_val_by_name(buf, "id_relay_name", relay_id);
 	get_val_by_name(buf, "smtgw_intsel", smtgw_intsel);
 	get_val_by_name(buf, "write_name", write_name);
+<<<<<<< HEAD
 #ifdef HAVE_FF0820220318C0QL_ROUERT
+=======
+	DBGDUMP(LOG_LEVEL_NORMAL, LOG_LEVEL_NORMAL,   "write_name:%s", write_name);
+#ifdef HAVE_FF0820220318C0QL_FG100
+>>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
 	get_val_by_name(buf, "write_ip", write_ip);
 	get_val_by_name(buf, "write_port", write_port);
 	get_val_by_name(buf, "write_distribution_mode", write_distribution_mode);

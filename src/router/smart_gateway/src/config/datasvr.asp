@@ -112,12 +112,17 @@ function mqtt_match(trnspro)
 		||trnspro=="62"||trnspro=="63"||trnspro=="64"||trnspro=="65"||trnspro=="66"
 		||trnspro=="67"||trnspro=="68"||trnspro=="69"||trnspro=="70"||trnspro=="71"
 		||trnspro=="72"||trnspro=="74"||trnspro=="105"||trnspro=="106"||trnspro=="108"
-		||trnspro=="109"
+		||trnspro=="109"||trnspro=="110"||trnspro=="111"||trnspro=="112"
 		)
 	{
 		return true;
 	}
 	else {
+		<% ifndef("FF2820220530I7RW", "/*"); %> 
+		if(trnspro=="2")
+			return true;
+		else
+		<% ifndef("FF2820220530I7RW", "*/"); %> 
 		return false;
 	}
 }
@@ -154,7 +159,7 @@ addEvent(window, "load", function() {
 	DatasvrSetTab('datasvrone',"<% nvram_get("datasvrchn"); %>",centercnt);
 	var trnspro = document.centercfg.trnspro.value;
 	if(mqtt_match(trnspro)) {
-		if(trnspro=="23"||trnspro=="10") 
+		if(trnspro=="23"||trnspro=="10"||trnspro=="110") 
 		{
 		
 			show_sn_change("<% nvram_get_svrchn("usesn"); %>");
@@ -220,7 +225,17 @@ addEvent(window, "load", function() {
     {
         datastore_enable_v25(document.centercfg.datastore, <% nvram_else_match_svrchn("datastore", "0", "0", "1"); %> == 1);
     }
+<<<<<<< HEAD
 
+=======
+<% ifndef("FF3720200421ESEJ_R100", "*/"); %>
+<% ifndef("FF59202101221IBC", "/*"); %>
+    if(trnspro=="2") 
+    {
+        datastore_enable_v25(document.centercfg.datastore, <% nvram_else_match_svrchn("datastore", "0", "0", "1"); %> == 1);
+    }
+<% ifndef("FF59202101221IBC", "*/"); %>
+>>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
 	
 	<% ifndef("THREE_ELEMENTS", "/*"); %>
         if(trnspro=="8") 
@@ -433,6 +448,7 @@ addEvent(window, "unload", function() {
 					</div>
 					<div class="info"><% tran("share.time"); %>:  <span id="uptime"><% get_uptime(); %></span></div>
 					<div class="info">WAN<span id="ipinfo"><% show_wanipinfo(); %></span></div>
+					</div>
 				<% ifdef_list("HTTPD_NEW", "-->"); %>
 			</div>
 		</div>
