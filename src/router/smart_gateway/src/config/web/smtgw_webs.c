@@ -516,26 +516,6 @@ void partial_save(webs_t wp)
 				;
 			}
 		}
-		#ifdef HAVE_FF052023111658JO
-		else if (nvram_match(manufacturer, "22"))
-		{
-			if (isnetchn)
-			{
-				// PLC_SNMP
-				nvram_set_by_idx("devtyp", PLC_SNMP, chn);
-			}
-		}
-		#endif
-#ifdef HAVE_FF6620231109EUWD
-		else if (nvram_match(manufacturer, "21"))
-		{
-			if (isnetchn)
-			{
-				// PLC_BACNET
-				nvram_set_by_idx("devtyp", PLC_PQMTC, chn);
-			}
-		}
-#endif
 		nvram_set(chn_en, "1");
 		
 
@@ -605,22 +585,15 @@ void partial_save(webs_t wp)
 			nvram_set_int(trnspro,TRNS_PROTO_RESTFUL);
 		}
 #endif
-#if defined(HAVE_FF4720211029RAQJ) || defined(HAVE_FF625320005038CF)
+#ifdef HAVE_FF4720211029RAQJ
 		else if(nvram_match(trnsprosubsel,"7"))
 		{
 			//HTTP SERVER, set HTTP SERVER
 			nvram_set_int(trnspro,TRNS_PROTO_HTTP_SERVER);
 		}
 #endif
+		
 	}
-#ifdef HAVE_FF3620220217P3WK
-	else if(!strcmp(partial_pa, "datasvr_topiccnt_change"))
-	{
-		char *datasvrchn = websGetVar(wp, "datasvrchn", NULL);
-		nvram_set_param_chn(wp, "topiccnt", datasvrchn);
-		APP_TRACE("[st][%s](%d)datasvrchn:%s", __func__, __LINE__, nvram_safe_get("datasvrchn"));
-	}
-#endif
 	else if(!strcmp(partial_pa, "datasvr_centercnt_change")) {
 		nvram_set_param(wp, "centercnt");
 		//char *datasvrchn = websGetVar(wp, "datasvrchn", NULL);
@@ -788,12 +761,6 @@ int mqtt_proto_match(char *trnspro)
 #ifdef HAVE_FF9920230928Z1M9
 		|| smtgw_nv_match_int(trnspro, TRNS_PROTO_MQTT_ZF)
 #endif
-#ifdef HAVE_FF3620220217P3WK
-		|| smtgw_nv_match_int(trnspro, TRNS_PROTO_CY)
-#endif
-#ifdef HAVE_IOT_PLATFORM_ACCESS_PROTOCOL
-		|| smtgw_nv_match_int(trnspro, TRNS_IOT_PLATFORM_ACCESS_PROTOCOL)
-#endif
 #ifdef HAVE_FF2220220408RFBP
 		 ||smtgw_nv_match_int(trnspro, TRNS_PROTO_TXY)
 #endif
@@ -809,15 +776,10 @@ int mqtt_proto_match(char *trnspro)
 #ifdef HAVE_FF625310004168A1_AKS
 		||smtgw_nv_match_int(trnspro, TRNS_PROTO_AKS_MQTT)
 #endif	
-#ifdef HAVE_FF62532000562275_JETLINK
-		||smtgw_nv_match_int(trnspro, TRNS_PROTO_JETLINKS)
-#endif
 #ifdef HAVE_FF6253300015819B_MQTT
 		||smtgw_nv_match_int(trnspro, TRNS_PROTO_IOT_MQTT)
 #endif
-#ifdef HAVE_FF6253300015819B_AES
-		||smtgw_nv_match_int(trnspro, TRNS_PROTO_AES_MQTT)
-#endif
+
 	)
 	{
 		return 1;
@@ -877,20 +839,11 @@ int mqtt_topic_match(char *trnspro)
 #ifdef HAVE_FF9920230928Z1M9
 		|| smtgw_nv_match_int(trnspro, TRNS_PROTO_MQTT_ZF)
 #endif
-#ifdef HAVE_IOT_PLATFORM_ACCESS_PROTOCOL
-		|| smtgw_nv_match_int(trnspro, TRNS_IOT_PLATFORM_ACCESS_PROTOCOL)
-#endif
-#ifdef HAVE_FF3620220217P3WK
-		|| smtgw_nv_match_int(trnspro, TRNS_PROTO_CY)
-#endif
 #ifdef HAVE_FF625310004168A1_AKS
 		||smtgw_nv_match_int(trnspro, TRNS_PROTO_AKS_MQTT)
 #endif	
 #ifdef HAVE_FF6253300015819B_MQTT
 		||smtgw_nv_match_int(trnspro, TRNS_PROTO_IOT_MQTT)
-#endif
-#ifdef HAVE_FF6253300015819B_AES
-		||smtgw_nv_match_int(trnspro, TRNS_PROTO_AES_MQTT)
 #endif
 		|| smtgw_nv_match_int(trnspro, TRNS_PROTO_HUAWEI_IOTDA)
 	    )
@@ -1000,12 +953,6 @@ int mqtt_clientid_match(char *trnspro)
 #ifdef HAVE_FF9920230928Z1M9
 		|| smtgw_nv_match_int(trnspro, TRNS_PROTO_MQTT_ZF)
 #endif
-#ifdef HAVE_IOT_PLATFORM_ACCESS_PROTOCOL
-		|| smtgw_nv_match_int(trnspro, TRNS_IOT_PLATFORM_ACCESS_PROTOCOL)
-#endif
-#ifdef HAVE_FF3620220217P3WK
-		|| smtgw_nv_match_int(trnspro, TRNS_PROTO_CY)
-#endif
 #ifdef HAVE_MQTT_CGY2
 		 ||smtgw_nv_match_int(trnspro, TRNS_PROTO_CGY)
 #endif
@@ -1020,9 +967,6 @@ int mqtt_clientid_match(char *trnspro)
 #endif	
 #ifdef HAVE_FF6253300015819B_MQTT
 		||smtgw_nv_match_int(trnspro, TRNS_PROTO_IOT_MQTT)
-#endif
-#ifdef HAVE_FF6253300015819B_AES
-		||smtgw_nv_match_int(trnspro, TRNS_PROTO_AES_MQTT)
 #endif
 		)
 	{
@@ -1076,14 +1020,7 @@ void mqtt_config_save(webs_t wp, char *svrchn, char *trnspro)
         nvram_set_param_chn(wp, "sm4_iv",svrchn);
     }
 #endif
-#ifdef HAVE_FF77202203077N74
-	if (smtgw_nv_match_int(trnspro, TRNS_PROTO_MQTT_FF))
-	{
-		// APP_TRACE("save key and iv[%s](%d)trnspro:%s", __func__, __LINE__, trnspro);
-		nvram_set_param_chn(wp, "sm4_key", svrchn);
-		nvram_set_param_chn(wp, "cameraid", svrchn);
-	}
-#endif
+
 	nvram_set_param_chn(wp, "public_mqtt_psk",svrchn);
 	nvram_set_param_chn(wp, "public_mqtt_psk_id",svrchn);
 
@@ -1096,9 +1033,6 @@ void mqtt_config_save(webs_t wp, char *svrchn, char *trnspro)
 	if ( smtgw_nv_match_int( trnspro, TRNS_PROTO_ALI_YUN ) 
 		#ifdef HAVE_FF2220220408RFBP
 		|| smtgw_nv_match_int( trnspro, TRNS_PROTO_TXY ) 
-		#endif
-		#ifdef HAVE_FF62532000562275_JETLINK
-		|| smtgw_nv_match_int(trnspro, TRNS_PROTO_JETLINKS)
 		#endif
 		)
 	{
@@ -1130,22 +1064,6 @@ void mqtt_config_save(webs_t wp, char *svrchn, char *trnspro)
 		nvram_set_param_chn( wp, "tengxunyun_sec", svrchn );
 		nvram_set_param_chn( wp, "dynreg", svrchn );
 		nvram_set_param_chn( wp, "txy_devicekey", svrchn );
-#endif
-#if defined(HAVE_FF62532000562275_JETLINK)
-		nvram_set_param_chn( wp, "ali_product_secret", svrchn );
-		nvram_set_param_chn( wp, "ali_device_secret", svrchn );
-		nvram_set_param_chn( wp, "ali_encytype", svrchn );
-		nvram_set_param_chn( wp, "productId", svrchn );
-		nvram_set_param_chn( wp, "secureId", svrchn );
-		nvram_set_param_chn( wp, "secureKey", svrchn );
-		/*nvram_set_param_chn( wp, "tengxunyun_year", svrchn );
-		nvram_set_param_chn( wp, "tengxunyun_mon", svrchn );
-		nvram_set_param_chn( wp, "tengxunyun_day", svrchn );
-		nvram_set_param_chn( wp, "tengxunyun_hour", svrchn );
-		nvram_set_param_chn( wp, "tengxunyun_min", svrchn );
-		nvram_set_param_chn( wp, "tengxunyun_sec", svrchn );
-		nvram_set_param_chn( wp, "dynreg", svrchn );
-		nvram_set_param_chn( wp, "txy_devicekey", svrchn );*/
 #endif
     }
 #endif
@@ -1187,13 +1105,7 @@ void mqtt_config_save(webs_t wp, char *svrchn, char *trnspro)
 	if(mqtt_topic_match(trnspro)) {
 		//mqtt
 #ifdef HAVE_SMTGW_ITERATION
-		if (smtgw_nv_match_int(trnspro, TRNS_PROTO_MQTT_FF)) {
-			mqtt_mult_topic_save(wp);
-		}
-		else {
-			nvram_set_param_chn(wp, "mqtt_pubtopic", svrchn);
-			nvram_set_param_chn(wp, "mqtt_subtopic", svrchn);
-		}
+		mqtt_mult_topic_save(wp);
 #else
 		nvram_set_param_chn(wp, "mqtt_pubtopic", svrchn);
 		nvram_set_param_chn(wp, "mqtt_subtopic", svrchn);
@@ -1273,16 +1185,6 @@ void mqtt_config_save(webs_t wp, char *svrchn, char *trnspro)
 		nvram_set_param_chn(wp, "svrchkintv",svrchn);
 		
 #endif
-#ifdef HAVE_TURKISH
-		nvram_set_param_chn(wp, "mqtt_interval", svrchn);
-#endif
-#ifdef HAVE_FF052023111658JO
-		nvram_set_param_chn(wp, "mqtt_siteName", svrchn);
-		nvram_set_param_chn(wp, "mqtt_siteType", svrchn);
-		nvram_set_param_chn(wp, "mqtt_deviceName", svrchn);
-		nvram_set_param_chn(wp, "mqtt_deviceType", svrchn);
-		nvram_set_param_chn(wp, "mqtt_csu_type", svrchn);	
-#endif
 #ifdef HAVE_FF1220210121KN7Q
 		nvram_set_param_chn(wp, "hashMethod",svrchn);
 		nvram_set_param_chn(wp, "subdev_report",svrchn);
@@ -1326,12 +1228,10 @@ void mqtt_config_save(webs_t wp, char *svrchn, char *trnspro)
 	nvram_set_param_chn( wp, "json_report_type", svrchn );
 #endif
 		#ifdef HAVE_HUAWEI_IOTDA
-		#ifndef HAVE_FF80202210317W0A
 		//if(nvram_match(trnspro, TRNS_PROTO_HUAWEI_IOTDA))
 		{
 			nvram_set_param_chn(wp, "serviceid",svrchn);
 		}
-		#endif
 		#endif
 #ifdef HAVE_FF62536000162198
 	if(atoi(trnspro)==TRNS_PROTO_ZHENG_BANG)
@@ -1429,23 +1329,18 @@ void mqtt_config_save(webs_t wp, char *svrchn, char *trnspro)
 #ifdef HAVE_FF3820230308VGNK
 	save_wzsw(wp);
 #endif
-#ifdef HAVE_IOT_PLATFORM_ACCESS_PROTOCOL
-	iot_platform_param_save(wp);
-#endif
 }
 #if defined(HAVE_FF3320220516WJ5Q)
 void save_io_control(webs_t wp)
 {
 	nvram_set_param( wp, "io_control_en" );
-	DBGDUMP(LOG_LEVEL_NORMAL, LOG_LEVEL_NORMAL, "io_out3_id = %s",  nvram_safe_get("io_out3_id"));
 	nvram_set_param( wp, "io_out3" );
 	nvram_set_param( wp, "io_out4" );
-	/*nvram_set_param( wp, "io_out3_id" );
-	nvram_set_param( wp, "relay_id" );*/
+	nvram_set_param( wp, "io_out3_id" );
+	nvram_set_param( wp, "relay_id" );
 	nvram_set_param( wp, "smtgw_intsel" );
 	nvram_set_param( wp, "write_name" );
 	nvram_set_param( wp, "write_msg" );
-
 	//nvram_commit();
 }
 void fun_custom_button(webs_t wp)
@@ -1673,45 +1568,6 @@ void del_custom_button(webs_t wp)
 }
 #endif
 #endif
-#ifdef HAVE_FF3620220217P3WK
-void save_multtopic(webs_t wp)
-{
-	APP_TRACE("[%s](%d)", __func__, __LINE__);
-	char *datasvrchn = websGetVar(wp, "datasvrchn", NULL);
-	char topiccnt_buf[10] = "";
-	char topiccnt[10] = "";
-	sprintf(topiccnt_buf,"topiccnt%s",datasvrchn);
-	sprintf(topiccnt,"%s",nvram_safe_get(topiccnt_buf));
-
-	int topiccnt_atoi = atoi(topiccnt);
-	char *pub_topic_value = NULL;
-	for(int i = 0; i < topiccnt_atoi; i++)
-	{
-		char pub_topic[24] = "";
-		sprintf(pub_topic,"pub_topic%s%d",datasvrchn,i);
-		pub_topic_value = websGetVar(wp, pub_topic, NULL);
-		if(pub_topic_value != NULL && strlen(pub_topic_value) > 0)
-		{
-			nvram_safe_set(pub_topic,pub_topic_value);
-		}
-	}
-
-	nvram_commit();
-
-}
-#endif
-#ifdef HAVE_FF59202101221IBC
-int ends_with(const char *str, const char *target) {
-    size_t str_len = strlen(str);
-    size_t target_len = strlen(target);
-
-    if (target_len > str_len) {
-        return 0;
-    }
-    const char *str_end = str + str_len - target_len;
-    return strncmp(str_end, target, target_len) == 0;
-}
-#endif
 void centercfg_save_v25(webs_t wp)
 {
 	DBGDUMP(LOG_LEVEL_DEBUG, LOG_LEVEL_DEBUG,"---");
@@ -1756,9 +1612,6 @@ void centercfg_save_v25(webs_t wp)
 #endif
 #ifdef HAVE_FF2120210707MPFH
 		FF2120210707MPFH_save_v25(wp, svrchn);
-#endif
-#ifdef HAVE_FF2020231017D4A6
-		nvram_set_param_chn(wp, "regst_intv", svrchn);
 #endif
 	 }
 	else if(smtgw_nv_match_int(trnspro,TRNS_PROTO_CUSTOM))
@@ -1839,6 +1692,7 @@ void centercfg_save_v25(webs_t wp)
 		nvram_set_param_chn(wp, "device_model_id",svrchn);
     } 
 #endif
+<<<<<<< HEAD
 #ifdef HAVE_FF80202210317W0A
 	if(smtgw_nv_match_int(trnspro,TRNS_PROTO_HUAWEI_IOTDA))
 	{
@@ -1846,6 +1700,8 @@ void centercfg_save_v25(webs_t wp)
 	} 
 #endif
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
+=======
+>>>>>>> 2181547... Add smart gateway mqtt config save
 #ifdef HAVE_FF6253300015819B_MQTT
 	if(smtgw_nv_match_int(trnspro,TRNS_PROTO_IOT_MQTT))
 	{
@@ -1853,14 +1709,7 @@ void centercfg_save_v25(webs_t wp)
         nvram_set_param_chn(wp, "http_sm4_iv",svrchn);
 	}
 #endif
-#ifdef HAVE_FF6253300015819B_AES
-	if(smtgw_nv_match_int(trnspro,TRNS_PROTO_AES_MQTT))
-	{
-		nvram_set_param_chn(wp, "enterpriseId",svrchn);
-		nvram_set_param_chn(wp, "aesKey",svrchn);
-		nvram_set_param_chn(wp, "aesIv",svrchn);
-	}
-#endif
+
 #ifdef HAVE_FF4020220713DNWO
     if(smtgw_nv_match_int(trnspro,TRNS_PROTO_CUSTOM_MQTT))
     {
@@ -1977,11 +1826,6 @@ void centercfg_save_v25(webs_t wp)
 		nvram_set_param_chn(wp, "mqtt_enc",svrchn);
 		nvram_set_param_chn(wp, "mqtt_psk",svrchn);
 		nvram_set_param_chn(wp, "mqtt_psk_id",svrchn);
-#ifdef HAVE_FF62533000369DBD_F3x26
-		nvram_set_param_chn(wp, "data_status", svrchn);
-		//system("nvram set SN='$(nvram get imei)';nvram commit");
-#endif
-
 	}
 #endif
 #ifdef HAVE_FF70202304116500
@@ -2049,9 +1893,6 @@ void centercfg_save_v25(webs_t wp)
 		nvram_set_param_chn(wp, "ser_remoteip",svrchn);
 		nvram_set_param_chn(wp, "ser_remoteport",svrchn);
         nvram_set_param_chn(wp, "mdbsslid",svrchn);
-		#ifdef HAVE_FF33202403282IOD
-		nvram_set_param_chn(wp, "flt32_order_modbus_tcp_up", svrchn);
-		#endif
         #ifdef HAVE_FF1120221107APSU
         nvram_set_param_chn(wp, "dtudeviceid",svrchn);
         nvram_set_param_chn(wp, "mqtt_keepalive",svrchn);
@@ -2203,11 +2044,16 @@ void centercfg_save_v25(webs_t wp)
 		nvram_set_param_chn(wp, "resnlen",svrchn);
 		nvram_set_param_chn(wp, "infolen",svrchn);
 	nvram_set_param_chn(wp, "per_cyc",svrchn);
-		nvram_set_param_chn(wp, "p104s_T0", svrchn);
-		nvram_set_param_chn(wp, "p104s_T1", svrchn);
-		nvram_set_param_chn(wp, "p104s_T2", svrchn);
-		nvram_set_param_chn(wp, "p104s_T3", svrchn);
-		nvram_set_param_chn(wp, "p104s_T4", svrchn);
+#ifdef HAVE_FF5320220810A8M9
+		nvram_set_param_chn( wp, "mqtt_keepalive", svrchn );
+		nvram_set_param_chn( wp, "T0_num", svrchn );
+		nvram_set_param_chn( wp, "T1_num", svrchn );
+		nvram_set_param_chn( wp, "T2_num", svrchn );
+		nvram_set_param_chn( wp, "T3_num", svrchn );
+		nvram_set_param_chn( wp, "K_num", svrchn );
+		nvram_set_param_chn( wp, "W_num", svrchn );
+		nvram_set_param_chn( wp, "dis_num", svrchn );
+#endif
 	}
 	else if(smtgw_nv_match_int(trnspro,TRNS_PROTO_MDBS_RTU))
 	 {
@@ -2245,10 +2091,14 @@ void centercfg_save_v25(webs_t wp)
 		nvram_set_param_chn(wp, "MN",svrchn);
 		nvram_set_param_chn(wp, "PW",svrchn);
 		nvram_set_param_chn(wp, "ST",svrchn);
-		nvram_set_param_chn(wp, "hj212_reporting_cycle", svrchn);
-		
+		nvram_set_param_chn(wp, "hj212_reporting_cycle",svrchn);
+		nvram_set_param_chn(wp, "p104s_T0", svrchn);
+		nvram_set_param_chn(wp, "p104s_T1", svrchn);
+		nvram_set_param_chn(wp, "p104s_T2", svrchn);
+		nvram_set_param_chn(wp, "p104s_T3", svrchn);
+		nvram_set_param_chn(wp, "p104s_T4", svrchn);
 
-		nvram_set_param_chn(wp, "real_time_en", svrchn);
+		nvram_set_param_chn(wp, "real_time_en",svrchn);
 		nvram_set_param_chn(wp, "min_time_en",svrchn);
 		nvram_set_param_chn(wp, "hour_time_en",svrchn);
 		nvram_set_param_chn(wp, "day_time_en",svrchn);
@@ -2259,42 +2109,15 @@ void centercfg_save_v25(webs_t wp)
 #endif
 		
 	}
-	else if (smtgw_nv_match_int(trnspro, TRNS_PROTO_HTTP) || smtgw_nv_match_int(trnspro, TRNS_PROTO_HTTPS))
+	else if(smtgw_nv_match_int(trnspro,TRNS_PROTO_HTTP))
 	{
-		// HTTP
-#ifdef HAVE_FF59202101221IBC
-		char nvname[512] = "";
-		sprintf(nvname, "%s%s", "ser_remoteip", svrchn);
-		char url_s[512] = "";
-		char *url = websGetVar(wp, "ser_remoteip", NULL);
-		nvram_set_param_chn(wp, "datastore", svrchn);
-		nvram_set_param_chn(wp, "store_mode", svrchn);
-		nvram_set_param_chn(wp, "clear_data", svrchn);
-		if(url!=NULL)
-		{
-			char sn[38] = "";
-			strcpy(sn,nvram_safe_get("SN"));
-			strcpy(url_s,url);
-			if (ends_with(url_s, "/cloud")) {
-				strcat(url_s,"/realdata/");
-				strcat(url_s,sn);
-			} else if(ends_with(url_s, "/cloud/")){
-				strcat(url_s,"realdata/");
-				strcat(url_s,sn);
-			}
-			nvram_set(nvname,url_s);	
-		}else{
-			nvram_set_param_chn(wp, "ser_remoteip", svrchn);
-		}
-			
-#else
-		nvram_set_param_chn(wp, "ser_remoteip", svrchn);
-#endif
-		nvram_set_param_chn(wp, "ser_remoteport", svrchn);
-		nvram_set_param_chn(wp, "http_report_cycle", svrchn);
-#if defined(HAVE_FF3720200314Q0LX)||defined(HAVE_FF2820220530I7RW)
-		nvram_set_param_chn(wp, "http_heart_cycle", svrchn);
-		nvram_set_param_chn(wp, "http_token", svrchn);
+		//HTTP
+		nvram_set_param_chn(wp, "ser_remoteip",svrchn);
+		nvram_set_param_chn(wp, "ser_remoteport",svrchn);
+		nvram_set_param_chn(wp, "http_report_cycle",svrchn);
+#ifdef HAVE_FF3720200314Q0LX
+        nvram_set_param_chn(wp, "http_heart_cycle",svrchn);
+        nvram_set_param_chn(wp, "http_token",svrchn);
 #endif
 #ifdef HAVE_FF1220210311EDSU
 		nvram_set_param_chn(wp, "eqpId",svrchn);
@@ -2316,22 +2139,11 @@ void centercfg_save_v25(webs_t wp)
 		nvram_set_param_chn(wp, "orgId",svrchn);
 		nvram_set_param_chn(wp, "boxID",svrchn);
 #endif
-#ifdef HAVE_FF2820220530I7RW
-		nvram_set_param_chn(wp, "sslmode", svrchn);
-		nvram_set_param_chn(wp, "mqtt_enc", svrchn);
-		nvram_set_param_chn(wp, "mqtt_psk", svrchn);
-		nvram_set_param_chn(wp, "mqtt_psk_id", svrchn);
-#endif
 #if defined(HAVE_FF8720221208N4WX) || defined(HAVE_FF772000000629B4)
 		nvram_set_param_chn(wp, "http_report_username",svrchn);
 		nvram_set_param_chn(wp, "http_report_password",svrchn);
 		nvram_set_param_chn(wp, "http_report_devid",svrchn);
-		nvram_set_param_chn(wp, "http_report_srvname", svrchn);
-#endif
-#ifdef HAVE_FF00202408085TVK
-		nvram_set_param_chn(wp, "http_device_type", svrchn);
-		nvram_set_param_chn(wp, "http_device_name", svrchn);
-		nvram_set_param_chn(wp, "http_bearer_token", svrchn);
+		nvram_set_param_chn(wp, "http_report_srvname",svrchn);
 #endif
 #ifdef HAVE_FF3720200421ESEJ
 	 nvram_set_param_chn(wp, "datastore",svrchn);
@@ -2357,7 +2169,7 @@ void centercfg_save_v25(webs_t wp)
 #endif
 	}
 #endif
-#if defined(HAVE_FF4720211029RAQJ) || defined(HAVE_FF625320005038CF)
+#ifdef HAVE_FF4720211029RAQJ
 	else if(smtgw_nv_match_int(trnspro,TRNS_PROTO_HTTP_SERVER))
 	{
 		//HTTP SERVER
@@ -2413,23 +2225,6 @@ void centercfg_save_v25(webs_t wp)
 #endif
 #ifdef HAVE_FF62544000149B8B
 	EVENT_RECORD("%s|%s|配置网关应用数据服务器操作.\n", nvram_default_get("http_client_ip", "NONE"), nvram_default_get("http_client_mac", "NONE"));
-#endif
-#ifdef HAVE_FF625610001202D2_FNR200
-       else if(smtgw_nv_match_int(trnspro, TRNS_PROTO_ZTE_IP_SOLIDIFIED) || smtgw_nv_match_int(trnspro, TRNS_PROTO_ZTE_VXLAN))
-       {
-               nvram_set_param_chn(wp, "ser_remoteip",svrchn);
-               nvram_set_param_chn(wp, "ser_remoteport",svrchn);
-               nvram_set_param_chn(wp, "mqtt_username",svrchn);
-               nvram_set_param_chn(wp, "mqtt_pswd",svrchn);
-               nvram_set_param_chn(wp, "mqtt_keepalive",svrchn);
-               nvram_set_param_chn(wp, "mqtt_groupid",svrchn);
-               //nvram_set_param_chn(wp, "mqtt_key",svrchn);
-               //nvram_set_param_chn(wp, "mqtt_iv",svrchn);
-               nvram_set_param_chn(wp, "mqtt_enc",svrchn);
-               nvram_set_param_chn(wp, "sslmode",svrchn);
-               nvram_set_param_chn(wp, "mqtt_psk",svrchn);
-               nvram_set_param_chn(wp, "mqtt_psk_id",svrchn);
-       }
 #endif
 	 return;
 
@@ -2641,20 +2436,7 @@ void sms_test_send(webs_t wp)
 	nvram_set("sendsms","1");
 }
 #endif
-#ifdef HAVE_FF3620220217P3WK
-void group_save_v25(webs_t wp)
-{
 
-	char *groupchn = websGetVar(wp, "groupchn", NULL);
-
-	nvram_set("groupchn", groupchn);
-	char associated_key[38] = "";
-	sprintf(associated_key,"associated_point%s",groupchn);
-	char *associated_value = websGetVar(wp, associated_key, NULL);
-	nvram_set(associated_key,associated_value);
-	nvram_commit();
-}
-#endif
 void devices_save_v25(webs_t wp)
 {
 
@@ -2776,9 +2558,13 @@ void devices_save_v25(webs_t wp)
 
 =======
 #endif
+<<<<<<< HEAD
 		nvram_set_param(wp, "gpio_pubtopic1");
 		nvram_set_param(wp, "gpio_pubtopic2");
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
+=======
+
+>>>>>>> 2181547... Add smart gateway mqtt config save
 #ifdef HAVE_SW
 		sw_save_ioctrl_config(wp);
 #endif
@@ -2921,19 +2707,10 @@ void intsel_change(webs_t wp)
 	get_chn_num_by_idx(atoi(chn), chnnum);
 	DBGDUMP(LOG_LEVEL_NORMAL, LOG_LEVEL_NORMAL,"chnnum:%s", chnnum);
 	nvram_set("chn", chnnum);
+
+
 }
-#ifdef HAVE_FF3620220217P3WK
-void intsel_group_change(webs_t wp)
-{
-	char *chn = websGetVar(wp, "groupchn", NULL);
-	if(chn==NULL)
-	{
-		nvram_set("groupchn", "1");
-	}else{
-		nvram_set("groupchn", chn);
-	}
-}
-#endif
+
 void datasvr_intsel_change(webs_t wp)
 {
 	char *chn = websGetVar(wp, "datasvrchn", NULL);
@@ -2972,6 +2749,7 @@ void add_edge_calc_attribute(char *wleases, char *word, int skipcnt)
 	}
 #endif
 }
+<<<<<<< HEAD
 #ifdef HAVE_FF3620220217P3WK
 int save_goup_param(webs_t wp, char *wleases, char *cmdtmp1, int idx, int cmd_cnt, int wleasenum, int *lastcnt, unsigned char type, char *word)
 {
@@ -3210,6 +2988,8 @@ void partial_group_save(webs_t wp)
 }
 
 #endif
+=======
+>>>>>>> 2181547... Add smart gateway mqtt config save
 
 void addr_cmd(webs_t wp, int idx)
 {
@@ -3255,14 +3035,6 @@ void savedata_inc(webs_t wp)
 {
 	DBGDUMP(LOG_LEVEL_NORMAL, LOG_LEVEL_NORMAL,"savedata_inc");
 }
-void save_custom_elm(webs_t wp, char *wleases, int index)
-{
-	add_elm(wp, wleases, index, "pubtopic");
-#ifdef HAVE_IOT_PLATFORM_ACCESS_PROTOCOL
-	add_elm(wp, wleases, index, "data_id");
-	APP_TRACE("[%s](%d)", __func__, __LINE__);
-#endif
-}
 
 int save_mdbs_param(webs_t wp, char *wleases, char *cmdtmp1, int idx, int cmd_cnt, int wleasenum, int *lastcnt, unsigned char type, char *word)
 {
@@ -3303,9 +3075,6 @@ int save_mdbs_param(webs_t wp, char *wleases, char *cmdtmp1, int idx, int cmd_cn
 #ifdef HAVE_FF62544000359005
 	char	eqpId[128] = "";
 #endif
-#if defined(HAVE_FF59202101221IBC) || defined(HAVE_FF682023101371UN) || defined(HAVE_FF682023101371UN_FG100)
-	char unit[10] = "";
-#endif	
 #ifdef HAVE_FF6251100081521B
 	sprintf(devname, "devname%d%d", idx, i);
 	sprintf(sysid, "sysid%d%d", idx, i);
@@ -3335,25 +3104,6 @@ int save_mdbs_param(webs_t wp, char *wleases, char *cmdtmp1, int idx, int cmd_cn
 
 #ifdef HAVE_FF62544000359005
 	sprintf( eqpId, "eqpId%d%d", idx, i );
-#endif
-#if defined(HAVE_FF59202101221IBC) || defined(HAVE_FF682023101371UN) || defined(HAVE_FF682023101371UN_FG100)
-	sprintf(unit, "unit%d%d", idx, i);
-#endif	
-#ifdef HAVE_FF3620220217P3WK
-	char bind_topic[32];
-	char change_type[32];
-	char change_value[32];
-	sprintf(bind_topic, "bind_topic%d%d", idx, i);
-	sprintf(change_type, "change_type%d%d", idx, i);
-	sprintf(change_value, "change_value%d%d", idx, i);
-#endif
-#ifdef HAVE_FF0120230811IDRX
-	char drx_type[32];
-	char dev[32];
-	char back_dev[32];
-	sprintf(drx_type, "type%d%d", idx, i);
-	sprintf(dev, "dev%d%d", idx, i);
-	sprintf(back_dev, "back_dev%d%d", idx, i);
 #endif
 	if(type==CMD_DEL)
 	{
@@ -3418,19 +3168,6 @@ int save_mdbs_param(webs_t wp, char *wleases, char *cmdtmp1, int idx, int cmd_cn
 #ifdef HAVE_FF62544000359005
 	char	*pt_eqpId		= websGetVar( wp, eqpId, "" );
 #endif
-#if defined(HAVE_FF59202101221IBC) || defined(HAVE_FF682023101371UN) || defined(HAVE_FF682023101371UN_FG100)
-	char *pt_unit = websGetVar(wp, unit, "");
-#endif
-#ifdef HAVE_FF3620220217P3WK
-	char *pt_bind_topic = websGetVar(wp, bind_topic, "");
-	char *pt_change_type = websGetVar(wp, change_type, "");
-	char *pt_change_value = websGetVar(wp, change_value, "");
-#endif
-#ifdef HAVE_FF0120230811IDRX
-	char *pt_type = websGetVar(wp, drx_type, "");
-	char *pt_dev = websGetVar(wp, dev, "");
-	char *pt_back_dev = websGetVar(wp, back_dev, "");
-#endif
 	if ( have_spaces( pt_pid ) )
 	{
 		//continue;
@@ -3467,26 +3204,6 @@ int save_mdbs_param(webs_t wp, char *wleases, char *cmdtmp1, int idx, int cmd_cn
 	strcat(wleases, pt_datty);
 	strcat(wleases, ",");
 	strcat(wleases, pt_pid);
-#ifdef HAVE_FF3620220217P3WK
-	strcat(wleases, ",");
-	strcat(wleases, pt_bind_topic);
-	strcat(wleases, ",");
-	strcat(wleases, pt_change_type);
-	strcat(wleases, ",");
-	strcat(wleases, pt_change_value);
-#endif
-#ifdef HAVE_FF0120230811IDRX
-	strcat(wleases, ",");
-	strcat(wleases, pt_type);
-	strcat(wleases, ",");
-	strcat(wleases, pt_dev);
-	strcat(wleases, ",");
-	strcat(wleases, pt_back_dev);
-#endif
-#if defined(HAVE_FF59202101221IBC) || defined(HAVE_FF682023101371UN) || defined(HAVE_FF682023101371UN_FG100)
-	strcat(wleases, ",");
-	strcat(wleases, pt_unit);
-#endif
 #ifdef HAVE_FF2620220721BP5V
 	char threshold_id[32] = "";
 	char threshold_value[32] = "";
@@ -3561,14 +3278,8 @@ int save_mdbs_param(webs_t wp, char *wleases, char *cmdtmp1, int idx, int cmd_cn
 #if defined(HAVE_FF5320220810A8M9)
 	add_elm( wp, wleases, i, "mdbs_save" );
 #endif
-#if 0//def HAVE_TURKISH
-	char acqtime[32]="";
-	sprintf(acqtime, "acqtime%d%d", idx, i);
-	char *pt_acqtime = websGetVar(wp, acqtime, "");
-	strcat(wleases, ",");
-	if(pt_acqtime != NULL)	strcat(wleases, pt_acqtime);
-#elif HAVE_LK
-	add_elm(wp, wleases, i, "mdbs_enb");
+#ifdef HAVE_LK
+	add_elm(wp, wleases,  i, "mdbs_enb");
 #endif
 #if defined(HAVE_FF2620201009IRML) || defined(HAVE_FF9920230928Z1M9)
 	add_elm(wp, wleases, i, "mdbs_devicename");
@@ -3584,8 +3295,7 @@ int save_mdbs_param(webs_t wp, char *wleases, char *cmdtmp1, int idx, int cmd_cn
 	add_elm(wp, wleases, i, "mdbs_group");
 #endif
 #ifdef HAVE_SMTGW_ITERATION
-	//add_elm(wp, wleases, i, "pubtopic");
-	save_custom_elm(wp, wleases, i);
+	add_elm(wp, wleases, i, "pubtopic");
 #endif
 	add_edge_calc_attribute(wleases, word, skipcnt);
 	strcat(wleases, " ");
@@ -3666,15 +3376,9 @@ void edit_mdbs_cmd(webs_t wp, int idx, unsigned char type)
                    			 strcat(cmdtmp1, ",,,,0,,,, ");
                     
 #elif HAVE_FF62544000694C6D
-				strcat(cmdtmp1, ",,,,0,,, ");
-#elif defined(HAVE_FF59202101221IBC) || defined(HAVE_FF682023101371UN) || defined(HAVE_FF682023101371UN_FG100)
-				strcat(cmdtmp1, ",,,,0,, ");
-// #elif HAVE_FF3620220217P3WK
-// 				strcat(cmdtmp1, ",,,,0,,,,, ");
-#elif HAVE_FF3620220217P3WK
-				strcat(cmdtmp1, ",,,,0,,,, ");
+					strcat(cmdtmp1, ",,,,0,,, ");
 #else
-				strcat(cmdtmp1, ",,,,0, ");
+					strcat(cmdtmp1, ",,,,0, ");
 #endif
 					lastcnt++;
 
@@ -3832,11 +3536,6 @@ int save_dlt645_param(webs_t wp, char *wleases, char *cmdtmp1, int cmd_cnt, int 
 	char dataoffset[32]="";
 	char portid[32]="";
 	char rdwr[32]="";
-	int i = cmd_cnt - 1;
-	#ifdef HAVE_FF59202101221IBC
-	char unit[32] = "";
-	sprintf(unit, "unit%d", i);
-#endif
 #ifdef HAVE_FF9020230208426O
 	char	threshold[64]	= "";
 	char	threshold_condition[64]	= "";
@@ -3846,6 +3545,7 @@ int save_dlt645_param(webs_t wp, char *wleases, char *cmdtmp1, int cmd_cnt, int 
 #ifdef HAVE_FF62544000359005
 	char	eqpId[128] = "";
 #endif
+	int	i		= cmd_cnt - 1;
 	
 #ifdef HAVE_FF6251100081521B
 	sprintf(linkname, "linkname%d", i);
@@ -3914,9 +3614,6 @@ int save_dlt645_param(webs_t wp, char *wleases, char *cmdtmp1, int cmd_cnt, int 
 	char *pt_dataoffset= websGetVar(wp, dataoffset, "");
 	char *pt_rdwr = websGetVar(wp, rdwr, "");
 	char *pt_pid = websGetVar(wp, portid, "");
-	#ifdef HAVE_FF59202101221IBC
-	char *pt_unit = websGetVar(wp, unit, "");
-#endif
 #ifdef HAVE_FF9020230208426O
 	char	*pt_threshold 	= websGetVar( wp, threshold, "" );
 	char	*pt_threshold_condition	= websGetVar( wp, threshold_condition, "" );
@@ -3959,10 +3656,6 @@ int save_dlt645_param(webs_t wp, char *wleases, char *cmdtmp1, int cmd_cnt, int 
 	strcat(wleases, pt_rdwr);
 	strcat(wleases, ",");
 	strcat(wleases, pt_pid);
-#ifdef HAVE_FF59202101221IBC
-	strcat(wleases, ",");
-	strcat(wleases, pt_unit);
-#endif
 #ifdef HAVE_FF62544000694C6D
 	char IEDName[32]="";
 	sprintf(IEDName, "dltIEDName%d%d", atoi(nvram_safe_get("chn")), i);
@@ -3999,8 +3692,7 @@ int save_dlt645_param(webs_t wp, char *wleases, char *cmdtmp1, int cmd_cnt, int 
 	add_elm(wp, wleases, i, "dlt645_devicename");
 #endif
 #ifdef HAVE_SMTGW_ITERATION
-	//add_elm(wp, wleases, i, "pubtopic");
-	save_custom_elm(wp, wleases, i);
+	add_elm(wp, wleases, i, "pubtopic");
 #endif
 
 #ifdef HAVE_FF2620220721BP5V
@@ -4085,23 +3777,24 @@ void edit_dlt645(webs_t wp, unsigned char type)
 				lastcnt++;
 			}
 		}
-
-		while (cmd_cnt < wleasenum)
-		{
-			cmd_cnt++;
-			if ((cmd_cnt > down) && (cmd_cnt <= up))
-			{
-				save_dlt645_param(wp, wleases, cmdtmp1, cmd_cnt, wleasenum, &lastcnt, type);
-			}
-			else
-			{
-#ifdef HAVE_FF59202101221IBC
-				strcat(cmdtmp1, ",,1,,1,,,,, ");
-#else
-				strcat(cmdtmp1, ",,1,,1,,,, ");
+		
+		while(cmd_cnt<wleasenum){
+				cmd_cnt++;
+				if ((cmd_cnt>down)&&(cmd_cnt<=up)) {
+					save_dlt645_param(wp, wleases, cmdtmp1, cmd_cnt, wleasenum,&lastcnt, type);
+				}
+				else {
+#ifdef HAVE_LK
+#ifdef HAVE_FF2620201009IRML
+					strcat(cmdtmp1, ",,1,,1,,,, ");
+#else	
+					strcat(cmdtmp1, ",,1,,1,,, ");
 #endif
-				lastcnt++;
-			}
+#else
+					strcat(cmdtmp1, ",,1,,1, ");
+#endif
+					lastcnt++;
+				}
 				
 		}
 		data_set(name, cmdtmp1);
@@ -4254,50 +3947,6 @@ void del_plc_tcp_dev(webs_t wp)
 	return;
 }
 
-#ifdef HAVE_FF6620231109EUWD
-char *datatyp_key[] = {
-    "Ua_content_measure", "Ia_content_measure", "Ub_content_measure", "Ib_content_measure", "Uc_content_measure", "Ic_content_measure",
-    "Pa_power_measure", "Qa_power_measure", "Pb_power_measure", "Qb_power_measure", "Pc_power_measure", "Qc_power_measure",
-    "four_phase_base", "four_phase_statistics_max", "four_phase_statistics_min", "four_phase_statistics_avg", "four_phase_statistics_cp95",
-    "Ua_content_statistics_max", "Ua_content_statistics_min", "Ua_content_statistics_avg", "Ua_content_statistics_cp95",
-    "Ia_content_statistics_max", "Ia_content_statistics_min", "Ia_content_statistics_avg", "Ia_content_statistics_cp95",
-    "Ub_content_statistics_max", "Ub_content_statistics_min", "Ub_content_statistics_avg", "Ub_content_statistics_cp95",
-    "Ib_content_statistics_max", "Ib_content_statistics_min", "Ib_content_statistics_avg", "Ib_content_statistics_cp95",
-    "Uc_content_statistics_max", "Uc_content_statistics_min", "Uc_content_statistics_avg", "Uc_content_statistics_cp95",
-    "Ic_content_statistics_max", "Ic_content_statistics_min", "Ic_content_statistics_avg", "Ic_content_statistics_cp95",
-    "Ua_power_statistics_max", "Ua_power_statistics_min", "Ua_power_statistics_avg", "Ua_power_statistics_cp95",
-    "Ia_power_statistics_max", "Ia_power_statistics_min", "Ia_power_statistics_avg", "Ia_power_statistics_cp95",
-    "Ub_power_statistics_max", "Ub_power_statistics_min", "Ub_power_statistics_avg", "Ub_power_statistics_cp95",
-    "Ib_power_statistics_max", "Ib_power_statistics_min", "Ib_power_statistics_avg", "Ib_power_statistics_cp95",
-    "Uc_power_statistics_max", "Uc_power_statistics_min", "Uc_power_statistics_avg", "Uc_power_statistics_cp95",
-    "Ic_power_statistics_max", "Ic_power_statistics_min", "Ic_power_statistics_avg", "Ic_power_statistics_cp95"};
-
-void save_plc_pqmtc(webs_t wp)
-{
-	
-	char *chn = websGetVar(wp, "chn", "");
-	char is_collect_key[38] = "";
-	char report_period_key[38] = "";
-	char collect_period_key[38] = "";
-	for(int i = 0;i < 65;i++)
-	{
-		sprintf(is_collect_key,"pqmtc_enb%d",i);
-		sprintf(report_period_key,"pqmtc_report%d",i);
-		sprintf(collect_period_key,"pqmtc_collect%d",i);
-		char *is_collect = websGetVar(wp, is_collect_key, "");
-		char *report_period = websGetVar(wp, report_period_key, "3");
-		char *collect_period = websGetVar(wp, collect_period_key, "1000");
-
-		char nv_val[48] = "";
-		char nv_key[64] = "";
-		sprintf(nv_val,"%s,%s,%s",is_collect,report_period,collect_period);
-		sprintf(nv_key,"%s%s",datatyp_key[i],chn);
-		nvram_set(nv_key,nv_val);
-	}
-	nvram_commit();
-}
-#endif
-
 void save_plc_tcp_dev(webs_t wp)
 {
 #ifdef HAVE_FF77300000086E5A_RELAY
@@ -4337,50 +3986,19 @@ void save_plc_tcp_dev(webs_t wp)
 
 		for (i = 0; i < wleasenum; i++)
 		{
-			char devid[64] = "";
-			char devip[64] = "";
-			char devport[64] = "";
-			char *pt_devip,*pt_devport,*pt_devid;
-#ifdef HAVE_FF6620231109EUWD
-			if(nvram_match_int(devtyp, PLC_PQMTC))
-			{
-				sprintf(devip, "tcpdev_devip%s", nvram_safe_get("chn"));
-				sprintf(devport, "tcpdev_devport%s", nvram_safe_get("chn"));
-				pt_devip = websGetVar(wp, devip, "");
-				pt_devport = websGetVar(wp, devport, "");
-			}else{
-#endif
-				sprintf(devid, "tcpdev_devid%d", i);
-				sprintf(devip, "tcpdev_devip%d", i);
-				sprintf(devport, "tcpdev_devport%d", i);
-				pt_devid = websGetVar(wp, devid, "");
-				pt_devip = websGetVar(wp, devip, "");
-				pt_devport = websGetVar(wp, devport, "");
-#ifdef HAVE_FF6620231109EUWD
-			}
-#endif
-			
+			char devid[64]="";
+			char devip[64]="";
+			char devport[64]="";
+
+			sprintf(devid, "tcpdev_devid%d", i);
+			sprintf(devip, "tcpdev_devip%d", i);
+			sprintf(devport, "tcpdev_devport%d",i);
+			char *pt_devid = websGetVar(wp, devid, "");
+			char *pt_devip = websGetVar(wp, devip, "");
+			char *pt_devport = websGetVar(wp, devport, "");
 			char *pt_cuptype, *pt_framecout, *pt_slotcout, *pt_loctsap;
-#ifdef HAVE_FF6620231109EUWD
-			char devname[64] = "";
-			char sdev_id[64] = "";
-			char chn1dev_id[32] = "";
-			char chn2dev_id[32] = "";
-			char *pt_devname,*pt_sdev_id,*pt_chn1dev_id,*pt_chn2dev_id;
-			if(nvram_match_int(devtyp, PLC_PQMTC))
-			{
-				sprintf(devname, "tcpdev_devname%s", nvram_safe_get("chn"));
-				sprintf(sdev_id, "tcpdev_sdevid%s", nvram_safe_get("chn"));
-				sprintf(chn1dev_id, "tcpdev_chn1dev_id%s", nvram_safe_get("chn"));
-				sprintf(chn2dev_id, "tcpdev_chn2dev_id%s", nvram_safe_get("chn"));
-				pt_devname = websGetVar(wp, devname, "");
-				pt_sdev_id = websGetVar(wp, sdev_id, "");
-				pt_chn1dev_id = websGetVar(wp, chn1dev_id, "");
-				pt_chn2dev_id = websGetVar(wp, chn2dev_id, "");
-			}
-#endif
-			if (SIEMENS_show_cpu_type_match(nvram_safe_get(devtyp)))
-			{
+
+			if(SIEMENS_show_cpu_type_match(nvram_safe_get(devtyp))) {
 				char cputype[64]="";
 				char framecout[64]="";
 				char slotcout[64]="";
@@ -4396,32 +4014,12 @@ void save_plc_tcp_dev(webs_t wp)
 				pt_loctsap = websGetVar(wp, loctsap, "");
 			}
 
-#ifdef HAVE_FF6620231109EUWD
-			if(nvram_match_int(devtyp, PLC_PQMTC))
-			{	
-				strcat(wleases, pt_devname);
-				strcat(wleases, ",");
-				strcat(wleases, pt_devip);
-				strcat(wleases, ",");
-				strcat(wleases, pt_devport);
-				strcat(wleases, ",");
-				strcat(wleases, pt_sdev_id);
-				strcat(wleases, ",");
-				strcat(wleases, pt_chn1dev_id);
-				strcat(wleases, ",");
-				strcat(wleases, pt_chn2dev_id);
-			}else{
-#endif
-				strcat(wleases, pt_devid);
-				strcat(wleases, ",");
-				strcat(wleases, pt_devip);
-				strcat(wleases, ",");
-				strcat(wleases, pt_devport);
-#ifdef HAVE_FF6620231109EUWD
-			}
-#endif
-			
-			if (SIEMENS_show_cpu_type_match(nvram_safe_get(devtyp)))
+			strcat(wleases, pt_devid);
+			strcat(wleases, ",");
+			strcat(wleases, pt_devip);
+			strcat(wleases, ",");
+			strcat(wleases, pt_devport);
+			if(SIEMENS_show_cpu_type_match(nvram_safe_get(devtyp)))
 			{
 				strcat(wleases, ",");
 				strcat(wleases, pt_cuptype);
@@ -4549,10 +4147,6 @@ int save_mbus_param(webs_t wp, int idx, char *wleases, char *cmdtmp1, int cmd_cn
 	char datalength[32]="";
 	char rdwr[32]="";
 	char portid[32]="";
-	#ifdef HAVE_FF59202101221IBC
-	char unit[32] = "";
-	sprintf(unit, "unit%d%d", idx, i);
-#endif
 #ifdef HAVE_FF9020230208426O
 	char	threshold[64]	= "";
 	char	threshold_condition[64]	= "";
@@ -4627,9 +4221,6 @@ int save_mbus_param(webs_t wp, int idx, char *wleases, char *cmdtmp1, int cmd_cn
 	char *pt_datalength = websGetVar(wp, datalength, "");
 	char *pt_rdwr = websGetVar(wp, rdwr, "");
 	char *pt_pid = websGetVar(wp, portid, "");
-	#ifdef HAVE_FF59202101221IBC
-	char *pt_unit = websGetVar(wp, unit, "");
-#endif
 #ifdef HAVE_FF9020230208426O
 	char	*pt_threshold	= websGetVar( wp, threshold, "" );
 	char	*pt_threshold_condition	= websGetVar( wp, threshold_condition, "" );
@@ -4670,10 +4261,6 @@ int save_mbus_param(webs_t wp, int idx, char *wleases, char *cmdtmp1, int cmd_cn
 	strcat(wleases, pt_rdwr);
 	strcat(wleases, ",");
 	strcat(wleases, pt_pid);
-	#ifdef HAVE_FF59202101221IBC
-	strcat(wleases, ",");
-	strcat(wleases, pt_unit);
-#endif
 #ifdef HAVE_FF9020230208426O
 	strcat( wleases, "," );
 	strcat( wleases, pt_threshold );
@@ -4700,8 +4287,7 @@ int save_mbus_param(webs_t wp, int idx, char *wleases, char *cmdtmp1, int cmd_cn
 	add_elm(wp, wleases, i, "mbus_devicename");
 #endif
 #ifdef HAVE_SMTGW_ITERATION
-	//add_elm(wp, wleases, i, "pubtopic");
-	save_custom_elm(wp, wleases, i);
+	add_elm(wp, wleases, i, "pubtopic");
 #endif
 
 	strcat(wleases, " ");
@@ -4766,24 +4352,28 @@ void edit_mbus_cmd(webs_t wp, int idx, unsigned char type)
 				lastcnt++;
 			}
 		}
-
-		while (cmd_cnt < wleasenum)
-		{
-			cmd_cnt++;
-			APP_TRACE("[%s](%d)cmd_cnt:%d", __func__, __LINE__, cmd_cnt);
-			if ((cmd_cnt > down) && (cmd_cnt <= up))
-			{
-				save_mbus_param(wp, idx, wleases, cmdtmp1, cmd_cnt, wleasenum, &lastcnt, type);
-			}
-			else
-			{
-#ifdef HAVE_FF59202101221IBC
-				strcat(cmdtmp1, ",,,,,,,0,,, ");
+		
+		while(cmd_cnt<wleasenum)
+		{	
+				cmd_cnt++;
+				DBGDUMP(LOG_LEVEL_NORMAL, LOG_LEVEL_NORMAL,"cmd_cnt:%d", cmd_cnt);
+				if ((cmd_cnt>down)&&(cmd_cnt<=up)) 
+				{
+					save_mbus_param(wp, idx,wleases,cmdtmp1, cmd_cnt, wleasenum, &lastcnt, type);
+				}
+				else 
+				{
+#ifdef HAVE_LK
+                    #ifdef HAVE_FF2620201009IRML
+                    strcat(cmdtmp1, ",,,,,,,0,, ");
+                    #else
+					strcat(cmdtmp1, ",,,,,,,0, ");
+                    #endif
 #else
-				strcat(cmdtmp1, ",,,,,,,0,, ");
+					strcat(cmdtmp1, ",,,,,,,0 ");
 #endif
-				lastcnt++;
-			}
+					lastcnt++;
+				}
 				
 		}
 		
@@ -5106,187 +4696,7 @@ void del_subdev_param(webs_t wp)
 }
 
 #endif
-#ifdef HAVE_FF62536000187BD4
-void edit_serviceid_param(webs_t wp, int idx, unsigned char type)
-{
-	char name[64] = "";
-	char count[64] = "";
 
-	sprintf(count, "huaweiyun_serviceid_cfg_cnt%d", idx);
-	sprintf(name, "huaweiyun_serviceid_cfg_list%d", idx);
-	reset_page(count);
-	char *wln = nvram_safe_get(count);
-
-	if (wln == NULL || strlen(wln) == 0)
-	{
-		return;
-	}
-	int wleasenum = atoi(wln);
-	if (wleasenum == 0)
-		return;
-	char *wleases;
-	int i;
-	int lastcnt = 0;
-	wleases = (char *)safe_malloc((256 * wleasenum) + 1 + DATA_ID_LEN);
-	memset(wleases, 0, (256 * wleasenum) + 1 + DATA_ID_LEN);
-
-	int page_idx = atoi(nvram_safe_get("page_idx"));
-
-	int down = page_idx * MAXNUM;
-	int up = (page_idx + 1) * MAXNUM;
-	if (up > wleasenum)
-		up = wleasenum;
-	int cmd_cnt = 0;
-
-	if (wleasenum > 0)
-	{
-		char cmdtmp[MAXLEN] = "";
-		char cmdtmp1[MAXLEN] = "";
-		strcpy(cmdtmp, nvram_safe_get(name));
-		char word[256] = "";
-		char *next, *wordlist = cmdtmp;
-		APP_TRACE("[%s](%d)", __func__, __LINE__);
-		foreach (word, wordlist, next)
-		{
-			cmd_cnt++;
-			APP_TRACE("[%s](%d)cmd_cnt:%d", __func__, __LINE__, cmd_cnt);
-			if ((cmd_cnt > down) && (cmd_cnt <= up))
-			{
-				i = cmd_cnt - 1;
-
-				char service_id[32] = "";
-
-				char devaddr[128] = "";
-				char data_id[128] = "";
-
-				sprintf(service_id, "service_id%d%d", idx, i);
-				sprintf(devaddr, "devaddr%d%d", idx, i);
-				sprintf(data_id, "data_id%d%d", idx, i);
-
-				if (type == CMD_DEL)
-				{
-					char index[32] = "";
-					sprintf(index, "idx_serviceid_%d", i);
-					char *pt_idx = websGetVar(wp, index, "");
-					int id = atoi(pt_idx);
-					APP_TRACE("%s=%d", index, id);
-					if (id == 1)
-					{
-						continue;
-					}
-				}
-
-				char *pt_service_id = websGetVar(wp, service_id, "");
-
-				char *pt_devaddr = websGetVar(wp, devaddr, "");
-				char *pt_data_id = websGetVar(wp, data_id, "");
-
-				strcat(wleases, pt_service_id);
-				strcat(wleases, ",");
-				strcat(wleases, pt_devaddr);
-				strcat(wleases, ",");
-				strcat(wleases, pt_data_id);
-				strcat(wleases, " ");
-				lastcnt++;
-				strcat(cmdtmp1, wleases);
-				APP_TRACE("[%s](%d)wleases:%s", __func__, __LINE__, wleases);
-				memset(wleases, 0, (140 * wleasenum) + 1 + DATA_ID_LEN);
-			}
-			else
-			{
-				strcat(cmdtmp1, word);
-				strcat(cmdtmp1, " ");
-				APP_TRACE("[%s](%d)word:%s", __func__, __LINE__, word);
-				lastcnt++;
-			}
-		}
-		while (cmd_cnt < wleasenum)
-		{
-			cmd_cnt++;
-			APP_TRACE("[%s](%d)cmd_cnt:%d", __func__, __LINE__, cmd_cnt);
-			if ((cmd_cnt > down) && (cmd_cnt <= up))
-			{
-				i = cmd_cnt - 1;
-				APP_TRACE("[%s](%d)", __func__, __LINE__);
-
-				char service_id[32] = "";
-
-				char devaddr[128] = "";
-				char data_id[128] = "";
-
-				sprintf(service_id, "service_id%d%d", idx, i);
-				sprintf(devaddr, "devaddr%d%d", idx, i);
-				sprintf(data_id, "data_id%d%d", idx, i);
-
-				if (type == CMD_DEL)
-				{
-					char index[32] = "";
-					sprintf(index, "idx_serviceid_%d", i);
-					char *pt_idx = websGetVar(wp, index, "");
-					int id = atoi(pt_idx);
-					APP_TRACE("%s=%d", index, id);
-					if (id == 1)
-					{
-						continue;
-					}
-				}
-				char *pt_service_id = websGetVar(wp, service_id, "");
-
-				char *pt_devaddr = websGetVar(wp, devaddr, "");
-				char *pt_data_id = websGetVar(wp, data_id, "");
-
-				strcat(wleases, pt_service_id);
-				strcat(wleases, ",");
-				strcat(wleases, pt_devaddr);
-				strcat(wleases, ",");
-				strcat(wleases, pt_data_id);
-				strcat(wleases, " ");
-				lastcnt++;
-				strcat(cmdtmp1, wleases);
-				APP_TRACE("[%s](%d)wleases:%s", __func__, __LINE__, wleases);
-				memset(wleases, 0, (140 * wleasenum) + 1 + DATA_ID_LEN);
-			}
-			else
-			{
-				lastcnt++;
-			}
-		}
-
-		nvram_set(name, cmdtmp1);
-		// set_plc_data(name, page_idx, wleases, lastcnt);
-		char lastcount[20] = "";
-		sprintf(lastcount, "%d", lastcnt);
-		nvram_set(count, lastcount);
-		int totalpage = lastcnt / MAXNUM + (lastcnt % MAXNUM == 0 ? 0 : 1);
-		if (lastcnt == 0)
-			totalpage = 1;
-		if (page_idx + 1 > totalpage)
-		{
-			unsigned char page[32] = "";
-			sprintf(page, "%d", page_idx - 1);
-			nvram_set("page_idx", page);
-		}
-	}
-	nvram_commit();
-	free(wleases);
-}
-
-void add_serviceid_param(webs_t wp)
-{
-	add_plc_cmd(wp, "huaweiyun_serviceid_cfg_cnt", "huaweiyun_serviceid_cfg_list");
-
-}
-
-void del_serviceid_param(webs_t wp)
-{
-	edit_serviceid_param(wp, atoi(nvram_safe_get("chn")), CMD_DEL);
-}
-
-void save_serviceid_param(webs_t wp)
-{
-	edit_serviceid_param(wp, atoi(nvram_safe_get("chn")), CMD_SAVE);
-}
-#endif
 #ifdef HAVE_FF9120200214W6ER
 void edit_dev_param(webs_t wp, int idx, unsigned char type)
 {
@@ -5340,13 +4750,13 @@ void edit_dev_param(webs_t wp, int idx, unsigned char type)
 				char dev_seq[128] = "";
 				char dev_gid[128] = "";
 				char dev_eid[128] = "";
-				char dev_ismanualenter[128] = "";
+
 				sprintf(devaddr, "devaddr%d%d", idx, i);
 				sprintf(dev_pid, "dev_pid%d%d", idx, i);
 				sprintf(dev_seq, "dev_seq%d%d", idx, i);
 				sprintf(dev_gid, "dev_gid%d%d", idx, i);
 				sprintf(dev_eid, "dev_eid%d%d", idx, i);
-				sprintf(dev_ismanualenter, "dev_ismanualenter%d%d", idx, i);
+
 				if (type == CMD_DEL)
 				{
 					char index[32] = "";
@@ -5366,7 +4776,6 @@ void edit_dev_param(webs_t wp, int idx, unsigned char type)
 				char *pt_dev_seq = websGetVar(wp, dev_seq, "");
 				char *pt_dev_gid = websGetVar(wp, dev_gid, "");
 				char *pt_dev_eid = websGetVar(wp, dev_eid, "");
-				char *pt_dev_ismanualenter= websGetVar(wp, dev_ismanualenter, "");
 
 				strcat(wleases, pt_devaddr);
 				strcat(wleases, ",");
@@ -5378,8 +4787,6 @@ void edit_dev_param(webs_t wp, int idx, unsigned char type)
 				strcat(wleases, pt_dev_gid);
 				strcat(wleases, ",");
 				strcat(wleases, pt_dev_eid);
-				strcat(wleases, ",");
-				strcat(wleases, pt_dev_ismanualenter);
 				strcat(wleases, " ");
 				lastcnt++;
 				strcat(cmdtmp1, wleases);
@@ -5408,13 +4815,13 @@ void edit_dev_param(webs_t wp, int idx, unsigned char type)
 				char dev_seq[128] = "";
 				char dev_gid[128] = "";
 				char dev_eid[128] = "";
-				char dev_ismanualenter[128] = "";
+
 				sprintf(devaddr, "devaddr%d%d", idx, i);
 				sprintf(dev_pid, "dev_pid%d%d", idx, i);
 				sprintf(dev_seq, "dev_seq%d%d", idx, i);
 				sprintf(dev_gid, "dev_gid%d%d", idx, i);
 				sprintf(dev_eid, "dev_eid%d%d", idx, i);
-				sprintf(dev_ismanualenter, "dev_ismanualenter%d%d", idx, i);
+
 				if (type == CMD_DEL)
 				{
 					char index[32] = "";
@@ -5433,7 +4840,7 @@ void edit_dev_param(webs_t wp, int idx, unsigned char type)
 				char *pt_dev_seq = websGetVar(wp, dev_seq, "");
 				char *pt_dev_gid = websGetVar(wp, dev_gid, "");
 				char *pt_dev_eid = websGetVar(wp, dev_eid, "");
-				char *pt_dev_ismanualenter= websGetVar(wp, dev_ismanualenter, "");
+
 				strcat(wleases, pt_devaddr);
 				strcat(wleases, ",");
 
@@ -5444,8 +4851,6 @@ void edit_dev_param(webs_t wp, int idx, unsigned char type)
 				strcat(wleases, pt_dev_gid);
 				strcat(wleases, ",");
 				strcat(wleases, pt_dev_eid);
-				strcat(wleases, ",");
-				strcat(wleases, pt_dev_ismanualenter);
 				strcat(wleases, " ");
 				lastcnt++;
 				strcat(cmdtmp1, wleases);
@@ -5612,158 +5017,6 @@ void del_custom_param(webs_t wp)
 
 #endif
 
-#ifdef HAVE_FF052023111658JO
-int save_snmp_param(webs_t wp, char *wleases, char *cmdtmp1, int cmd_cnt, int wleasenum, int *lastcnt, unsigned char type)
-{
-	int i = cmd_cnt - 1;
-	char oid[128] = "", ro_unity[64]="", rw_unity[64]="", rw_unity2[64]="";
-	char devaddr[32] = "";
-	char portid[64] = "";
-	sprintf(oid, "snmp_oid%d", i);
-	sprintf(ro_unity, "snmp_ro_unity%d", i);
-	sprintf(rw_unity, "snmp_rw_unity%d", i);
-	sprintf(rw_unity2, "snmp_rw%d", i);
-	sprintf(devaddr, "snmp_staaddr%d", i);
-	sprintf(portid, "snmp_portid%d", i);
-
-	if (type == CMD_DEL)
-	{
-		char index[32] = "";
-
-		sprintf(index, "idx_snmp_%d", i);
-
-		char *pt_idx = websGetVar(wp, index, "");
-		int id = atoi(pt_idx);
-		if (id == 1)
-		{
-			return 1;
-		}
-	}
-
-	char *pt_oid = websGetVar(wp, oid, "");
-	char *pt_ro_unity = websGetVar(wp, ro_unity, "");
-	char *pt_rw_unity = websGetVar(wp, rw_unity, "");
-	char *pt_rw_unity2 = websGetVar(wp, rw_unity2, "");
-	char *pt_staaddr = websGetVar(wp, devaddr, "");
-	char *pt_pid = websGetVar(wp, portid, "");
-
-	strcat(wleases, pt_staaddr);
-	strcat(wleases, ",");
-	
-	strcat(wleases, pt_oid);
-	strcat(wleases, ",");
-
-	strcat(wleases, pt_ro_unity);
-	strcat(wleases, ",");
-
-	strcat(wleases, pt_rw_unity);
-	strcat(wleases, ",");
-
-	strcat(wleases, pt_pid);
-	strcat(wleases, ",");
-
-	strcat(wleases, pt_rw_unity2);
-	strcat(wleases, " ");
-	
-	(*lastcnt)++;
-	strcat(cmdtmp1, wleases);
-	memset(wleases, 0, (140 * wleasenum) + 1 + DATA_ID_LEN);
-
-	return 0;
-}
-
-void edit_snmp_cmd(webs_t wp, unsigned char type)
-{
-	char name[64] = "";
-	char count[64] = "";
-
-	char *chn = websGetVar(wp, "chn", "");
-
-	sprintf(count, "snmp_cnt%s", chn);
-	sprintf(name, "snmp_cmd%s", chn);
-	reset_page(count);
-	char *wln = nvram_safe_get(count);
-
-	if (wln == NULL || strlen(wln) == 0)
-		return;
-	int wleasenum = atoi(wln);
-
-	if (wleasenum == 0)
-		return;
-	char *wleases;
-	int i;
-	int lastcnt = 0;
-
-	wleases = (char *)safe_malloc((140 * wleasenum) + 1 + DATA_ID_LEN);
-	memset(wleases, 0, (140 * wleasenum) + 1 + DATA_ID_LEN);
-
-	int page_idx = atoi(nvram_safe_get("page_idx"));
-
-	int down = page_idx * MAXNUM;
-	int up = (page_idx + 1) * MAXNUM;
-	if (up > wleasenum)
-		up = wleasenum;
-	int cmd_cnt = 0;
-
-	if (wleasenum > 0)
-	{
-		char cmdtmp[MAXLEN] = "";
-		char cmdtmp1[MAXLEN] = "";
-		strcpy(cmdtmp, nvram_safe_get(name));
-		char word[256] = "";
-		char *next, *wordlist = cmdtmp;
-		foreach (word, wordlist, next)
-		{
-			cmd_cnt++;
-			if ((cmd_cnt > down) && (cmd_cnt <= up))
-			{
-				save_snmp_param(wp, wleases, cmdtmp1, cmd_cnt, wleasenum, &lastcnt, type);
-			}
-			else
-			{
-				strcat(cmdtmp1, word);
-				strcat(cmdtmp1, " ");
-				lastcnt++;
-			}
-		}
-
-		while (cmd_cnt < wleasenum)
-		{
-			cmd_cnt++;
-			if ((cmd_cnt > down) && (cmd_cnt <= up))
-			{
-				save_snmp_param(wp, wleases, cmdtmp1, cmd_cnt, wleasenum, &lastcnt, type);
-			}
-			else
-			{
-				strcat(cmdtmp1, ",,,, ");
-				lastcnt++;
-			}
-		}
-		APP_TRACE("[%s](%d)", __func__, __LINE__);
-		nvram_set(name, cmdtmp1);
-		// set_plc_data(name, page_idx, wleases, lastcnt);
-		if (type == CMD_DEL)
-		{
-			char lastcount[20] = "";
-			sprintf(lastcount, "%d", lastcnt);
-			nvram_set(count, lastcount);
-			int totalpage = lastcnt / MAXNUM + (lastcnt % MAXNUM == 0 ? 0 : 1);
-			if (lastcnt == 0)
-				totalpage = 1;
-			if (page_idx + 1 > totalpage)
-			{
-				unsigned char page[32] = "";
-				sprintf(page, "%d", page_idx - 1);
-				nvram_set("page_idx", page);
-			}
-		}
-	}
-	nvram_commit();
-	free(wleases);
-}
-#endif
-
 int opc_ua_have_special_char(char *buf)
 {
 	int l = strlen(buf);
@@ -5794,17 +5047,13 @@ int save_opcua_param(webs_t wp, char *wleases, char *cmdtmp1, int cmd_cnt, int w
 #elif HAVE_FF625310004168A1_AKS
 	char deviceID[64]="";
 #endif
-	char devaddr[32] = "";
-	char IdentfierType[32] = "";
-	char NsIndex[32] = "";
-	char datatype[32] = "";
-	char Identfier[256] = "";
-	char portid[256] = "";
-	char nodeclass[24] = "";
-#ifdef HAVE_FF59202101221IBC
-	char unit[24] = "";
-	sprintf(unit, "unit%d", i);
-#endif
+	char devaddr[32]="";
+	char IdentfierType[32]="";
+	char NsIndex[32]="";
+	char datatype[32]="";
+	char Identfier[32]="";
+	char portid[64]="";
+	char nodeclass[24]="";
 #ifdef HAVE_FF9020230208426O
 	char	threshold[64] = "";
 	char	threshold_condition[64] = "";
@@ -5857,9 +5106,6 @@ int save_opcua_param(webs_t wp, char *wleases, char *cmdtmp1, int cmd_cnt, int w
 #elif HAVE_FF625310004168A1_AKS
 	char *pt_deviceID = websGetVar(wp, deviceID, "");
 #endif
-#ifdef HAVE_FF59202101221IBC
-	char *pt_unit = websGetVar(wp, unit, "");
-#endif
 	char	*pt_staaddr		= websGetVar( wp, devaddr, "" );
 	char	*pt_datatype		= websGetVar( wp, datatype, "" );
 	char	*pt_NsIndex		= websGetVar( wp, NsIndex, "" );
@@ -5904,10 +5150,8 @@ int save_opcua_param(webs_t wp, char *wleases, char *cmdtmp1, int cmd_cnt, int w
 	strcat(wleases, tmpid);
 	//strcat(wleases, ",");
 	//strcat(wleases, pt_nodeclass);
-	sprintf(tmpid, pt_pid);
-	opc_ua_have_special_char(tmpid);
 	strcat(wleases, ",");
-	strcat(wleases, tmpid);
+	strcat(wleases, pt_pid);
 #ifdef HAVE_FF9020230208426O
 	strcat( wleases, "," );
 	strcat( wleases, pt_threshold );
@@ -5920,10 +5164,6 @@ int save_opcua_param(webs_t wp, char *wleases, char *cmdtmp1, int cmd_cnt, int w
 	strcat( wleases, "," );
 	strcat( wleases, pt_eqpId );
 #endif
-#ifdef HAVE_FF59202101221IBC
-	strcat(wleases, ",");
-	strcat(wleases, pt_unit);
-#endif
 #ifdef HAVE_COEF_FF62533000163F5A
 	add_elm(wp, wleases,  i, "opcua_coef");
 #endif
@@ -5934,8 +5174,7 @@ int save_opcua_param(webs_t wp, char *wleases, char *cmdtmp1, int cmd_cnt, int w
 	add_elm(wp, wleases, i, "opcua_devicename");
 #endif
 #ifdef HAVE_SMTGW_ITERATION
-	//add_elm(wp, wleases, i, "pubtopic");
-	save_custom_elm(wp, wleases, i);
+	add_elm(wp, wleases, i, "pubtopic");
 #endif
 	strcat(wleases, " ");
 	(*lastcnt)++;
@@ -5996,23 +5235,25 @@ void edit_opcua_cmd(webs_t wp, unsigned char type)
 				lastcnt++;
 			}
 		}
-
-		while (cmd_cnt < wleasenum)
-		{
-			cmd_cnt++;
-			if ((cmd_cnt > down) && (cmd_cnt <= up))
-			{
-				save_opcua_param(wp, wleases, cmdtmp1, cmd_cnt, wleasenum, &lastcnt, type);
-			}
-			else
-			{
-#ifdef HAVE_FF59202101221IBC
-				strcat(cmdtmp1, ",0,0,,1,1,,,,, ");
-#else
-				strcat(cmdtmp1, ",0,0,,1,1,,,, ");
+		
+		while(cmd_cnt<wleasenum){
+				cmd_cnt++;
+				if ((cmd_cnt>down)&&(cmd_cnt<=up)) {
+					save_opcua_param( wp, wleases, cmdtmp1,  cmd_cnt,  wleasenum, &lastcnt, type);
+				}
+				else {
+#ifdef HAVE_LK
+#ifdef HAVE_FF2620201009IRML
+					strcat(cmdtmp1, ",0,0,,1,1,,,, ");	
+#else	
+					strcat(cmdtmp1, ",0,0,,1,1,,,, ");
 #endif
-				lastcnt++;
-			}
+#else
+					strcat(cmdtmp1, ",0,0,,1,1, ");
+#endif
+					lastcnt++;
+				}
+				
 		}
 		DBGDUMP(LOG_LEVEL_DEBUG, LOG_LEVEL_DEBUG,"---");
 		nvram_set(name, cmdtmp1);
@@ -6065,15 +5306,7 @@ void add_plc_cmds(webs_t wp)
 	
 	if(nvram_match_int(devtype, PLC_OPC_UA)) {
 		add_plc_cmd(wp, "opcua_cnt", "opcua_cmd");
-	}
-	#ifdef HAVE_FF052023111658JO
-	else if (nvram_match_int(devtype, PLC_SNMP))
-	{
-		add_plc_cmd(wp, "snmp_cnt", "snmp_cmd");
-	}
-	#endif
-	else
-	{
+	}else {
 		add_plc_cmd(wp, count, name);
 	}
 }
@@ -6145,6 +5378,7 @@ int save_plc_param(webs_t wp, char *wleases, char *cmdtmp1, int cmd_cnt, int wle
 #ifdef	HAVE_FF62543000101CEC_F3x26Q
 	char	write_cycle[64] = "";
 #endif
+<<<<<<< HEAD
 #ifdef HAVE_FF59202101221IBC
 	char unit[64] = "";
 	sprintf(unit, "unit%d", i);
@@ -6158,6 +5392,8 @@ int save_plc_param(webs_t wp, char *wleases, char *cmdtmp1, int cmd_cnt, int wle
 	sprintf(change_value, "change_value%s%d",nvram_safe_get("chn"),i);
 #endif
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
+=======
+>>>>>>> 2181547... Add smart gateway mqtt config save
 #ifdef HAVE_FF6251100081521B
 	sprintf( devname, "plc_staname%d", i );
 	sprintf( sysid, "plc_sysid%d", i );
@@ -6214,14 +5450,6 @@ int save_plc_param(webs_t wp, char *wleases, char *cmdtmp1, int cmd_cnt, int wle
 	char *pt_service_name = websGetVar(wp, service_name, "");
 #elif HAVE_FF625310004168A1_AKS
 	char *pt_deviceID = websGetVar(wp, deviceID, "");
-#endif
-#ifdef HAVE_FF59202101221IBC
-	char *pt_unit = websGetVar(wp, unit, "");
-#endif
-#ifdef HAVE_FF3620220217P3WK
-	char *pt_bind_topic = websGetVar(wp, bind_topic, "");
-	char *pt_change_type = websGetVar(wp, change_type, "");
-	char *pt_change_value = websGetVar(wp, change_value, "");
 #endif
 	char	*pt_addridx;
 	char	*pt_staaddr	= websGetVar( wp, devaddr, "" );
@@ -6283,18 +5511,6 @@ int save_plc_param(webs_t wp, char *wleases, char *cmdtmp1, int cmd_cnt, int wle
 	strcat(wleases, pt_datanum);
 	strcat(wleases, ",");
 	strcat(wleases, pt_pid);
-#ifdef HAVE_FF3620220217P3WK
-	strcat(wleases, ",");
-	strcat(wleases, pt_bind_topic);
-	strcat(wleases, ",");
-	strcat(wleases, pt_change_type);
-	strcat(wleases, ",");
-	strcat(wleases, pt_change_value);
-#endif
-#ifdef HAVE_FF59202101221IBC
-	strcat(wleases, ",");
-	strcat(wleases, pt_unit);
-#endif
 #ifdef HAVE_FF62544000694C6D
 	char IEDName[32]="";
 	sprintf(IEDName, "plcIEDName%d%d", atoi(nvram_safe_get("chn")), i);
@@ -6341,8 +5557,7 @@ int save_plc_param(webs_t wp, char *wleases, char *cmdtmp1, int cmd_cnt, int wle
 	add_elm(wp, wleases,  i, "plc_group");
 #endif
 #ifdef HAVE_SMTGW_ITERATION
-	//add_elm(wp, wleases, i, "pubtopic");
-	save_custom_elm(wp, wleases, i);
+	add_elm(wp, wleases, i, "pubtopic");
 #endif
 	add_edge_calc_attribute(wleases, word, skipcnt);
 	strcat(wleases, " ");
@@ -6443,22 +5658,21 @@ void edit_plc_cmd(webs_t wp, unsigned char type)
 				lastcnt++;
 			}
 		}
-
-		while (cmd_cnt < wleasenum)
-		{
-			cmd_cnt++;
-			if ((cmd_cnt > down) && (cmd_cnt <= up))
-			{
-				save_plc_param(wp, wleases, cmdtmp1, cmd_cnt, wleasenum, &lastcnt, type, NULL);
-			}
-			else
-			{
-#ifdef HAVE_FF59202101221IBC
-				strcat(cmdtmp1, ",0,0,,1,1,,,,, ");
-#elif HAVE_FF3620220217P3WK
-				strcat(cmdtmp1, ",0,0,,1,1,,,,,,, ");
+		
+		while(cmd_cnt<wleasenum){
+				cmd_cnt++;
+				if ((cmd_cnt>down)&&(cmd_cnt<=up)) {
+					save_plc_param(wp, wleases, cmdtmp1, cmd_cnt, wleasenum, &lastcnt, type,NULL);
+				}
+				else {
+#ifdef HAVE_LK
+                    #ifdef HAVE_FF2620201009IRML
+                    			strcat(cmdtmp1, ",0,0,,1,1,,,, ");
+	             #else
+					strcat(cmdtmp1, ",0,0,,1,1,,,, ");
+                    #endif
 #else
-				strcat(cmdtmp1, ",0,0,,1,1,,,, ");
+					strcat(cmdtmp1, ",0,0,,1,1,, ");
 #endif
 					//DBGDUMP(LOG_LEVEL_NORMAL, LOG_LEVEL_NORMAL,"cmdtmp1:%s", cmdtmp1);
 					lastcnt++;
@@ -6492,18 +5706,9 @@ void save_plc_cmd(webs_t wp)
 {
 	unsigned char devtype[32]="";
 	sprintf(devtype, "devtyp%s", nvram_safe_get("chn"));
-	if (nvram_match_int(devtype, PLC_OPC_UA))
-	{
+	if(nvram_match_int(devtype,PLC_OPC_UA)) {
 		edit_opcua_cmd(wp, CMD_SAVE);
-	}
-	#ifdef HAVE_FF052023111658JO
-	else if (nvram_match_int(devtype, PLC_SNMP))
-	{
-		edit_snmp_cmd(wp, CMD_SAVE);
-	}
-	#endif
-	else
-	{
+	}else {
 		edit_plc_cmd(wp, CMD_SAVE);
 	}
 	nvram_commit();
@@ -6512,20 +5717,11 @@ void save_plc_cmd(webs_t wp)
 void del_plc_cmd(webs_t wp)
 {
 	//edit_tm200_cmd(wp, CMD_DEL);
-	unsigned char devtype[32] = "";
+	unsigned char devtype[32]="";
 	sprintf(devtype, "devtyp%s", nvram_safe_get("chn"));
-	if (nvram_match_int(devtype, PLC_OPC_UA))
-	{
+	if(nvram_match_int(devtype,PLC_OPC_UA)) {
 		edit_opcua_cmd(wp, CMD_DEL);
-	}
-	#ifdef HAVE_FF052023111658JO
-	else if (nvram_match_int(devtype, PLC_SNMP))
-	{
-		edit_snmp_cmd(wp, CMD_DEL);
-	}
-	#endif
-	else
-	{
+	}else {
 		edit_plc_cmd(wp, CMD_DEL);
 	}
 	nvram_commit();
@@ -6746,10 +5942,6 @@ int add_points_104(char *pointbuf, char *portid, char *count, char *data_type, p
 	if((strlen(portid)>0)&&(datacnt>0)){
 		int i = 0;
 		while(i<datacnt) {
-#ifdef HAVE_FF5620211129SI74
-			strcat(pointbuf, a->devaddr);
-			strcat(pointbuf, ",");
-#endif
 			if(datacnt==1) {
 				strcat(pointbuf,portid);
 			}
@@ -7354,9 +6546,6 @@ void quickadd(webs_t wp)
 #if defined(HAVE_COEF_FF62535000873EBE)||defined(HAVE_ROUERT_FF78500000043BF6)
 				strcpy(a.coef, strsep(&port, ","));
 #endif
-#ifdef HAVE_FF5620211129SI74
-				strcpy(a.devaddr, devaddr);
-#endif
 #ifdef HAVE_ZM100_V2
 				sprintf(a.chnnum, "%d", i);
 				strcpy(a.devaddr, devaddr);
@@ -7499,14 +6688,7 @@ void quickadd(webs_t wp)
 					strcpy(portid, strsep(&port, ","));
 					strcpy(cnt, "1");
 				}
-				else if(nvram_match_int(devtyp, PLC_BACNET)) {
-					strsep(&port, ",");
-					char *p;
-					if(p=strsep(&port, ",")) strcpy(portid, p);
-					strcpy(cnt, "1");
-				}
-				else
-				{
+				else {
 					strcpy(cnt, strsep(&port, ","));
 					strcpy(portid, strsep(&port, ","));
 				}
@@ -7576,19 +6758,6 @@ void quickadd(webs_t wp)
 =======
 		#if defined(HAVE_FGD100_V1_1)
 			if((i==7)&&nvram_match("chn_en7", "1")){
-				
-				pointcnt+=add_points_104(pointbuf+strlen(pointbuf), nvram_safe_get("adc_in1_id"), "1", "6", &a);
-				pointcnt+=add_points_104(pointbuf+strlen(pointbuf), nvram_safe_get("adc_in2_id"), "1", "6", &a);
-				pointcnt+=add_points_104(pointbuf+strlen(pointbuf), nvram_safe_get("adc_in3_id"), "1", "6", &a);
-				pointcnt+=add_points_104(pointbuf+strlen(pointbuf), nvram_safe_get("adc_in4_id"), "1", "6", &a);
-				pointcnt+=add_points_104(pointbuf+strlen(pointbuf), nvram_safe_get("adc_in5_id"), "1", "6", &a);
-				pointcnt+=add_points_104(pointbuf+strlen(pointbuf), nvram_safe_get("adc_in6_id"), "1", "6", &a);
-				pointcnt+=add_points_104(pointbuf+strlen(pointbuf), nvram_safe_get("adc_in7_id"), "1", "6", &a);
-				pointcnt+=add_points_104(pointbuf+strlen(pointbuf), nvram_safe_get("adc_in8_id"), "1", "6", &a);
-				
-				
-
-				#if 0
 				pointcnt+=add_points_104(pointbuf+strlen(pointbuf), "data_AI1", "1", "6", &a);
 				pointcnt+=add_points_104(pointbuf+strlen(pointbuf), "data_AI2", "1", "6", &a);
 				pointcnt+=add_points_104(pointbuf+strlen(pointbuf), "data_AI3", "1", "6", &a);
@@ -7597,8 +6766,11 @@ void quickadd(webs_t wp)
 				pointcnt+=add_points_104(pointbuf+strlen(pointbuf), "data_AI6", "1", "6", &a);
 				pointcnt+=add_points_104(pointbuf+strlen(pointbuf), "data_AI7", "1", "6", &a);
 				pointcnt+=add_points_104(pointbuf+strlen(pointbuf), "data_AI8", "1", "6", &a);
+<<<<<<< HEAD
 				#endif
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
+=======
+>>>>>>> 2181547... Add smart gateway mqtt config save
 
 
 	}
@@ -7624,119 +6796,6 @@ void quickadd(webs_t wp)
 	nvram_commit();
 }
 
-void save_data_points_elm(webs_t wp, char *wleases, char *cmdtmp1, int cmd_cnt, int wleasenum, int *lastcnt, unsigned char type, char *word)
-{
-	int i = cmd_cnt - 1;			
-#ifdef HAVE_FF6251100081521B
-	char devname[64] = "";
-	char sysid[64] = "";
-#elif HAVE_FF5620211129SI74
-	char modaddr[32] = "";
-#elif HAVE_FF62536000162198_2
-	char gwSn[64] = "";
-	char limit[32] = "";
-#elif defined(HAVE_FF1620210517M635) || defined(HAVE_FF625310012896D7_LIKONG)
-	char groupID[32] = "";
-#elif HAVE_FF62535000239393_FG100
-	char service_name[64] = "";
-#endif
-	char devid[64] = "";
-	char devip[64] = "";
-	char devport[64] = "";
-#ifdef HAVE_FF6251100081521B
-	sprintf(devname, "dataname%d", i);
-	sprintf(sysid, "sysid%d", i);
-#elif HAVE_FF5620211129SI74
-	sprintf(modaddr, "modaddr%d", i);
-#elif HAVE_FF62536000162198_2
-	sprintf(gwSn, "gwSn%d", i);
-	sprintf(limit, "limit%d", i);
-#elif defined(HAVE_FF1620210517M635) || defined(HAVE_FF625310012896D7_LIKONG)
-	sprintf(groupID, "groupID%d", i);
-#elif HAVE_FF62535000239393_FG100
-	sprintf(service_name, "service_name%d", i);
-#endif
-	sprintf(devid, "dataid%d", i);
-	sprintf(devip, "infoaddr%d", i);
-	sprintf(devport, "type%d", i);
-#ifdef HAVE_FF6251100081521B
-	char *pt_devname = websGetVar(wp, devname, "");
-	char *pt_sysid = websGetVar(wp, sysid, "");
-#elif HAVE_FF5620211129SI74
-	char *pt_modaddr = websGetVar(wp, modaddr, "");
-#elif HAVE_FF62536000162198_2
-	char *pt_gwSn = websGetVar(wp, gwSn, "");
-	char *pt_limit = websGetVar(wp, limit, "");
-#elif defined(HAVE_FF1620210517M635) || defined(HAVE_FF625310012896D7_LIKONG)
-	char *pt_groupID = websGetVar(wp, groupID, "");
-#elif HAVE_FF62535000239393_FG100
-	char *pt_service_name = websGetVar(wp, service_name, "");
-
-#endif
-	char *pt_devid = websGetVar(wp, devid, "");
-	char *pt_devip = websGetVar(wp, devip, "");
-	char *pt_devport = websGetVar(wp, devport, "");
-#if defined(HAVE_COEF_FF62535000873EBE) || defined(HAVE_FG100_FF78500000043BF6)
-	char coef[24] = "";
-	sprintf(coef, "coef%d", i);
-	char *pt_cf = websGetVar(wp, coef, "");
-#endif
-
-	if (type == CMD_DEL)
-	{
-		char index[32] = "";
-
-		sprintf(index, "idx_104_%d", i);
-
-		char *pt_idx = websGetVar(wp, index, "");
-		int id = atoi(pt_idx);
-		if (id == 1)
-		{
-			return;
-		}
-	}
-
-#ifdef HAVE_FF6251100081521B
-	strcat(wleases, pt_devname);
-	strcat(wleases, ",");
-	strcat(wleases, pt_sysid);
-	strcat(wleases, ",");
-#elif HAVE_FF5620211129SI74
-	strcat(wleases, pt_modaddr);
-	strcat(wleases, ",");
-#elif HAVE_FF62536000162198_2
-	strcat(wleases, pt_gwSn);
-	strcat(wleases, ",");
-	strcat(wleases, pt_limit);
-	strcat(wleases, ",");
-#elif defined(HAVE_FF1620210517M635) || defined(HAVE_FF625310012896D7_LIKONG)
-	strcat(wleases, pt_groupID);
-	strcat(wleases, ",");
-#elif HAVE_FF62535000239393_FG100
-	strcat(wleases, pt_service_name);
-	strcat(wleases, ",");
-#endif
-	if (have_spaces(pt_devid))
-	{
-		opc_ua_have_special_char(pt_devid);
-	}
-	strcat(wleases, pt_devid);
-	strcat(wleases, ",");
-	strcat(wleases, pt_devip);
-	strcat(wleases, ",");
-	strcat(wleases, pt_devport);
-#if defined(HAVE_COEF_FF62535000873EBE) || defined(HAVE_FG100_FF78500000043BF6)
-	strcat(wleases, ",");
-	APP_TRACE("[%s](%d)pt_cf:%s", __func__, __LINE__, pt_cf);
-	strcat(wleases, pt_cf);
-#endif
-
-	strcat(wleases, " ");
-	(*lastcnt)++;
-	strcat(cmdtmp1, wleases);
-	memset(wleases, 0, (140 * wleasenum) + 1 + DATA_ID_LEN);
-			
-}
 
 void edit_104_points(webs_t wp, unsigned char type)
 {
@@ -7787,13 +6846,10 @@ void edit_104_points(webs_t wp, unsigned char type)
 		foreach(word, wordlist, next) {
 			
 			cmd_cnt++;
-			if ((cmd_cnt > down) && (cmd_cnt <= up))
-			{
-				save_data_points_elm(wp, wleases,  cmdtmp1,  cmd_cnt,  wleasenum, &lastcnt,  type, word);
-#if 0
-				i = cmd_cnt - 1;
+			if ((cmd_cnt>down)&&(cmd_cnt<=up)) {
+				i = cmd_cnt-1;
 #ifdef HAVE_EDGE_CALC
-				char dataname[48] = "";
+				char dataname[48]="";
 				char dataid[48]="";
 				char infoaddr[32]="";
 				char datatype[24]="";
@@ -7815,13 +6871,11 @@ void edit_104_points(webs_t wp, unsigned char type)
 				char *pt_of = websGetVar(wp, offset, "");
 #else
 #ifdef HAVE_FF6251100081521B
-				char devname[64] = "";
-				char sysid[64] = "";
-#elif HAVE_FF5620211129SI74
-				char modaddr[32] = "";
+			char devname[64]="";
+			char sysid[64]="";
 #elif HAVE_FF62536000162198_2
-				char gwSn[64] = "";
-				char limit[32] = "";
+				char gwSn[64]="";
+				char limit[32]="";
 #elif defined(HAVE_FF1620210517M635) || defined(HAVE_FF625310012896D7_LIKONG) || defined(HAVE_FF9920221027C2KV)|| defined(HAVE_FF3620220217P3WK)
 				char groupID[32] = "";
 #elif HAVE_FF62535000239393_ROUERT
@@ -7834,9 +6888,7 @@ void edit_104_points(webs_t wp, unsigned char type)
 				char	devport[64]	= "";
 #ifdef HAVE_FF6251100081521B
 				sprintf( devname, "dataname%d", i );
-				sprintf(sysid, "sysid%d", i);
-#elif HAVE_FF5620211129SI74
-				sprintf(modaddr, "modaddr%d", i);
+				sprintf( sysid, "sysid%d", i );
 #elif HAVE_FF62536000162198_2
 				sprintf( gwSn, "gwSn%d", i );
 				sprintf( limit, "limit%d", i );
@@ -7852,9 +6904,7 @@ void edit_104_points(webs_t wp, unsigned char type)
 				sprintf( devport, "type%d", i );
 #ifdef HAVE_FF6251100081521B
 				char	*pt_devname	= websGetVar( wp, devname, "" );
-				char *pt_sysid = websGetVar(wp, sysid, "");
-#elif HAVE_FF5620211129SI74
-				char *pt_modaddr = websGetVar(wp, modaddr, "");
+				char	*pt_sysid	= websGetVar( wp, sysid, "" );
 #elif HAVE_FF62536000162198_2
 				char	*pt_gwSn	= websGetVar( wp, gwSn, "" );
 				char	*pt_limit	= websGetVar( wp, limit, "" );
@@ -7902,10 +6952,7 @@ void edit_104_points(webs_t wp, unsigned char type)
 			strcat(wleases, pt_devname);
 			strcat(wleases, ",");
 			strcat(wleases, pt_sysid);
-				strcat(wleases, ",");
-#elif HAVE_FF5620211129SI74
-				strcat(wleases, pt_modaddr);
-				strcat(wleases, ",");
+			strcat(wleases, ",");
 #elif HAVE_FF62536000162198_2
 				strcat( wleases, pt_gwSn );
 				strcat( wleases, "," );
@@ -7939,48 +6986,24 @@ void edit_104_points(webs_t wp, unsigned char type)
 			lastcnt++;
 			strcat(cmdtmp1, wleases);
 			memset(wleases, 0, (140 * wleasenum) + 1+DATA_ID_LEN);
-#endif
 			}
-			else
-			{
+			else {
 				strcat(cmdtmp1, word);
 				strcat(cmdtmp1, " ");
 				lastcnt++;
 			}
 		}
-
-		while (cmd_cnt < wleasenum)
-		{
-			cmd_cnt++;
-			if ((cmd_cnt > down) && (cmd_cnt <= up))
-			{
-				save_data_points_elm(wp, wleases,  cmdtmp1,  cmd_cnt,  wleasenum, &lastcnt,  type, NULL);
-				//          save_plc_param(wp, wleases, cmdtmp1, cmd_cnt, wleasenum, &lastcnt, type, NULL);
-			}
-			else
-			{
-
-				strcat(cmdtmp1, ",,,,,,,,, ");
-
-				// APP_TRACE("[%s](%d)cmdtmp1:%s", __func__, __LINE__, cmdtmp1);
-				lastcnt++;
-			}
-		}
-
-		APP_TRACE("[%s](%d)nvram set %s", __func__, __LINE__, name);
-
+		
 		data_set(name, cmdtmp1);
-		// set_plc_data(name, page_idx, wleases, lastcnt);
-		char lastcount[20] = "";
+		//set_plc_data(name, page_idx, wleases, lastcnt);
+		char lastcount[20]="";
 		sprintf(lastcount, "%d", lastcnt);
-		nvram_set(count, lastcount);
-		int totalpage = lastcnt / MAXNUM + (lastcnt % MAXNUM == 0 ? 0 : 1);
-		if (lastcnt == 0)
-			totalpage = 1;
-		if (page_idx + 1 > totalpage)
-		{
-			unsigned char page[32] = "";
-			sprintf(page, "%d", page_idx - 1);
+		nvram_set(count,lastcount);
+		int totalpage = lastcnt/MAXNUM+(lastcnt%MAXNUM==0?0:1);
+		if(lastcnt==0) totalpage = 1;
+		if(page_idx+1>totalpage) {
+			unsigned char page[32]="";
+			sprintf(page, "%d", page_idx-1);
 			nvram_set("page_idx_ptstab", page);
 		}
 	}
@@ -8002,41 +7025,26 @@ void add_points(webs_t wp)
         char *next, *wordlist;
         int count = 0;
 
-	char name[64] = "";
-	char num[64] = "";
-	char temp[1024*64]="";
+        char name[64]="";
+        char num[64]="";
 
-	sprintf(num, "iec104pointscnt%s", nvram_safe_get("datasvrchn"));
-	sprintf(name, "iec104points%s", nvram_safe_get("datasvrchn"));
+  	sprintf(num,"iec104pointscnt%s",nvram_safe_get("datasvrchn"));
+	sprintf(name,"iec104points%s",nvram_safe_get("datasvrchn"));
 
+        int realcount = atoi(nvram_safe_get(num));
 
-	int realcount = atoi(nvram_safe_get(num));
+        if (realcount == 0) {
+                wordlist = nvram_safe_get(name);
+                foreach(word, wordlist, next) {
+                        count++;
+                }
+                realcount = count;
+        }
+        realcount++;
+        char var[32]="";
 
-	if (realcount == 0)
-	{
-		wordlist = nvram_safe_get(name);
-		foreach (word, wordlist, next)
-		{
-			count++;
-		}
-		realcount = count;
-	}
-	realcount++;
-	char var[32] = "";
-
-	sprintf(temp,"%s",nvram_safe_get(name));
-	
-	strcat(temp," ");
-#ifdef HAVE_FF5620211129SI74
-	strcat(temp,",");
-#endif
-	strcat(temp,",");
-	strcat(temp,",");
-	strcat(temp,"1");
-	nvram_set(name,temp);
-
-	sprintf(var, "%d", realcount);
-	nvram_set(num, var);
+        sprintf(var, "%d", realcount);
+        nvram_set(num, var);
 
         nvram_commit();
         return;
@@ -8676,36 +7684,9 @@ void del_last_chn_num()
 		nvram_set("chnlist", newbuf);
 		smtgw_chncnt_sub();
 	}
+	
 }
 
-#ifdef HAVE_FF3620220217P3WK
-void add_group(webs_t wp)
-{
-	APP_TRACE("add_group ...");
-	int pagecnt = atoi(nvram_safe_get("pointgroupcnt"));
-	pagecnt++;
-	// if(pagecnt>3) pagecnt = 3;
-	char page[64] = "";
-	sprintf(page, "%d", pagecnt);
-	nvram_set("pointgroupcnt", page);
-	nvram_commit();
-}
-
-void del_group(webs_t wp)
-{
-	int chn = atoi(nvram_safe_get("groupchn"));
-	int pagecnt = atoi(nvram_safe_get("pointgroupcnt"));
-	pagecnt--;
-	if (pagecnt < 1)
-		pagecnt = 1;
-	char page[64] = "";
-	sprintf(page, "%d", pagecnt);
-	nvram_set("pointgroupcnt", page);
-
-	nvram_set("groupchn", "1");
-	nvram_commit();
-}
-#endif
 void add_int(webs_t wp)
 {
 	DBGDUMP(LOG_LEVEL_NORMAL, LOG_LEVEL_NORMAL,"add_int ...");
@@ -8888,12 +7869,7 @@ void save_numcmp(webs_t wp)
 	nvram_set("dataid", dataidval);
 	DBGDUMP(LOG_LEVEL_NORMAL, LOG_LEVEL_NORMAL,"dataid:%s", dataidval);
 	char *pt_type = websGetVar(wp, "operation_type", "");
-#ifdef HAVE_FF6620231109EUWD
-	char *pt_devname = websGetVar(wp, "devname_val", "");
-	char devnameval[DATA_ID_LEN] = "";
-	nvram_set("devname", pt_devname);
-	APP_TRACE("[%s](%d)devname:%s", __func__, __LINE__, pt_devname);
-#endif
+
 	char operation[10]="";
 	strcpy(operation, pt_type);
 	char name[64]="";
@@ -8951,28 +7927,17 @@ void save_numcmp(webs_t wp)
 			DBGDUMP(LOG_LEVEL_NORMAL, LOG_LEVEL_NORMAL,"threshold:%s", lower_limit);
 			DBGDUMP(LOG_LEVEL_NORMAL, LOG_LEVEL_NORMAL,"fixed_value:%s", upper_scale);
 		}
-#endif	
-#ifdef HAVE_FF6620231109EUWD
-		char devname[DATA_ID_LEN] = "";
-		strcpy(devname, strsep(&port, ","));
-#endif	
+#endif		
 		strcpy(dataname, strsep(&port, ","));
-#ifdef HAVE_FF6620231109EUWD
-		if (nvram_match("dataid", dataname) && nvram_match("devname", devname))
-#else
 		if (nvram_match("dataid", dataname))
-#endif
 		{
-
-			char datatype[64] = "";
-			char rpplc[10] = "";
+			
+			char datatype[64]="";
+			char rpplc[10]="";
 
 			strcpy(datatype, strsep(&port, ","));
 			strcpy(rpplc, strsep(&port, ","));
-#ifdef HAVE_FF6620231109EUWD
-			strcat(cmdtmp1, devname);
-			strcat(cmdtmp1, ",");
-#endif
+
 			strcat(cmdtmp1, dataname);
 			strcat(cmdtmp1, ",");
 			strcat(cmdtmp1, datatype);
@@ -9048,15 +8013,12 @@ void edit_ncpcmd(webs_t wp, unsigned char type)
 
 				char tmp[128]="";
 				strcpy(tmp, word);
-				char tmp1[256] = "";
-				char tmp2[24] = "";
-				char tmp3[24] = "";
-				char tmp4[24] = "";
-				char tmp5[24] = "";
+				char tmp1[24]="";
+				char tmp2[24]="";
+				char tmp3[24]="";
+				char tmp4[24]="";
+				char tmp5[24]="";
 				char *port = tmp;
-#ifdef HAVE_FF6620231109EUWD
-				strsep(&port, ",");
-#endif
 				strsep(&port, ",");
 				strsep(&port, ",");
 				strsep(&port, ",");
@@ -9075,22 +8037,17 @@ void edit_ncpcmd(webs_t wp, unsigned char type)
 				
 				sprintf(dataname, "ncpid%d", i);
 				sprintf(datatype, "ncptp%d", i);
-				sprintf(rpplcval, "plcrp_enb%d", i);
-#ifdef HAVE_FF6620231109EUWD
-				char devname[DATA_ID_LEN] = "";
-				sprintf(devname, "ncpdevname%d", i);
-#endif
-				if (type == CMD_DEL)
-				{
+				sprintf(rpplcval, "plcrp_enb%d",i);
+				
+				if(type==CMD_DEL) {
+				
+					char index[32]="";
 
-					char index[32] = "";
-
-					sprintf(index, "idx_ncp_%d", i);
-
+					sprintf(index,"idx_ncp_%d", i);
+					
 					char *pt_idx = websGetVar(wp, index, "");
 					int id = atoi(pt_idx);
-					if (id == 1)
-					{
+					if(id == 1) {
 						continue;
 					}
 				}
@@ -9099,14 +8056,9 @@ void edit_ncpcmd(webs_t wp, unsigned char type)
 				char *pt_id = websGetVar(wp, dataname, "");
 				char *pt_tp = websGetVar(wp, datatype, "");
 				char *pt_rp = websGetVar(wp, rpplcval, "");
-#ifdef HAVE_FF6620231109EUWD
-				char *pt_devname = websGetVar(wp, devname, "");
-				strcat(wleases, pt_devname);
-				strcat(wleases, ",");
-#endif
-				// if(have_spaces(pt_id)) continue;
-				if (have_spaces(pt_id))
-				{
+				
+				//if(have_spaces(pt_id)) continue;
+				if(have_spaces(pt_id)) {
 					opc_ua_have_special_char(pt_id);
 				}
 				strcat(wleases, pt_id);
@@ -9143,12 +8095,9 @@ void edit_ncpcmd(webs_t wp, unsigned char type)
 					i = cmd_cnt-1;
 					char dataname[DATA_ID_LEN]="";
 					char datatype[DATA_ID_LEN]="";
-				char rpplcval[24] = "";
-#ifdef HAVE_FF6620231109EUWD
-				char devname[DATA_ID_LEN] = "";
-				sprintf(devname, "ncpdevname%d", i);
-#endif
-				sprintf(dataname, "ncpid%d", i);
+					char rpplcval[24]="";
+					
+					sprintf(dataname, "ncpid%d", i);
 					sprintf(datatype, "ncptp%d", i);
 					sprintf(rpplcval, "plcrp_enb%d",i);
 
@@ -9166,12 +8115,7 @@ void edit_ncpcmd(webs_t wp, unsigned char type)
 					
 					char *pt_id = websGetVar(wp, dataname, "");
 					char *pt_tp = websGetVar(wp, datatype, "");
-				char *pt_rp = websGetVar(wp, rpplcval, "");
-#ifdef HAVE_FF6620231109EUWD
-				char *pt_devname = websGetVar(wp, devname, "");
-				strcat(wleases, pt_devname);
-				strcat(wleases, ",");
-#endif
+					char *pt_rp = websGetVar(wp, rpplcval, "");
 					//if(have_spaces(pt_id)) continue;
 					if(have_spaces(pt_id)) {
 						opc_ua_have_special_char(pt_id);
@@ -9201,15 +8145,10 @@ void edit_ncpcmd(webs_t wp, unsigned char type)
 					strcat(cmdtmp1, wleases);
 					memset(wleases, 0, (140 * wleasenum) + 1+DATA_ID_LEN);
 				}
-			else
-			{
-#ifdef HAVE_FF6620231109EUWD
-				strcat(cmdtmp1, ",,,0,,,,,,, ");
-#else
-				strcat(cmdtmp1, ",,0,,,,,,, ");
-#endif
-				lastcnt++;
-			}
+				else {
+					strcat(cmdtmp1, ",,0,,,,,,, ");
+					lastcnt++;
+				}
 				
 		}
 		
@@ -9321,101 +8260,6 @@ void next_page_ncp(webs_t wp)
 	nvram_set("page_idx_ncp", page);
 }
 
-#ifdef HAVE_FF6620231109EUWD
-void second_pqmtc_front_page_datastat(webs_t wp)
-{
-	int page_idx = atoi(nvram_safe_get("second_pqmtc_page_idx_stat"));
-	page_idx--;
-	if (page_idx < 0)
-		page_idx = 0;
-
-	char page[32] = "";
-	sprintf(page, "%d", page_idx);
-	nvram_set("second_pqmtc_page_idx_stat", page);
-}
-
-void second_pqmtc_jmp_page_datastat(webs_t wp)
-{
-	char *jmp = websGetVar(wp, "jmp", NULL);
-	int jmp_pg = atoi(jmp) - 1;
-	char devtyp[32] = "";
-	char count[64] = "";
-	sprintf(count, "second_pqmtc_datacnt");
-	int maxcnt = atoi(nvram_safe_get(count));
-	int totalpage = maxcnt / MAXNUM + (maxcnt % MAXNUM == 0 ? 0 : 1);
-	if ((jmp_pg >= 0) && (jmp_pg < totalpage))
-	{
-		char page[32] = "";
-		sprintf(page, "%d", jmp_pg);
-		nvram_set("second_pqmtc_page_idx_stat", page);
-	}
-}
-
-void second_pqmtc_next_page_datastat(webs_t wp)
-{
-	int page_idx = atoi(nvram_safe_get("second_pqmtc_page_idx_stat"));
-	page_idx++;
-	char devtyp[32] = "";
-	char count[64] = "";
-
-	sprintf(count, "second_pqmtc_datacnt");
-
-	int maxcnt = atoi(nvram_safe_get(count));
-	int totalpage = maxcnt / MAXNUM + (maxcnt % MAXNUM == 0 ? 0 : 1);
-	if (page_idx >= totalpage - 1)
-		page_idx = totalpage - 1;
-	char page[32] = "";
-	sprintf(page, "%d", page_idx);
-	nvram_set("second_pqmtc_page_idx_stat", page);
-}
-
-void pqmtc_front_page_datastat(webs_t wp)
-{
-	int page_idx = atoi(nvram_safe_get("pqmtc_page_idx_stat"));
-	page_idx--;
-	if (page_idx < 0)
-		page_idx = 0;
-
-	char page[32] = "";
-	sprintf(page, "%d", page_idx);
-	nvram_set("pqmtc_page_idx_stat", page);
-}
-
-void pqmtc_jmp_page_datastat(webs_t wp)
-{
-	char *jmp = websGetVar(wp, "jmp", NULL);
-	int jmp_pg = atoi(jmp) - 1;
-	char devtyp[32] = "";
-	char count[64] = "";
-	sprintf(count, "pqmtc_datacnt");
-	int maxcnt = atoi(nvram_safe_get(count));
-	int totalpage = maxcnt / MAXNUM + (maxcnt % MAXNUM == 0 ? 0 : 1);
-	if ((jmp_pg >= 0) && (jmp_pg < totalpage))
-	{
-		char page[32] = "";
-		sprintf(page, "%d", jmp_pg);
-		nvram_set("pqmtc_page_idx_stat", page);
-	}
-}
-
-void pqmtc_next_page_datastat(webs_t wp)
-{
-	int page_idx = atoi(nvram_safe_get("pqmtc_page_idx_stat"));
-	page_idx++;
-	char devtyp[32] = "";
-	char count[64] = "";
-
-	sprintf(count, "pqmtc_datacnt");
-
-	int maxcnt = atoi(nvram_safe_get(count));
-	int totalpage = maxcnt / MAXNUM + (maxcnt % MAXNUM == 0 ? 0 : 1);
-	if (page_idx >= totalpage - 1)
-		page_idx = totalpage - 1;
-	char page[32] = "";
-	sprintf(page, "%d", page_idx);
-	nvram_set("pqmtc_page_idx_stat", page);
-}
-#endif
 #ifdef HAVE_DATA_PAGING
 
 void front_page_datastat(webs_t wp)

@@ -1,0 +1,8 @@
+#!/bin/sh
+grep -v $PPPD_PID /tmp/l2tp_connected > /tmp/l2tp_connected.tmp
+mv /tmp/l2tp_connected.tmp /tmp/l2tp_connected
+iptables -D INPUT -i $1 -j ACCEPT
+iptables -D FORWARD -i $1 -j ACCEPT
+iptables --table nat -D POSTROUTING --out-interface $1 --jump MASQUERADE
+iptables --table mangle -D PREROUTING  --destination $5/32 -j RETURN
+exit 0 

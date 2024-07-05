@@ -1,0 +1,20 @@
+#!/bin/sh
+if [ "$(nvram get l2tp_server_enable)" = "0" ]; then
+    if test -e "/tmp/xl2tpd/vpn_server"; then
+    /tmp/xl2tpd/vpn_server stop
+    rm -f /tmp/xl2tpd/vpn_server
+    fi
+fi
+
+if [ "$(nvram get l2tp_server_enable)" = "1" ]; then
+    if [ -z "$(nvram get l2tp_rip)" ]
+    then
+     echo "No Ip or DNS name have been entered"
+    if test -e "/tmp/xl2tpd/vpn_server"; then 
+    /tmp/xl2tpd/vpn_server stop
+    rm -f /tmp/xl2tpd/vpn_server
+    fi
+    else    
+    /etc/config/xl2tpd_server.sh &
+    fi
+fi

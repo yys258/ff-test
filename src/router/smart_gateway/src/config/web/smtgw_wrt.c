@@ -231,7 +231,7 @@ void  ej_nvram_else_match_svrchn(webs_t wp, int argc, char_t ** argv)
 
         return;
 }
-#if defined(HAVE_FF3720200314Q0LX_WX)||defined(HAVE_FF2820220530I7RW)
+#ifdef HAVE_FF3720200314Q0LX_WX
 void ej_show_http_token(webs_t wp)
 {
     char http_token[48]="";
@@ -317,11 +317,6 @@ void get_plc_type_str(char *devtyp, char *plcstr)
 		{PLC_BACNET, "BACNET"},
 		{PLC_ROCKWELL_MIRCOLOGIX, "PLC_ROCKWELL_MIRCOLOGIX"},
 		{PLC_PROFINET, "PROFINET"},
-#ifdef HAVE_FF6620231109EUWD
-		{PLC_PQMTC, "电能质量监测终端通讯"},
-#elif HAVE_FF052023111658JO
-		{PLC_SNMP, "SNMP"},
-#endif
 	};
 
 	int plc_cnt = sizeof(plc)/sizeof(plc[0]);
@@ -984,8 +979,6 @@ void show_change_checkbox(webs_t wp)
 	 websWrite(wp,"<th>SMS</th>");
 #elif HAVE_FF77300000086E5A_RELAY
 	websWrite(wp,"<th>Offset</th>");
-#elif HAVE_TURKISH
-	//websWrite(wp,"<th>interval(s)</th>");
 #elif HAVE_FF5320220810A8M9
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.threshold)</script></th>");
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.threshold_condition)</script></th>");
@@ -1011,9 +1004,6 @@ void show_change_checkbox(webs_t wp)
 	if(check_if_show_mqtt_pubtopic()) {
 		websWrite(wp,"<th>Topic</th>");
 	}
-#ifdef HAVE_IOT_PLATFORM_ACCESS_PROTOCOL
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.portid)</script>2</th>");
-#endif
 #endif
 }
 
@@ -1135,15 +1125,8 @@ void show_subdev_table_head(webs_t wp)
 #endif
 
 #ifndef HAVE_FF2620220721BP5V
-#ifdef HAVE_FF62532000562275_JETLINK
-	if(nvram_match_int("trnspro1",TRNS_PROTO_JETLINKS))
 	{
-		websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.sub_productId)</script></th>");
-	}
-	else
-#endif
-	{
-		websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.sub_device_productID)</script></th>");
+		websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.aliyun_sub_prokey)</script></th>");
 	}
 #endif
 
@@ -1153,24 +1136,10 @@ void show_subdev_table_head(webs_t wp)
 #elif HAVE_FF2620220721BP5V
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.productid2)</script></th>");
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.deviceid2)</script></th>");
-#elif HAVE_FF8620230726NQ6Q
-	websWrite(wp,"<th>Device Name</th>");
-	websWrite(wp,"<th>Device ID</th>");
-/*#elif HAVE_IOT_PLATFORM_ACCESS_PROTOCOL
-	websWrite(wp,"<th>Dev Type</th>");
-	websWrite(wp,"<th>Dev Imei</th>");
-	websWrite(wp,"<th>Dev Name</th>");*/
 #else
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.aliyun_sub_name)</script></th>");
-#ifdef HAVE_FF62532000562275_JETLINK
-	if(nvram_match_int("trnspro1",TRNS_PROTO_JETLINKS))
 	{
-		websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.sub_deviceId)</script></th>");
-	}
-	else
-#endif
-	{
-		websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.sub_device_secret)</script></th>");
+		websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.aliyun_sub_key)</script></th>");
 	}
 #endif
 	websWrite(wp, "</tr>");
@@ -1236,12 +1205,16 @@ int get_table_head_colspan_num()
 =======
  || defined(HAVE_FF6253300011388E)||defined(HAVE_FG100_FF78500000043BF6) \
  || defined(HAVE_FF1620210517M635)||defined(HAVE_FF625310012896D7_LIKONG)||defined(HAVE_FF62533000172974)||defined(HAVE_FF62535000239393_FG100)||defined(HAVE_FF3820230308VGNK) \
+<<<<<<< HEAD
  || defined(HAVE_FF2620220721BP5V)||defined(HAVE_FF7120200623S31L)||defined(HAVE_FF625310004168A1_AKS) || defined(HAVE_FF59202101221IBC) || defined(HAVE_FF682023101371UN)
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
+=======
+ || defined(HAVE_FF2620220721BP5V)||defined(HAVE_FF7120200623S31L)||defined(HAVE_FF625310004168A1_AKS) 
+>>>>>>> 2181547... Add smart gateway mqtt config save
  	colspan++;
 #elif defined(HAVE_FF722022052403YI)||defined(HAVE_FF04202002146LS0)
 	colspan+=2;
- #elif defined(HAVE_FF6251100081521B)||defined(HAVE_FF62536000162198_2)||defined(HAVE_FF62544000694C6D)||defined(HAVE_FF3620220217P3WK)||defined(HAVE_FF0120230811IDRX)
+ #elif defined(HAVE_FF6251100081521B)||defined(HAVE_FF62536000162198_2)||defined(HAVE_FF62544000694C6D)
  	colspan+=3;
  #elif defined(HAVE_FF62543000115AD4)
  	colspan--;
@@ -1251,9 +1224,6 @@ int get_table_head_colspan_num()
 	if(check_if_show_mqtt_pubtopic()) {
 		colspan++;
 	}
-#ifdef HAVE_IOT_PLATFORM_ACCESS_PROTOCOL
-	colspan++;
-#endif
 #endif
 
 	return colspan;
@@ -1357,26 +1327,12 @@ void show_table_head(webs_t wp)
 #ifndef HAVE_FF62543000115AD4
 #ifdef HAVE_MQTT_DAZK
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.portattribute)</script></th>");
-#elif defined(HAVE_FF682023101371UN) || defined(HAVE_FF682023101371UN_FG100)
-	websWrite(wp,"<th>Name</th>");
 #elif HAVE_FF2620220721BP5V
 	websWrite(wp,"<th rowspan=2><script type=\"text/javascript\">Capture(smtgw.portid)</script></th>");
 #else
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.portid)</script></th>");
 #endif
-#ifdef HAVE_FF0120230811IDRX
-	websWrite(wp,"<th>type</script></th>");
-	websWrite(wp,"<th>dev</script></th>");
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.back_dev)</script></th>");
-#endif
-#ifdef HAVE_FF3620220217P3WK
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.topic_bind)</script></th>");
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.change_type)</script></th>");
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.change_value)</script></th>");
-#endif
-#if defined(HAVE_FF59202101221IBC) || defined(HAVE_FF682023101371UN) || defined(HAVE_FF682023101371UN_FG100)
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.unit)</script></th>");
-#endif
+
 #ifdef HAVE_FF7120200623S31L
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.point)</script></th>");
 #endif
@@ -1650,12 +1606,12 @@ void show_suvdev_table(webs_t wp, int idx)
 	char chn[4] = "";
 	strcpy(chn,nvram_safe_get("chn"));
 
-#ifdef HAVE_FF2620220721BP5V
-	sprintf(subdev_cmd, "hainay_subdev_list%s", chn);
-	sprintf(subdev_cmd_count, "hainay_subdev_cnt%s", chn);
-#else
+#ifndef HAVE_FF2620220721BP5V
 	sprintf(subdev_cmd, "aliyun_subdev_list%s", chn);
 	sprintf(subdev_cmd_count, "aliyun_subdev_cnt%s", chn);
+#else
+	sprintf(subdev_cmd, "hainay_subdev_list%s", chn);
+	sprintf(subdev_cmd_count, "hainay_subdev_cnt%s", chn);
 #endif
 	strcpy(cmdlist,nvram_safe_get(subdev_cmd));
 	int realcount = atoi(nvram_safe_get(subdev_cmd_count));
@@ -1675,13 +1631,13 @@ void show_suvdev_table(webs_t wp, int idx)
 		char devaddr[32]="";
 #endif
 
-#ifdef HAVE_FF2620220721BP5V
-		char product_id[128]="";
-		char device_id[128]="";
-#else
+#ifndef HAVE_FF2620220721BP5V
 		char aliyun_sub_prokey[128]="";
 		char aliyun_sub_pre[128]="";
 		char aliyun_sub_key[128]="";
+#else
+		char product_id[128]="";
+		char device_id[128]="";
 #endif
 		char *port = word;
 		cmd_cnt++;
@@ -1700,13 +1656,13 @@ void show_suvdev_table(webs_t wp, int idx)
 		strcpy(devaddr, strsep(&port, ","));
 #endif
 
-#ifdef HAVE_FF2620220721BP5V
-		strcpy(product_id, strsep(&port, ","));
-		strcpy(device_id, strsep(&port, ","));
-#else
+#ifndef HAVE_FF2620220721BP5V
 		strcpy(aliyun_sub_prokey, strsep(&port, ","));
 		strcpy(aliyun_sub_pre, strsep(&port, ","));
 		strcpy(aliyun_sub_key, strsep(&port, ","));
+#else
+		strcpy(product_id, strsep(&port, ","));
+		strcpy(device_id, strsep(&port, ","));
 #endif
 	    show_index_by_string(wp, count, "subdev");
 #ifdef HAVE_FF1620210517M635
@@ -1719,17 +1675,13 @@ void show_suvdev_table(webs_t wp, int idx)
 		websWrite(wp,"<td><input name=\"devaddr%d%d\" value=\"%s\" size=\"8\" maxlength=\"32\"	/></td>",idx, count, devaddr);
 #endif
 
-#ifdef HAVE_FF2620220721BP5V
-		websWrite(wp,"<td><input name=\"product_id%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, count, product_id);
-        websWrite(wp,"<td><input name=\"device_id%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, count, device_id);
-#elif HAVE_FF8620230726NQ6Q
-		websWrite(wp,"<td><input name=\"aliyun_sub_prokey%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, count, aliyun_sub_prokey);
-        websWrite(wp,"<td><input name=\"aliyun_sub_pre%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, count, aliyun_sub_pre);
-#else
+#ifndef HAVE_FF2620220721BP5V
 		websWrite(wp,"<td><input name=\"aliyun_sub_prokey%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, count, aliyun_sub_prokey);
         websWrite(wp,"<td><input name=\"aliyun_sub_pre%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, count, aliyun_sub_pre);
 		websWrite(wp,"<td><input name=\"aliyun_sub_key%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, count, aliyun_sub_key);
-
+#else
+		websWrite(wp,"<td><input name=\"product_id%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, count, product_id);
+        websWrite(wp,"<td><input name=\"device_id%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, count, device_id);
 #endif
 			count++;	
 	}
@@ -1752,16 +1704,13 @@ void show_suvdev_table(webs_t wp, int idx)
 		websWrite(wp,"<td><input name=\"devaddr%d%d\" value=\"%s\" size=\"8\" maxlength=\"32\"	/></td>",idx, i, "");
 #endif
 
-#ifdef HAVE_FF2620220721BP5V
-		websWrite(wp,"<td><input name=\"product_id%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\" /></td>",idx, i, "");
-		websWrite(wp,"<td><input name=\"device_id%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, i, "");
-#elif HAVE_FF8620230726NQ6Q
-		websWrite(wp,"<td><input name=\"aliyun_sub_prokey%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\" /></td>",idx, i, "");
-		websWrite(wp,"<td><input name=\"aliyun_sub_pre%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, i, "");
-#else
+#ifndef HAVE_FF2620220721BP5V
 		websWrite(wp,"<td><input name=\"aliyun_sub_prokey%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\" /></td>",idx, i, "");
 		websWrite(wp,"<td><input name=\"aliyun_sub_pre%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, i, "");
 		websWrite(wp,"<td><input name=\"aliyun_sub_key%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, i, "");
+#else
+		websWrite(wp,"<td><input name=\"product_id%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\" /></td>",idx, i, "");
+		websWrite(wp,"<td><input name=\"device_id%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, i, "");
 #endif
 	}
 
@@ -1774,99 +1723,10 @@ void ej_show_suvdev_table(webs_t wp, int argc, char_t ** argv)
 
 #endif
 
-#ifdef HAVE_FF62536000187BD4
-void show_serviceid_cfg_table_head(webs_t wp)
-{
-
-	char *colspan = "4";
-	websWrite(wp, "<tr><th colspan=\"%s\"><script type=\"text/javascript\">Capture(smtgw.service_id_cfg)</script></th></tr>", colspan);
-	websWrite(wp, "<tr>");
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.sn)</script></th>");
-
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.serviceid)</script></th>");
-
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.devaddr)</script></th>");
-
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.dataID)</script></th>");
-	websWrite(wp, "</tr>");
-}
-
-void show_serviceid_cfg_table(webs_t wp, int idx)
-{
-	unsigned char devtype[32]="";
-	sprintf(devtype, "devtyp%s", nvram_safe_get("chn"));
-	unsigned char chn_en[24]="";
-	sprintf(chn_en, "chn_en%s", nvram_safe_get("chn"));
-	APP_TRACE("[%s](%d)devtype:%s", __func__, __LINE__, nvram_safe_get(devtype));
-	int i,count = 0;
-	char word[256]="";
-	char *next, *wordlist;
-	char subdev_cmd[32]="";
-	char subdev_cmd_count[32]="";
-	char cmdlist[MAXLEN] = "";
-	char chn[4] = "";
-	strcpy(chn,nvram_safe_get("chn"));
-
-	sprintf(subdev_cmd, "huaweiyun_serviceid_cfg_list%s", chn);
-	sprintf(subdev_cmd_count, "huaweiyun_serviceid_cfg_cnt%s", chn);
-
-	strcpy(cmdlist,nvram_safe_get(subdev_cmd));
-	int realcount = atoi(nvram_safe_get(subdev_cmd_count));
-	wordlist = cmdlist;
-
-	show_serviceid_cfg_table_head(wp);
-	int cmd_cnt = 0;
-	foreach(word, wordlist, next)
-	{
-		char service_id[64]="";
-		char devaddr[32]="";
-		char data_id[32]="";
-		char *port = word;
-		cmd_cnt++;
-		if(!isdisplay(cmd_cnt, realcount))
-		{
-			count++;
-			continue;
-		}
-		strcpy(service_id, strsep(&port, ","));
-		strcpy(devaddr, strsep(&port, ","));
-		strcpy(data_id, strsep(&port, ","));
-
-	    show_index_by_string(wp, count, "serviceid");
-
-		websWrite(wp,"<td><input name=\"service_id%d%d\" value=\"%s\" size=\"8\" maxlength=\"64\"	/></td>",idx, count, service_id);
-
-		websWrite(wp,"<td><input name=\"devaddr%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, count, devaddr);
-        websWrite(wp,"<td><input name=\"data_id%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, count, data_id);
-			count++;	
-	}
-	
-	for (i = count; i < realcount; i++)
-	{
-		cmd_cnt++;
-		if(!isdisplay(cmd_cnt, realcount)) 
-		{
-			continue;
-		}
-		show_index_by_string(wp, i, "serviceid");
-		websWrite(wp,"<td><input name=\"service_id%d%d\" value=\"%s\" size=\"8\" maxlength=\"64\"	/></td>",idx, i, "");
-		websWrite(wp,"<td><input name=\"devaddr%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, i, "");
-        websWrite(wp,"<td><input name=\"data_id%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, i, "");
-	}
-
-}
-
-void ej_show_serviceid_cfg_table(webs_t wp, int argc, char_t ** argv)
-{
-    show_serviceid_cfg_table(wp, atoi(nvram_safe_get("chn")));
-}
-
-#endif
-
 #ifdef HAVE_FF9120200214W6ER
 void show_dev_para_table_head(webs_t wp)
 {
-	char *colspan = "7";
+	char *colspan = "6";
 	websWrite(wp, "<tr><th colspan=\"%s\"><script type=\"text/javascript\">Capture(smtgw.dev_para)</script></th></tr>", colspan);
 	websWrite(wp, "<tr>");
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.sn)</script></th>");
@@ -1876,7 +1736,6 @@ void show_dev_para_table_head(webs_t wp)
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.seq)</script></th>");
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.gid)</script></th>");
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.eid)</script></th>");
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.ismanualenter)</script></th>");
 	websWrite(wp, "</tr>");
 }
 
@@ -1912,7 +1771,6 @@ void show_dev_para_table(webs_t wp, int idx)
 		char dev_seq[128]="";
 		char dev_gid[128]="";
 		char dev_eid[128]="";
-		char dev_ismanualenter[128]="";
 		char *port = word;
 		cmd_cnt++;
 		if(!isdisplay(cmd_cnt, realcount))
@@ -1927,7 +1785,6 @@ void show_dev_para_table(webs_t wp, int idx)
 		strcpy(dev_seq, strsep(&port, ","));
 		strcpy(dev_gid, strsep(&port, ","));
 		strcpy(dev_eid, strsep(&port, ","));
-		strcpy(dev_ismanualenter, strsep(&port, ","));
 
 	    show_index_by_string(wp, count, "devpara");
 		websWrite(wp,"<td><input name=\"devaddr%d%d\" value=\"%s\" size=\"5\" maxlength=\"24\"	/></td>",idx, count, devaddr);
@@ -1935,7 +1792,6 @@ void show_dev_para_table(webs_t wp, int idx)
         websWrite(wp,"<td><input name=\"dev_seq%d%d\" value=\"%s\" size=\"8\" maxlength=\"32\"	/></td>",idx, count, dev_seq);
 		websWrite(wp,"<td><input name=\"dev_gid%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, count, dev_gid);
 		websWrite(wp,"<td><input name=\"dev_eid%d%d\" value=\"%s\" size=\"18\" maxlength=\"128\"	/></td>",idx, count, dev_eid);
-		websWrite(wp,"<td><input name=\"dev_ismanualenter%d%d\" value=\"%s\" size=\"5\" maxlength=\"24\"	/></td>",idx, count, dev_ismanualenter);
 			count++;	
 	}
 	
@@ -1952,7 +1808,6 @@ void show_dev_para_table(webs_t wp, int idx)
 		websWrite(wp,"<td><input name=\"dev_seq%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, i, "");
 		websWrite(wp,"<td><input name=\"dev_gid%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\"	/></td>",idx, i, "");
 		websWrite(wp,"<td><input name=\"dev_eid%d%d\" value=\"%s\" size=\"12\" maxlength=\"128\" /></td>",idx, i, "");
-		websWrite(wp,"<td><input name=\"dev_ismanualenter%d%d\" value=\"%s\" size=\"8\" maxlength=\"32\"	/></td>",idx, i, "");
 	}
 
 }
@@ -1960,49 +1815,6 @@ void show_dev_para_table(webs_t wp, int idx)
 void ej_show_dev_para_table(webs_t wp, int argc, char_t ** argv)
 {
     show_dev_para_table(wp, atoi(nvram_safe_get("chn")));
-}
-#endif
-#ifdef HAVE_FF0120230811IDRX
-char *typ_list[] = {"ai","ao","di","do"};
-char *dev_list[] = {"bms","pcs","clu","cell","meter","air","env","transf","手动填写"};
-void show_type_item(webs_t wp,int idx,int count,mdbs_param_t *m)
-{
-	websWrite(wp, "<td><select name=");
-	websWrite(wp, "\"type%d%d\">\n", idx,count);
-	websWrite(wp, "<script type=\"text/javascript\">\n");
-	websWrite(wp, "//<![CDATA[\n");
-	for (int i = 0; i < 4; i++)
-	{
-		websWrite(wp, "document.write(\"<option value=\\\"%s\\\"", typ_list[i]);
-		if (!strcmp(typ_list[i], m->type))
-		{
-			websWrite(wp, " selected=\\\"selected\\\"");
-		}
-		websWrite(wp, ">\" + \"%s\" + \"</option>\");\n", typ_list[i]);
-	}
-
-	websWrite(wp, " //]]>\n</script>\n");
-	websWrite(wp, "</select>\n");
-	websWrite(wp, "</td>");
-}
-void show_dev_item(webs_t wp,int idx,int count,mdbs_param_t *m)
-{
-	websWrite(wp, "<td><select name=");
-	websWrite(wp, "\"dev%d%d\">\n", idx,count);
-	websWrite(wp, "<script type=\"text/javascript\">\n");
-	websWrite(wp, "//<![CDATA[\n");
-	for (int i = 0; i < 9; i++)
-	{
-		websWrite(wp, "document.write(\"<option value=\\\"%s\\\"", (i==8)?"manual":dev_list[i]);
-		if (!strcmp(dev_list[i], m->dev) || (i == 8 && !strcmp("manual", m->dev)))
-		{
-			websWrite(wp, " selected=\\\"selected\\\"");
-		}
-		websWrite(wp, ">\" + \"%s\" + \"</option>\");\n", dev_list[i]);
-	}
-	websWrite(wp, " //]]>\n</script>\n");
-	websWrite(wp, "</select>\n");
-	websWrite(wp, "</td>");
 }
 #endif
 #ifdef HAVE_FF6251100140476E
@@ -2108,14 +1920,7 @@ void show_mdbs_elm(webs_t wp, int idx, int count, mdbs_param_t *m, char **port)
 	char portid_tmp[DATA_ID_LEN]="";
 	opc_ua_have_special_char_back(m->portid, portid_tmp);
 	websWrite(wp,"<td><input name=\"portid%d%d\" value=\"%s\" size=\"8\" maxlength=\"%d\"  onmouseover=\"this.title=this.value\" /></td>",idx, count, portid_tmp, DATA_ID_LEN);
-#ifdef HAVE_FF0120230811IDRX
-	show_type_item(wp,idx,count,m);
-	show_dev_item(wp,idx,count,m);
-	websWrite(wp,"<td><input name=\"back_dev%d%d\" value=\"%s\" size=\"6\" maxlength=\"32\" /></td>",idx,count, m->back_dev);
-#endif
-#if defined(HAVE_FF59202101221IBC) || defined(HAVE_FF682023101371UN) || defined(HAVE_FF682023101371UN_FG100)
-	websWrite(wp,"<td><input name=\"unit%d%d\" value=\"%s\" size=\"2\" maxlength=\"10\" /></td>",idx,count, m->unit);
-#endif
+
 #ifdef HAVE_FF04202002146LS0
 	websWrite(wp,"<td><input name=\"dataname%d%d\" value=\"%s\" size=\"6\" maxlength=\"32\" /></td>",idx,count, m->dataname);
 	websWrite(wp,"<td><input name=\"dataunit%d%d\" value=\"%s\" size=\"2\" maxlength=\"10\" /></td>",idx,count, m->dataunit);
@@ -2144,11 +1949,6 @@ void show_mdbs_elm(webs_t wp, int idx, int count, mdbs_param_t *m, char **port)
 	websWrite(wp,
 		  "<td><script type=\"text/javascript\">\n//<![CDATA[\n document.write(\"<input class=\\\"button\\\" type=\\\"button\\\" value=\\\"\" + smtgw.iecpoints + \"\\\" onclick=\\\"window.location.href='/mdbus_iecpoints.asp?index=%s'\\\" />\");\n//]]>\n</script></td>\n",
 		  m->portid);
-#endif
-#ifdef HAVE_FF3620220217P3WK
-	show_bind_topic(0, wp,count,m->bind_topic,idx);
-	show_change_type(0,wp,count,m->change_type,idx);
-	websWrite(wp,"<td><input name=\"change_value%d%d\" value=\"%s\" size=\"4\" maxlength=\"24\"  onblur=\"smtgw_is_number(this,'')\" /></td>",idx,count, m->change_value);
 #endif
 #ifdef HAVE_FF9020230208426O
 	websWrite(wp,"<td><input name=\"threshold%d%d\" value=\"%s\" size=\"4\" maxlength=\"24\"  onblur=\"smtgw_is_number(this,'')\" /></td>",idx,count, m->threshold);
@@ -2216,7 +2016,7 @@ void show_cmd_list(webs_t wp, int idx)
 	int cmd_cnt = 0;
 
 	mdbs_param_t m;
-	char *p;
+	
 	foreach(word, wordlist, next) {
 		char *port = word;
 		cmd_cnt++;
@@ -2224,17 +2024,17 @@ void show_cmd_list(webs_t wp, int idx)
 			count++;
 			continue;
 		}
-	
+		
 #ifdef HAVE_FF2620220721BP5V
 		port[strlen(port)-1]='\0';
 #endif
 		int delimitercnt = get_delimiter_cnt(word, ',');
 		memset(&m, 0, sizeof(mdbs_param_t));
 
-		if(delimitercnt>=5) {
+		if(delimitercnt>=6) {
 #ifdef HAVE_FF6251100081521B
-			if(p=strsep(&port, ",")) strcpy(m.devname,p);
-			if(p=strsep(&port, ",")) strcpy(m.sysid,p);
+			strcpy(m.devname, strsep(&port, ","));
+			strcpy(m.sysid, strsep(&port, ","));
 #elif HAVE_FF62536000162198_2
 			strcpy(m.gwSn, strsep(&port, ","));
 			strcpy(m.limit, strsep(&port, ","));
@@ -2255,22 +2055,8 @@ void show_cmd_list(webs_t wp, int idx)
 #ifdef HAVE_FF6253300011388E
 			strcpy(m.rdwr, strsep(&port, ","));
 #endif
-			if(p=strsep(&port, ",")) strcpy(m.datatype,p);
-			if(p=strsep(&port, ",")) strcpy(m.portid,p);
-			
-#ifdef HAVE_FF0120230811IDRX
-			strcpy(m.type, strsep(&port, ","));
-			strcpy(m.dev, strsep(&port, ","));
-			strcpy(m.back_dev, strsep(&port, ","));
-#endif
-#ifdef HAVE_FF3620220217P3WK
-			strcpy(m.bind_topic, strsep(&port, ","));
-			strcpy(m.change_type, strsep(&port, ","));
-			strcpy(m.change_value, strsep(&port, ","));
-#endif
-#if defined(HAVE_FF59202101221IBC) || defined(HAVE_FF682023101371UN) || defined(HAVE_FF682023101371UN_FG100)
-			strcpy(m.unit, strsep(&port, ","));
-#endif			
+			strcpy(m.datatype, strsep(&port, ","));
+			strcpy(m.portid, strsep(&port, ","));
 #ifdef HAVE_FF2620220721BP5V
 			char get_threshold_list_cmd[40]="";
 			sprintf(get_threshold_list_cmd,"threshold_mdbs_chn%d_%d_%s",atoi(nvram_safe_get("chn")),atoi(m.devaddr),m.portid);
@@ -2464,6 +2250,9 @@ void show_cmd_list_add_read_write(webs_t wp, int idx)
 #endif
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 2181547... Add smart gateway mqtt config save
 void ej_show_mdbs_cmd_list(webs_t wp, int argc, char_t ** argv)
 {
 #ifdef HAVE_FF91202111305171
@@ -2472,6 +2261,7 @@ void ej_show_mdbs_cmd_list(webs_t wp, int argc, char_t ** argv)
 	show_FF27202111292Y68_Modbus_list(wp, atoi(nvram_safe_get("chn")));
 #elif HAVE_FF62564000194A7B
 	FF62564000194A7B_Show_Modbus_list(wp, atoi(nvram_safe_get("chn")));
+<<<<<<< HEAD
 #else
 	show_cmd_list(wp, atoi(nvram_safe_get("chn")));
 #endif
@@ -2510,714 +2300,13 @@ int countDistinct(char *devid[], int length, char *distinct[]) {
 
     return distinctCount;
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
-}
-
-void get_point_devid(char **devid,int *devid_cnt,char *table)
-{
-	char word[256] = "";
-	char *next, *wordlist;
-	char devlist[1280] = "";
-	data_get(table, devlist, sizeof(devlist));
-	int count=0;
-	foreach (word, devlist, next)
-	{
-		char *port = word;
-		char devaddr[10] = "";
-		strcpy(devaddr, strsep(&port, ","));
-		if(strlen(devaddr) > 0)
-		{
-			// if(devid[count] == NULL)
-			// {
-				devid[count] = (char*)malloc(5*sizeof(char));
-				strcpy(devid[count],devaddr);
-				count++;
-			// }
-		}
-	}
-	*devid_cnt = count;
-
-}
-void show_associated_point(webs_t wp)
-{
-	websWrite(wp, "<select name=");
-	websWrite(wp, "\"associated_point%d\" \">\n", atoi(nvram_safe_get("groupchn")));
-	websWrite(wp, "<script type=\"text/javascript\">\n");
-	websWrite(wp, "//<![CDATA[\n");
-	char buf[38] = "";
-	char associated_point[10] = "";
-	sprintf(associated_point,"associated_point%d",atoi(nvram_safe_get("groupchn")));
-	sprintf(buf,"grouppoint_cnt%d",atoi(nvram_safe_get("groupchn")));
-	int cnt = atoi(nvram_safe_get(buf));
-	char associated_point_value[10] = "";
-	strcpy(associated_point_value,nvram_safe_get(associated_point));
-	s_select_option_t sl[128];
-	char tmp_val[10] = "";
-	char tmp_lab[10] = "";
-	char curval[10] = "";
-	for(int i = 0; i < cnt; i++)
-	{
-		sprintf(tmp_val,"%d",i+1);
-		sprintf(tmp_lab,"序号%d",i+1);
-		sl[i].option_val = (char*)malloc(10*sizeof(char));
-		sl[i].option_lab = (char*)malloc(30*sizeof(char));
-		sl[i].curval = (char*)malloc(10*sizeof(char));
-
-		strcpy(sl[i].option_val,tmp_val);
-		strcpy(sl[i].option_lab,tmp_lab);
-		strcpy(sl[i].curval,associated_point_value);
-	}
-
-	for(int k=0;k<cnt;k++) {
-		smtgw_show_select_option(wp, &sl[k]);
-	}
-
-	websWrite(wp, " //]]>\n</script>\n");
-	websWrite(wp, "</select>\n");
-
-	for(int ii = 0; ii < cnt; ii++)
-	{
-		if(sl[ii].option_val != NULL)
-			free(sl[ii].option_val);
-
-		if(sl[ii].option_lab != NULL)
-			free(sl[ii].option_lab);
-
-		if(sl[ii].curval != NULL)
-			free(sl[ii].curval);
-	}
-}
-
-void ej_show_associated_point(webs_t wp,int argc, char_t ** argv)
-{
-	show_associated_point(wp);
-}
-
-void get_point_dataid(char **dataid,int *dataid_cnt,char *table,char *cur_devid,int cmd_type)
-{
-	char word[256] = "";
-	char *next, *wordlist;
-	char devlist[1280] = "";
-	data_get(table, devlist, sizeof(devlist));
-	int count=0;
-	foreach (word, devlist, next)
-	{
-		char *port = word;
-		if(cmd_type == 1 || cmd_type == 4 ||cmd_type == 5 ||cmd_type == 9)
-		{
-			char portid[128] = "";
-			char tmp_devid[10] = "";
-			for(int i=0;i<7;i++)
-			{
-				if(i == 0)strcpy(tmp_devid, strsep(&port, ","));
-				if(i != 5 && i != 0)
-				{
-					strsep(&port, ",");
-				}else{
-					strcpy(portid, strsep(&port, ","));
-				}
-			}
-
-			if(strcmp(tmp_devid,cur_devid) != 0)continue;
-			if(strlen(portid)>0)
-			{
-				dataid[count] = (char*)malloc(128*sizeof(char));
-				strcpy(dataid[count],portid);
-				count++;
-			}
-		}else if(cmd_type == 2)
-		{
-			char portid[128] = "";
-			char tmp_devid[10] = "";
-			for(int i=0;i<6;i++)
-			{
-				if(i == 0)strcpy(tmp_devid, strsep(&port, ","));
-				if(i != 4 && i != 0)
-				{
-					strsep(&port, ",");
-				}else{
-					strcpy(portid, strsep(&port, ","));
-				}
-			}
-			if(strcmp(tmp_devid,cur_devid) != 0)continue;
-			if(strlen(portid)>0)
-			{
-				dataid[count] = (char*)malloc(128*sizeof(char));
-				strcpy(dataid[count],portid);
-				count++;
-			}
-		}else if(cmd_type == 8)
-		{
-			char portid[128] = "";
-			char tmp_devid[10] = "";
-			for(int i=0;i<8;i++)
-			{
-				if(i == 0)strcpy(tmp_devid, strsep(&port, ","));
-				if(i != 6 && i != 0)
-				{
-					strsep(&port, ",");
-				}else{
-					strcpy(portid, strsep(&port, ","));
-				}
-			}
-
-			if(strcmp(tmp_devid,cur_devid) != 0)continue;
-			if(strlen(portid)>0)
-			{
-				dataid[count] = (char*)malloc(128*sizeof(char));
-				strcpy(dataid[count],portid);
-				count++;
-			}
-		}
-	}
-	*dataid_cnt = count;
-}
-
-int group_get_table_string(char *cmd, unsigned int devtyp)
-{
-	int ret = 0;
-	if (devtyp == PLC_MITSUBSHI_MELSEC_ETHBIN || devtyp == PLC_MITSUBSHI_MELSEC_ETHASCII || devtyp == PLC_FX1S || devtyp == PLC_FX3U_3G || devtyp == PLC_MITSUBISHI_Q02 || devtyp == PLC_FX5U || devtyp == PLC_FX3U_ETH || devtyp == PLC_MITSUBISHI_Q02U || devtyp == PLC_MITSUBISHI_MELSEC4C_QL)
-	{
-		sprintf(cmd, "fx1s_cmd");
-		ret = 1;
-	}
-	else if (devtyp == PLC_MDBS_RTU || devtyp == PLC_MDBS_TCP || devtyp == PLC_MDBS_ASCII)
-	{
-		sprintf(cmd, "mdbscmd_list");
-		ret = 2;
-	}
-	else if (devtyp == PLC_DLT645_1997 || devtyp == PLC_DLT645_2007)
-	{
-		sprintf(cmd, "dlt645_cmd");
-		ret = 3;
-	}
-	else if (devtyp == PLC_LS_XGB_CNET || devtyp == PLC_LS_XGB_CNET_TCP)
-	{
-		sprintf(cmd, "ls_cmd");
-		ret = 4;
-	}
-	else if (devtyp == PLC_S7_200_PPI)
-	{
-		sprintf(cmd, "s7_200_cmd");
-		ret = 5;
-	}
-	else if (devtyp == PLC_OPC_UA)
-	{
-		sprintf(cmd, "opcua_cmd");
-		ret = 6;
-	}
-	else if (devtyp == PLC_M_BUS)
-	{
-		sprintf(cmd, "mbus_cmd");
-		ret = 7;
-	}
-	else if (devtyp == PLC_S7_300_MPI || devtyp == PLC_S7_300_TCP || devtyp == PLC_S7_SMT200 || devtyp == PLC_S7_SMT200_TCP || devtyp == PLC_S7_1200 || devtyp == PLC_PROFINET)
-	{
-		sprintf(cmd, "s7_300_cmd");
-		ret = 8;
-	}
-	else
-	{
-		sprintf(cmd, "tm200_cmd");
-		ret = 9;
-	}
-	return ret;
-}
-
-void show_data_id(webs_t wp, int count, char *dataid_value, char *devid_value,int idx,int chn)
-{
-	char tmp_chnid[20] = "";
-	sprintf(tmp_chnid,"chnid%d%d",idx,count);
-	char tmp_chnid_value[5] = "";
-	strcpy(tmp_chnid_value,nvram_safe_get(tmp_chnid));
-
-	char tmp_devid[20] = "";
-	sprintf(tmp_devid,"devid%d%d",idx,count);
-	char tmp_devid_value[20] = "";
-	strcpy(tmp_devid_value,nvram_safe_get(tmp_devid));
-	char cur_devid[20] = "";
-	if(strlen(tmp_devid_value) > 0)
-	{
-		strcpy(cur_devid,tmp_devid_value);
-		nvram_unset(tmp_devid);
-	}else{
-		strcpy(cur_devid,devid_value);
-	}
-
-	int tmp_chn = chn;
-	if(strlen(tmp_chnid_value) > 0)
-	{
-		tmp_chn = atoi(tmp_chnid_value);
-		nvram_unset(tmp_chnid);
-	}
-
-
-	char devtyp[30] = "";
-	char cmd[30];
-	sprintf(devtyp,"devtyp%d",tmp_chn);
-	unsigned int devty = atoi(nvram_safe_get(devtyp));
-	char *dataid[128];
-	int dataid_cnt = 0;
-
-	char table[64] = "";
-	char str[64] = "";
-	int cmd_type = group_get_table_string(str, devty);
-	sprintf(table, "%s%d", str,tmp_chn);
-	get_point_dataid(dataid,&dataid_cnt,table,cur_devid,cmd_type);
-
-	websWrite(wp, "<td><select name=");
-	websWrite(wp, "\"portid%d%d\" \">\n", idx,count);
-	websWrite(wp, "<script type=\"text/javascript\">\n");
-		
-	websWrite(wp, "//<![CDATA[\n");
-	
-	
-
-	s_select_option_t sl[128];
-	for(int i = 0; i < dataid_cnt; i++)
-	{
-		sl[i].option_val = (char*)malloc(128*sizeof(char));
-		sl[i].option_lab = (char*)malloc(128*sizeof(char));
-		sl[i].curval = (char*)malloc(128*sizeof(char));
-
-		strcpy(sl[i].option_val,dataid[i]);
-		strcpy(sl[i].option_lab,dataid[i]);
-		strcpy(sl[i].curval,dataid_value);
-	}
-
-	for(int k=0;k<dataid_cnt;k++) {
-		smtgw_show_select_option(wp, &sl[k]);
-	}
-
-
-	websWrite(wp, " //]]>\n</script>\n");
-	websWrite(wp, "</select>\n");
-	websWrite(wp, "</td>");
-
-_mem_free:
-	for(int ii = 0; ii < dataid_cnt;ii++)
-	{
-		if(sl[ii].option_val != NULL)
-			free(sl[ii].option_val);
-
-		if(sl[ii].option_lab != NULL)
-			free(sl[ii].option_lab);
-
-		if(sl[ii].curval != NULL)
-			free(sl[ii].curval);
-		if(dataid[ii] != NULL)
-			free(dataid[ii]);
-	}
-}
-
-void show_dev_id(webs_t wp, int count, char *devid_value, int idx,int chn)
-{
-	char tmp_chnid[20] = "";
-	sprintf(tmp_chnid,"chnid%d%d",idx,count);
-	char tmp_chnid_value[5] = "";
-	strcpy(tmp_chnid_value,nvram_safe_get(tmp_chnid));
-
-	char tmp_devid[20] = "";
-	sprintf(tmp_devid,"devid%d%d",idx,count);
-	char tmp_devid_value[20] = "";
-	strcpy(tmp_devid_value,nvram_safe_get(tmp_devid));
-	char cur_devid[20] = "";
-	if(strlen(tmp_devid_value) > 0)
-	{
-		strcpy(cur_devid,tmp_devid_value);
-	}else{
-		strcpy(cur_devid,devid_value);
-	}
-
-	int tmp_chn = chn;
-	if(strlen(tmp_chnid_value) > 0)
-	{
-		tmp_chn = atoi(tmp_chnid_value);
-		//nvram_unset(tmp_chnid);
-	}
-
-
-	char devtyp[30] = "";
-	char cmd[30];
-	sprintf(devtyp,"devtyp%d",tmp_chn);
-	unsigned int devty = atoi(nvram_safe_get(devtyp));
-	char *devid[128];
-	int devid_cnt = 0;
-
-	char table[64] = "";
-	char str[64] = "";
-	group_get_table_string(str, devty);
-	sprintf(table, "%s%d", str,tmp_chn);
-	get_point_devid(devid,&devid_cnt,table);
-	char *distinct[128]; 
-    int distinctCount;
-    distinctCount = countDistinct(devid, devid_cnt, distinct);
-
-	websWrite(wp, "<td><select name=");
-	websWrite(wp, "\"devid%d%d\" onchange=\"group_devid_change(this,this.form.devid%d%d.selectedIndex,this.form)\">\n", idx,count,idx,count);
-	websWrite(wp, "<script type=\"text/javascript\">\n");
-		
-	websWrite(wp, "//<![CDATA[\n");
-	
-	
-
-	s_select_option_t sl[128];
-	for(int i = 0; i < distinctCount; i++)
-	{
-		sl[i].option_val = (char*)malloc(10*sizeof(char));
-		sl[i].option_lab = (char*)malloc(30*sizeof(char));
-		sl[i].curval = (char*)malloc(10*sizeof(char));
-
-		strcpy(sl[i].option_val,distinct[i]);
-		strcpy(sl[i].option_lab,distinct[i]);
-		strcpy(sl[i].curval,cur_devid);
-	}
-
-	for(int k=0;k<distinctCount;k++) {
-		smtgw_show_select_option(wp, &sl[k]);
-	}
-
-
-	websWrite(wp, " //]]>\n</script>\n");
-	websWrite(wp, "</select>\n");
-	websWrite(wp, "</td>");
-
-_mem_free:
-	for(int ii = 0; ii < distinctCount;ii++)
-	{
-		if(sl[ii].option_val != NULL)
-			free(sl[ii].option_val);
-
-		if(sl[ii].option_lab != NULL)
-			free(sl[ii].option_lab);
-
-		if(sl[ii].curval != NULL)
-			free(sl[ii].curval);
-		if(distinct[ii] != NULL)
-			free(distinct[ii]);
-	}
-
-	for(int jj = 0; jj < devid_cnt;jj++)
-	{
-		if(devid[jj] != NULL)
-			free(devid[jj]);
-	}
-	
-}
-
-void show_chn_id(webs_t wp, int count, char *chn_value, int idx)
-{
-	char tmp_chnid[20] = "";
-	sprintf(tmp_chnid,"chnid%d%d",idx,count);
-	char tmp_chnid_value[5] = "";
-	strcpy(tmp_chnid_value,nvram_safe_get(tmp_chnid));
-
-	char tmp_chn[10] = "";
-	if(!strcmp(chn_value,"0"))
-	{
-		strcpy(tmp_chn,"1");
-	}else{
-		strcpy(tmp_chn,chn_value);
-	}
-	
-
-	if(strlen(tmp_chnid_value) > 0)
-	{
-		strcpy(tmp_chn,tmp_chnid_value);
-	}
-
-	websWrite(wp, "<td><select name=");
-	websWrite(wp, "\"chnid%d%d\" onchange=\"group_chnid_change(this,this.form.chnid%d%d.selectedIndex,this.form)\">\n", idx,count,idx,count);
-	websWrite(wp, "<script type=\"text/javascript\">\n");
-		
-	websWrite(wp, "//<![CDATA[\n");
-	s_select_option_t sl[10];
-	int chn = atoi(nvram_safe_get("chnlistcnt"));
-	sl[0].option_val = "1";
-	sl[0].option_lab = "COM1";
-	sl[0].curval = (char*)malloc(10*sizeof(char));
-	strcpy(sl[0].curval,tmp_chn);
-	int ethcnt = chn-6;
-	char tmp_val[10] = "";
-	char tmp_lab[10] = "";
-	char curval[10] = "";
-	for(int i = 0; i < ethcnt; i++)
-	{
-		
-		sprintf(tmp_val,"%d",i+7);
-		sprintf(tmp_lab,"ETH%d",i+1);
-		
-		sl[i+1].option_val = (char*)malloc(10*sizeof(char));
-		sl[i+1].option_lab = (char*)malloc(30*sizeof(char));
-		sl[i+1].curval = (char*)malloc(10*sizeof(char));
-		strcpy(sl[i+1].option_val,tmp_val);
-		strcpy(sl[i+1].option_lab,tmp_lab);
-		strcpy(sl[i+1].curval,tmp_chn);
-	}
-
-	for(int k=0;k<chn-5;k++) {
-		smtgw_show_select_option(wp, &sl[k]);
-	}
-
-
-	websWrite(wp, " //]]>\n</script>\n");
-	websWrite(wp, "</select>\n");
-	websWrite(wp, "</td>");
-
-_mem_free:
-	for(int ii = 0; ii < chn-5;ii++)
-	{
-		if(ii == 0)
-		{
-			if(sl[ii].curval != NULL)
-				free(sl[ii].curval);
-
-			continue;
-		}
-		if(sl[ii].option_val != NULL)
-			free(sl[ii].option_val);
-
-		if(sl[ii].option_lab != NULL)
-			free(sl[ii].option_lab);
-
-		if(sl[ii].curval != NULL)
-			free(sl[ii].curval);
-	}
-}
-
-void show_group_elm(webs_t wp, int idx, int count, group_param_t *m, char **port)
-{
-	show_index(wp, count);
-	show_chn_id(wp,count,m->chnid,idx);
-	int tmp_chn = atoi(m->chnid);
-	if(tmp_chn == 0)
-	{
-		tmp_chn = 1;
-	}
-	show_dev_id(wp,count,m->device_id,idx,tmp_chn);
-
-	char tmp_devid[128] = "";
-
-	if(strlen(m->device_id)>0)
-	{
-		strcpy(tmp_devid,m->device_id);
-	}else{
-		strcpy(tmp_devid,"1");
-	}
-	show_data_id(wp,count,m->data_id,tmp_devid,idx,tmp_chn);
-	websWrite(wp,"</tr>\n");
-}
-
-void get_cur_page_cnt_group(int *curpage, int *totalpage, char *count)
-{
-	char chn[4] = "";
-	strcpy(chn,nvram_safe_get("groupchn"));
-	char cmd_cnt_s[48]="";
-	sprintf(cmd_cnt_s, "%s%s", count, chn);
-	int totalcnt = atoi(nvram_safe_get(cmd_cnt_s));
-	*curpage = atoi(nvram_safe_get("page_idx_group"))+1;
-	*totalpage = totalcnt/MAXNUM+(totalcnt%MAXNUM==0?0:1);
-	if((*curpage)>(*totalpage)) {
-		*curpage = 1;
-		nvram_set("page_idx_group", "0");
-	}
-	if((*totalpage)==0) *totalpage = 1;
-}
-
-void show_group_table_head(webs_t wp)
-{
-	int curpage; 
-	int totalpage;
-	get_cur_page_cnt_group(&curpage, &totalpage, "grouppoint_cnt");
-
-	int colspan = 4;
-	
-	websWrite(wp, "<tr><th colspan=\"%d\"><script type=\"text/javascript\">Capture(smtgw.group_member)</script>(page %d/total %d)</th></tr>", colspan, curpage, totalpage);
-
-	websWrite(wp, "<tr>");
-	show_table_sn(wp);
-
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.chnid)</script></th>");
-
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.devId)</script></th>");
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.dataID)</script></th>");
-	websWrite(wp, "</tr>");
-	
-}
-
-void show_point_list(webs_t wp, int idx)
-{
-	int i,count = 0;
-	char word[256]="";
-	char *next, *wordlist;
-	char cmd_cnt_s[32]="";
-	sprintf(cmd_cnt_s, "grouppoint_cnt%d", idx);
-	char cmd_buf[32]="";
-	sprintf(cmd_buf, "grouppoint_list%d", idx);
-	char cmdlist[MAXLEN] = "";
-	data_get(cmd_buf, cmdlist, sizeof(cmdlist));
-	int realcount = atoi(nvram_safe_get(cmd_cnt_s));
-	wordlist = cmdlist;
-
-	show_group_table_head(wp);
-	int cmd_cnt = 0;
-
-	group_param_t m;
-	foreach(word, wordlist, next) {
-		char *port = word;
-		cmd_cnt++;
-		if(!isdisplay(cmd_cnt, realcount)) {
-			count++;
-			continue;
-		}
-		
-		int delimitercnt = get_delimiter_cnt(word, ',');
-		memset(&m, 0, sizeof(group_param_t));
-
-		if(delimitercnt>=2) {
-			strcpy(m.chnid, strsep(&port, ","));
-			strcpy(m.device_id, strsep(&port, ","));
-			// strcpy(m.data_id, strsep(&port, ","));	
-		}
-		if(port==NULL)
-		{
-			strcpy(m.data_id, "");	
-		}else{
-			strcpy(m.data_id, port);
-		}
-			
-		show_group_elm(wp,idx, count, &m, NULL);
-			
-		count++;
-	}
-	for (i = count; i < realcount; i++){
-		cmd_cnt++;
-		if(!isdisplay(cmd_cnt, realcount)) {
-			continue;
-		}
-		memset(&m, 0, sizeof(group_param_t));
-		show_group_elm(wp,idx, i, &m, NULL);
-	}
-}
-
-void ej_show_group_point_list(webs_t wp, int argc, char_t ** argv)
-{
-	show_point_list(wp, atoi(nvram_safe_get("groupchn")));
-}
-#endif
-#ifdef HAVE_FF6620231109EUWD
-#include "../../../customized/FF6620231109EUWD/FF6620231109EUWD.h"
-char *datatyp[] = {
-    "Ua谐波数据","Ia谐波数据","Ub谐波数据","Ib谐波数据","Uc谐波数据","Ic谐波数据","Pa谐波功率数据","Qa谐波功率数据","Pb谐波功率数据","Qb谐波功率数据","Pc谐波功率数据","Qc谐波功率数据",
-	"四相实时数据","四相基本数据MAX","四相基本数据MIN","四相基本数据AVG","四相基本数据CP95","谐波Ua含量数据MAX","谐波Ua含量数据MIN","谐波Ua含量数据AVG","谐波Ua含量数据CP95","谐波Ia含量数据MAX",
-	"谐波Ia含量数据MIN","谐波Ia含量数据AVG","谐波Ia含量数据CP95","谐波Ub含量数据MAX","谐波Ub含量数据MIN","谐波Ub含量数据AVG","谐波Ub含量数据CP95","谐波Ib含量数据MAX","谐波Ib含量数据MIN",
-	"谐波Ib含量数据AVG","谐波Ib含量数据CP95","谐波Uc含量数据MAX","谐波Uc含量数据MIN","谐波Uc含量数据AVG","谐波Uc含量数据CP95","谐波Ic含量数据MAX","谐波Ic含量数据MIN","谐波Ic含量数据AVG",
-	"谐波Ic含量数据CP95","谐波Ua功率数据MAX","谐波Ua功率数据MIN","谐波Ua功率数据AVG","谐波Ua功率数据CP95","谐波Ia功率数据MAX","谐波Ia功率数据MIN","谐波Ia功率数据AVG","谐波Ia功率数据CP95",
-	"谐波Ub功率数据MAX","谐波Ub功率数据MIN","谐波Ub功率数据AVG","谐波Ub功率数据CP95","谐波Ib功率数据MAX","谐波Ib功率数据MIN","谐波Ib功率数据AVG","谐波Ib功率数据CP95","谐波Uc功率数据MAX",
-	"谐波Uc功率数据MIN","谐波Uc功率数据AVG","谐波Uc功率数据CP95","谐波Ic功率数据MAX","谐波Ic功率数据MIN","谐波Ic功率数据AVG","谐波Ic功率数据CP95"
-};
-
-
-
-typedef struct pqmtc_param_s
-{
-	int is_collect; 
-	char report_period[10];
-	char collect_period[10];
-	char nvram_key[48];
-} pqmtc_param_t;
-
-
-void show_pqmtc_table_head(webs_t wp)
-{
-	// int curpage; 
-	// int totalpage;
-	// get_cur_page_cnt(&curpage, &totalpage, "mdbscmd_cnt");
-
-
-	unsigned char devtype[32]="";
-	sprintf(devtype, "devtyp%s", nvram_safe_get("chn"));
-	int colspan = 5;
-	websWrite(wp, "<tr><th colspan=\"%d\"><script type=\"text/javascript\">Capture(smtgw.pqmtc_datalist)</script></th></tr>",colspan);
-
-	websWrite(wp, "<tr>");
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.sn)</script></th>");
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.pqmtc_dataname)</script></th>");
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.pqmtc_iscollect)</script><input type=\"checkbox\" onclick=\"pqmtc_checkboxOnclick(this)\" /></th>");
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.pqmtc_report_period)</script></th>");
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.pqmtc_collect_period)</script></th>");
-	// show_change_checkbox(wp);
-	websWrite(wp, "</tr>");
-	
-}
-
-void show_pqmtc_list(webs_t wp, int idx)
-{
-	char chn[4] = "";
-	strcpy(chn,nvram_safe_get("chn"));
-	char cmd_cnt_s[64]="";
-	char word[256]="";
-	char *next, *wordlist;
-	show_pqmtc_table_head(wp);
-	for(int i = 0;i < 65;i++)
-	{
-		sprintf(cmd_cnt_s, "%s%s", datatyp_key[i],chn);
-		char cmd_buf[48]="";
-		strcpy(cmd_buf,nvram_safe_get(cmd_cnt_s));
-		wordlist = cmd_buf;
-		char is_collect[5]="";
-		char report[32]="";
-		char collect[32]="";
-		foreach(word, wordlist, next) {
-			char *port = word;
-
-			strcpy(is_collect,strsep(&port,","));
-			strcpy(report,strsep(&port,","));
-			// if(port!=NULL)strcpy(collect,port);
-			strcpy(collect,strsep(&port,","));
-		}
-
-		websWrite(wp, "<tr><td>%d</td>\n", i+1);
-		websWrite(wp, "<td><input type=\"text\" readonly=\"readonly\" name=\"%s\" value=\"%s\" size=\"16\" maxlength=\"30\"  /></td>",
-				datatyp_key[i], datatyp[i]);
-		 websWrite(wp, "<td><input id=\"pqmtc_enb%d\" type=\"checkbox\" value=\"1\" name=\"pqmtc_enb%d\"", i, i);
-		if(atoi(is_collect) == 1)
-		{
-			websWrite(wp, "checked=\"checked\"");
-		}
-		websWrite(wp,"/></td>\n");
-
-		// if(strlen(report) == 0)
-		// {
-		// 	strcpy(report,"600");
-		// }
-
-		// if(strlen(collect) == 0)
-		// {
-		// 	strcpy(collect,"5000");
-		// }
-		websWrite(wp,"<td><input name=\"pqmtc_report%d\" value=\"%s\" size=\"4\" maxlength=\"24\"  onblur=\"smtgw_is_number(this,'')\" /></td>",i,report);
-		websWrite(wp,"<td><input name=\"pqmtc_collect%d\" value=\"%s\" size=\"4\" maxlength=\"24\"  onblur=\"smtgw_is_number(this,'')\" /></td>",i,collect);
-	}
-}
-
-void ej_show_pqmtc_list(webs_t wp, int argc, char_t ** argv)
-{
-	show_pqmtc_list(wp, atoi(nvram_safe_get("chn")));
-}
-#endif
-void ej_show_mdbs_cmd_list(webs_t wp, int argc, char_t ** argv)
-{
-#ifdef HAVE_FF91202111305171
-	show_cmd_list_2(wp, atoi(nvram_safe_get("chn")));
-#elif HAVE_FF27202111292Y68
-	show_FF27202111292Y68_Modbus_list(wp, atoi(nvram_safe_get("chn")));
-#elif HAVE_FF62564000194A7B
-	FF62564000194A7B_Show_Modbus_list(wp, atoi(nvram_safe_get("chn")));
+=======
 #elif HAVE_FF9020210511VNRB_FG100
 	show_cmd_list_add_read_write(wp, atoi(nvram_safe_get("chn")));
 #else
 	show_cmd_list(wp, atoi(nvram_safe_get("chn")));
 #endif
+>>>>>>> 2181547... Add smart gateway mqtt config save
 }
 
 void show_mbus_status(webs_t wp, int count, char *stat)
@@ -3561,9 +2650,6 @@ void show_dlt645_table_head(webs_t wp)
 #ifdef HAVE_FF2620220721BP5V
 	FF2620220721BP5V_show_change_checkbox(wp);
 #else
-#ifdef HAVE_FF59202101221IBC
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.unit)</script></th>");
-#endif
 	show_change_checkbox(wp);
 #endif
 	websWrite(wp, "</tr>");
@@ -3709,9 +2795,6 @@ typedef struct dlt645_s {
 	unsigned char threshold_id[20];
 	unsigned char threshold_value[20];
 #endif
-#ifdef HAVE_FF59202101221IBC
-	char unit[10];
-#endif
 #ifdef HAVE_FF3620220217P3WK
 	char threshold[64];
 	char threshold_condition[64];
@@ -3751,9 +2834,6 @@ void show_dlt645_elm(webs_t wp, int count, char **port, dlt645_t *d)
 #endif
 #ifdef HAVE_FF62544000359005
 	websWrite(wp,"<td><input name=\"eqpId%d\" value=\"%s\" size=\"8\" maxlength=\"128\"  /></td>",count, d->eqpId);
-#endif
-#ifdef HAVE_FF59202101221IBC
-	websWrite(wp,"<td><input name=\"unit%d\" value=\"%s\" size=\"2\" maxlength=\"10\" /></td>",count, d->unit);
 #endif
 #ifdef HAVE_FF62544000694C6D
 	char IEDName[64]="";
@@ -3856,9 +2936,6 @@ void ej_show_dlt645_07(webs_t wp, int argc, char_t ** argv)
 #endif
 #ifdef HAVE_FF62544000359005
 		strcpy(d->eqpId, strsep(&port, ","));
-#endif
-#ifdef HAVE_FF59202101221IBC
-		strcpy(d->unit, strsep(&port, ","));
 #endif
 #ifdef HAVE_FF2620220721BP5V
 		char get_threshold_list_cmd[40]="";
@@ -4323,8 +3400,12 @@ void ej_show_smtgw_status(webs_t wp)
 #if defined(HAVE_FNR130)
 		if((i>=3)&&(i<=5)) continue;
 #elif defined(HAVE_SMTGW_R200)||defined(HAVE_IPQ4019)||defined(HAVE_FF62531000195555)||defined(HAVE_QCA9531) || defined(HAVE_SMTGW_3X36)|| defined(HAVE_FF899000000014CF_SMTGW_F3x27)||defined(HAVE_FF3720200421ESEJ_R100)|| \
+<<<<<<< HEAD
 	  defined(HAVE_FF2820220530I7RW_R100V2) || defined(HAVE_FF62533000369DBD_F3x26) || defined(HAVE_FF77202203077N74)
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
+=======
+	  defined(HAVE_FF2820220530I7RW_R100V2)
+>>>>>>> 2181547... Add smart gateway mqtt config save
 		if((i>=2)&&(i<=5)) continue;
 #endif
 
@@ -4420,13 +3501,6 @@ void ej_show_smtgw_status(webs_t wp)
 #endif
 #else
 	websWrite(wp,"<a href=\"smtgw_data_status.asp\"><script type=\"text/javascript\">Capture(smtgw.showstatus)</script></a>");
-#endif
-#ifdef HAVE_SMTGW_ITERATION
-	websWrite(wp,"&nbsp;&nbsp;<a href=\"history_data_export.cfg\"><script type=\"text/javascript\">Capture(smtgw.data_export)</script></a>");
-#endif
-#ifdef HAVE_FF6620231109EUWD
-	websWrite(wp,"&nbsp;&nbsp;<a href=\"pqmtc_data_status.asp\">电能质量监测采集状态-通道1</a>");
-	websWrite(wp,"&nbsp;&nbsp;<a href=\"pqmtc_data_status2.asp\">电能质量监测采集状态-通道2</a>");
 #endif
 }
 
@@ -4900,31 +3974,6 @@ void ej_show_sm4_info_cfg(webs_t wp)
 }
 
 #endif
-
-#ifdef HAVE_FF77202203077N74
-void ej_show_sm4_cfg(webs_t wp)
-{
-	char sm4_key[64]="";
-    memset(sm4_key,0x00,sizeof(sm4_key));
-	sprintf(sm4_key, "sm4_key%s", nvram_safe_get("datasvrchn"));
-    
-	websWrite(wp,"<div class=\"setting\">");
-	websWrite(wp,"<div class=\"label\">%s&nbsp;</div>","SM4 KEY");
-	websWrite(wp,"<input name=\"sm4_key\" value=\"%s\" size=\"40\" maxlength=\"64\" />",nvram_safe_get(sm4_key));
-	websWrite(wp,"</div>");
-
-	char cameraid[64]="";
-    memset(cameraid,0,sizeof(cameraid));
-	sprintf(cameraid, "cameraid%s", nvram_safe_get("datasvrchn"));
-    
-	websWrite(wp,"<div class=\"setting\">");
-	websWrite(wp,"<div class=\"label\">%s&nbsp;</div>","CameraID");
-	websWrite(wp,"<input name=\"cameraid\" value=\"%s\" size=\"40\" maxlength=\"64\" />",nvram_safe_get(cameraid));
-	websWrite(wp,"</div>");
-    
-}
-
-#endif
 void ej_show_mutchange(webs_t wp, int argc, char_t * * argv)
 {
 	char trnspro[48]="";
@@ -5192,6 +4241,7 @@ void ej_show_clientid(webs_t wp)
 
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 #ifdef HAVE_FF62535000239393_ROUERT
 =======
 #ifdef HAVE_FF80202210317W0A
@@ -5207,6 +4257,8 @@ void ej_show_device_id(webs_t wp)
 }
 #endif
 
+=======
+>>>>>>> 2181547... Add smart gateway mqtt config save
 #ifdef HAVE_FF62535000239393_FG100
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
 void ej_show_device_model_id(webs_t wp)
@@ -5573,12 +4625,6 @@ void ej_show_mqtt_topic(webs_t wp)
 	sprintf(mqtt_pubtopic, "mqtt_pubtopic%s", nvram_safe_get("datasvrchn"));
 	sprintf(mqtt_subtopic, "mqtt_subtopic%s", nvram_safe_get("datasvrchn"));
 	sprintf(clientid, "clientid%s", nvram_safe_get("datasvrchn"));
-#if defined(HAVE_FF682023101371UN) || defined(HAVE_FF682023101371UN_FG100)
-	char mqtt_transtopic[48]="";
-	sprintf(mqtt_transtopic, "mqtt_transtopic%s", nvram_safe_get("datasvrchn"));
-	char mqtt_trans_pubtopic[48]="";
-	sprintf(mqtt_trans_pubtopic, "mqtt_trans_pubtopic%s", nvram_safe_get("datasvrchn"));
-#endif
 #else
 	sprintf(trnspro, "trnspro");
 	sprintf(usesnstr, "usesn");
@@ -5612,54 +4658,6 @@ void ej_show_mqtt_topic(webs_t wp)
 		sprintf(mqtt_subtopic, "edu_mqtt_subtopic");
 	}
 #endif
-#endif
-#ifdef HAVE_TURKISH
-	if(nvram_match_int(trnspro, TRNS_PROTO_MQTT_FF))
-	{
-		char mqtt_pubInterval[48]="";
-		sprintf(mqtt_pubInterval, "mqtt_interval%s", nvram_safe_get("datasvrchn"));
-		websWrite(wp, "<div class= \"setting\">");
-		websWrite(wp, "<div class = \"label\">Publish Interval(s)</div>");
-		websWrite(wp, "<input name=\"mqtt_interval\" size=\"25\" maxlength=\"80\" value=\"%s\"/>",nvram_safe_get(mqtt_pubInterval));
-		websWrite(wp, "</div>");
-	}
-#endif
-#ifdef HAVE_FF052023111658JO
-	if(nvram_match_int(trnspro, TRNS_PROTO_MQTT_FF))
-	{
-		char mqtt_siteName[64]="", mqtt_siteType[64]="", mqtt_deviceName[64]="";
-		char mqtt_deviceType[64]="", mqtt_csu_type[64]="";
-		
-		sprintf(mqtt_siteName, "mqtt_siteName%s", nvram_safe_get("datasvrchn"));
-		websWrite(wp, "<div class= \"setting\">");
-		websWrite(wp, "<div class = \"label\">siteName</div>");
-		websWrite(wp, "<input name=\"mqtt_siteName\" size=\"25\" maxlength=\"60\" value=\"%s\"/>",nvram_safe_get(mqtt_siteName));
-		websWrite(wp, "</div>");
-
-		sprintf(mqtt_siteType, "mqtt_siteType%s", nvram_safe_get("datasvrchn"));
-		websWrite(wp, "<div class= \"setting\">");
-		websWrite(wp, "<div class = \"label\">siteType</div>");
-		websWrite(wp, "<input name=\"mqtt_siteType\" size=\"25\" maxlength=\"60\" value=\"%s\"/>",nvram_safe_get(mqtt_siteType));
-		websWrite(wp, "</div>");
-
-		sprintf(mqtt_deviceName, "mqtt_deviceName%s", nvram_safe_get("datasvrchn"));
-		websWrite(wp, "<div class= \"setting\">");
-		websWrite(wp, "<div class = \"label\">deviceName</div>");
-		websWrite(wp, "<input name=\"mqtt_deviceName\" size=\"25\" maxlength=\"60\" value=\"%s\"/>",nvram_safe_get(mqtt_deviceName));
-		websWrite(wp, "</div>");
-
-		sprintf(mqtt_deviceType, "mqtt_deviceType%s", nvram_safe_get("datasvrchn"));
-		websWrite(wp, "<div class= \"setting\">");
-		websWrite(wp, "<div class = \"label\">deviceType</div>");
-		websWrite(wp, "<input name=\"mqtt_deviceType\" size=\"25\" maxlength=\"60\" value=\"%s\"/>",nvram_safe_get(mqtt_deviceType));
-		websWrite(wp, "</div>");
-
-		sprintf(mqtt_csu_type, "mqtt_csu_type%s", nvram_safe_get("datasvrchn"));
-		websWrite(wp, "<div class= \"setting\">");
-		websWrite(wp, "<div class = \"label\">csu_type</div>");
-		websWrite(wp, "<input name=\"mqtt_csu_type\" size=\"25\" maxlength=\"60\" value=\"%s\"/>",nvram_safe_get(mqtt_csu_type));
-		websWrite(wp, "</div>");
-	}
 #endif
 	if(nvram_match_int(trnspro,TRNS_PROTO_FF_MQTT_NEW))
 	{
@@ -5751,66 +4749,20 @@ void ej_show_mqtt_topic(webs_t wp)
 #endif
 	else 
 	{
-#ifdef HAVE_SMTGW_ITERATION
-		if(nvram_match_int(trnspro,TRNS_PROTO_MQTT_FF)) {
-			show_mqtt_mult_topic(wp);
-		}
-#ifdef HAVE_IOT_PLATFORM_ACCESS_PROTOCOL
-		else if(nvram_match_int(trnspro,TRNS_IOT_PLATFORM_ACCESS_PROTOCOL)) {
-			;
-		}
-#endif
-		else {
-			websWrite(wp, "<div class= \"setting\" id=\"id_pubtopic\">");
-			websWrite(wp, "<div class = \"label\">Publish Topic</div>");
-			websWrite(wp, "<input name=\"mqtt_pubtopic\" size=\"25\" maxlength=\"80\" value=\"%s\"/>",nvram_safe_get(mqtt_pubtopic));
-			websWrite(wp, "</div>");
 
-		}
+#ifdef HAVE_SMTGW_ITERATION
+		show_mqtt_mult_topic(wp);
 #else
-#ifndef HAVE_FF3620220217P3WK
 		websWrite(wp, "<div class= \"setting\" id=\"id_pubtopic\">");
 		websWrite(wp, "<div class = \"label\">Publish Topic</div>");
 		websWrite(wp, "<input name=\"mqtt_pubtopic\" size=\"25\" maxlength=\"80\" value=\"%s\"/>",nvram_safe_get(mqtt_pubtopic));
 		websWrite(wp, "</div>");
 #endif
-#endif
-#ifdef HAVE_FF0120230811IDRX
-		char mqtt_writedatatopic[48] = "";
-		sprintf(mqtt_writedatatopic, "mqtt_writedatatopic%s", nvram_safe_get("datasvrchn"));
-		if(nvram_match_int(trnspro,TRNS_PROTO_MQTT_FF))
-		{
-			websWrite(wp, "<div class= \"setting\" id=\"id_subpotic\">");
-			websWrite(wp, "<div class = \"label\">Getdata Subscribe Topic</div>");
-			websWrite(wp, "<input name=\"mqtt_subtopic\" size=\"25\" maxlength=\"80\" value=\"%s\"/>",nvram_safe_get(mqtt_subtopic));
-			websWrite(wp, "</div>");
-			websWrite(wp, "<div class= \"setting\" id=\"id_writedatatopic\">");
-			websWrite(wp, "<div class = \"label\">Writedata Subscribe Topic</div>");
-			websWrite(wp, "<input name=\"mqtt_writedatatopic\" size=\"25\" maxlength=\"80\" value=\"%s\"/>",nvram_safe_get(mqtt_writedatatopic));
-			websWrite(wp, "</div>");
-		}
-		else{
-#endif
+
 		websWrite(wp, "<div class= \"setting\" id=\"id_subpotic\">");
 		websWrite(wp, "<div class = \"label\">Subscribe Topic</div>");
 		websWrite(wp, "<input name=\"mqtt_subtopic\" size=\"25\" maxlength=\"80\" value=\"%s\"/>",nvram_safe_get(mqtt_subtopic));
 		websWrite(wp, "</div>");
-#if defined(HAVE_FF682023101371UN) || defined(HAVE_FF682023101371UN_FG100)
-		if(nvram_match_int(trnspro,TRNS_PROTO_MQTT_FF))
-		{
-			websWrite(wp, "<div class= \"setting\" id=\"id_transtopic\">");
-			websWrite(wp, "<div class = \"label\">Subscribe Topic(透传)</div>");
-			websWrite(wp, "<input name=\"mqtt_transtopic\" size=\"25\" maxlength=\"80\" value=\"%s\"/>",nvram_safe_get(mqtt_transtopic));
-			websWrite(wp, "</div>");
-			websWrite(wp, "<div class= \"setting\" id=\"id_tran_pubstopic\">");
-			websWrite(wp, "<div class = \"label\">Publish Topic(透传)</div>");
-			websWrite(wp, "<input name=\"mqtt_trans_pubtopic\" size=\"25\" maxlength=\"80\" value=\"%s\"/>",nvram_safe_get(mqtt_trans_pubtopic));
-			websWrite(wp, "</div>");
-		}
-#endif
-#ifdef HAVE_FF0120230811IDRX
-		}
-#endif
 #ifdef HAVE_FF62544002080BBC_2
 		websWrite(wp, "<div class= \"setting\" id=\"id_cust_subpotic\">");
 		websWrite(wp, "<div class = \"label\">Read Subscribe Topic</div>");
@@ -5850,16 +4802,7 @@ void ej_show_mqtt_topic(webs_t wp)
 #ifdef HAVE_FF3020210805FDTM
 	show_mqtt_topic_FF3020210805FDTM(wp);
 #endif
-#ifdef HAVE_FF625430004416CD
-		if(nvram_match_int(trnspro,TRNS_PROTO_CUSTOM_MQTT)){
-			char group_name[20]="";
-			sprintf(group_name, "group_name%s", nvram_safe_get("datasvrchn"));
-			websWrite(wp, "<div class= \"setting\" id=\"id_groupname\">");
-			websWrite(wp, "<div class = \"label\">group_name</div>");
-			websWrite(wp, "<input name=\"group_name\" size=\"40\" maxlength=\"80\" value=\"%s\"/>",nvram_safe_get(group_name));
-			websWrite(wp, "</div>");
-		}
-#endif
+
 	
 
 }
@@ -5872,7 +4815,6 @@ int num_cnt;
 void show_io_status(webs_t wp)
 {
 	APP_TRACE("[%s] [%s] [%d] ",__FILE__,__func__,__LINE__);
-	return 0;
 	char chn_str[32]="";
 	unsigned char devnum[32]="";
 	unsigned char portid[DATA_ID_LEN]="";
@@ -5974,7 +4916,6 @@ void show_io_status(webs_t wp)
 void show_adc_status(webs_t wp)
 {
 	APP_TRACE("[%s] [%s] [%d] ",__FILE__,__func__,__LINE__);
-	return 0;
 	char chn_str[32]="";
 	unsigned char devnum[32]="";
 	unsigned char portid[DATA_ID_LEN]="";
@@ -6343,12 +5284,6 @@ void parse_file(webs_t wp)
 				continue;
 			}
 		}
-#ifdef HAVE_FGD100_V1_2
-		if(atoi(chn)==6) {
-			//		sprintf(chn_str, "IO");
-					continue;
-				}
-#endif
 		if(step==1) {
 			if(ch!=',') {
 				if(!i)memset(devnum, 0, sizeof(devnum));
@@ -6466,21 +5401,18 @@ void parse_file(webs_t wp)
 					#endif
 #endif
 				}
-				
-	//			else if(atoi(chn)==7) {
-	//				sprintf(chn_str, "ADC");
-	//			}
+				else if(atoi(chn)==6) {
+					sprintf(chn_str, "IO");
+				}
+				else if(atoi(chn)==7) {
+					sprintf(chn_str, "ADC");
+				}
 				else {
 					int idx = get_idx_by_chn_num(chn);
-					if(idx==6) 
-						sprintf(chn_str, "IO");
-					else if(idx==7) {
-						sprintf(chn_str, "ADC");
-					}
-					else {
+					if(idx>0)
+						sprintf(chn_str, "ETH%d", idx-7);
+					else
 						sprintf(chn_str, "ETH%d", atoi(chn)-7);
-					}
-					
 				}
 				websWrite(wp,"<td>%s</td>", chn_str);
 				websWrite(wp,"<td>%s</td>", devnum);
@@ -6806,73 +5738,14 @@ void parse_file(webs_t wp)
 
 	fclose(fp);
 }
-#endif
-#ifdef HAVE_FGD100_V1_2
-int ncpnum=0;
-#endif
-
-#ifdef HAVE_FGD100_V1_2
-void parse_numcmp_adc_io_file(webs_t wp)
-{
-	FILE *fp = fopen("/tmp/root/datalist_ncp_adc_io.txt", "r");
-
-	if(!fp) {
-		return;
-	}
-	unsigned int ch;
-	int step = 0,  i=0;
-
-	unsigned char portid[64]="";
-	unsigned char dataval[64]="";
-	int cnt = 0;
-	cnt=cnt+ncpnum;
-	while((ch=fgetc(fp))!=EOF) {
-		if(step==0) {
-			if(ch!=',') {
-				if(!i)memset(portid, 0, sizeof(portid));
-				portid[i++] = ch;
-			}else {
-				i = 0;
-				step++;
-				continue;
-			}
-		}
-		if(step==1) {
-			if(ch!=',') {
-				if(!i)memset(dataval, 0, sizeof(dataval));
-				dataval[i++] = ch;
-			}else {
-				i = 0;
-				step++;
-				continue;
-			}
-		}
-
-		if(ch=='\n') {
-			step = 2;
-			if(ch=='\n') {
-				step = 0;
-				cnt++;
-				websWrite(wp,"<tr><td>%d</td>", cnt);
-				websWrite(wp,"<td>%s</td>", portid);
-				websWrite(wp,"<td>%s</td></tr>", dataval);
-				memset(dataval, 0, sizeof(dataval));
-			}
-			i = 0;
-			
-		}
-		
-	}
-
-	fclose(fp);
-}
+<<<<<<< HEAD
 
 <<<<<<< HEAD
 =======
+=======
+>>>>>>> 2181547... Add smart gateway mqtt config save
 #endif
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
-
-
 
 void parse_numcmp_file(webs_t wp)
 {
@@ -6963,9 +5836,7 @@ void parse_numcmp_file(webs_t wp)
 		}
 		
 	}
-	#ifdef HAVE_FGD100_V1_2
-	ncpnum=cnt;
-	#endif
+
 	fclose(fp);
 }
 
@@ -7022,447 +5893,14 @@ void ej_show_zhengbang_dev_list(webs_t wp, int argc, char_t ** argv)
 #endif
 }
 
-#ifdef HAVE_FF6620231109EUWD
-void pqmtc_parse_file(webs_t wp,int chn_n)
-{
-	 APP_TRACE("[%s](%d)=================================================================", __func__, __LINE__);
-	char file[64]="";
-	char pqmtc_page_idx_stat[64] = "";
-	char chn_name[10] = "";
-	// sprintf(file,"/tmp/root/pqmtc_datalist%d.txt", atoi(nvram_safe_get("pqmtc_page_idx_stat"))+1);
-	if(chn_n == 1)
-	{
-		strcpy(chn_name,"通道1");
-		strcpy(pqmtc_page_idx_stat,"pqmtc_page_idx_stat");
-		sprintf(file,"/tmp/root/pqmtc_datalist%d-bak.txt", atoi(nvram_safe_get("pqmtc_page_idx_stat"))+1);
-	}else{
-		strcpy(chn_name,"通道2");
-		strcpy(pqmtc_page_idx_stat,"second_pqmtc_page_idx_stat");
-		sprintf(file,"/tmp/root/second-pqmtc_datalist%d-bak.txt", atoi(nvram_safe_get("second_pqmtc_page_idx_stat"))+1);
-	}
-	
-	FILE *fp = fopen(file, "r");
-	if(!fp) {
-		return;
-	}
 
-	unsigned int ch;
-	int step = 0,  i=0;
-
-	unsigned char chn[6]="";
-	unsigned char portid[DATA_ID_LEN]="";
-	unsigned char dataval[255]="";
-	int f_flag = 0;
-	int content_flag = 0;
-	int power_flag = 0;
-	char pagedata_cnt[30] = "";
-	
-	sprintf(pagedata_cnt,"pqmtc_page_%d_cnt",atoi(nvram_safe_get(pqmtc_page_idx_stat)));
-	int datatyp_cnt = 0;
-	if(atoi(nvram_safe_get(pqmtc_page_idx_stat)) > 0)
-	{
-		char page_cnt[35] = "";
-		for(int j = 0;j < atoi(nvram_safe_get(pqmtc_page_idx_stat));j++)
-		{
-			sprintf(page_cnt,"pqmtc_page_%d_cnt",j);
-			datatyp_cnt += atoi(nvram_safe_get(page_cnt));
-		}
-	}else{
-		datatyp_cnt = atoi(nvram_safe_get(pqmtc_page_idx_stat));
-	}
-	
-	int curpage_cnt = 0;
-	// int cnt = atoi(nvram_safe_get("pqmtc_page_idx_stat"))*MAXNUM;
-	while((ch=fgetc(fp))!=EOF) {
-		if(step==0) {
-			if(ch!=',') {
-				if(!i)memset(chn, 0, sizeof(chn));
-				chn[i++] = ch;
-			}else {
-				i = 0;
-				step++;
-				continue;
-			}
-		}
-		if(step==1) {
-			if(ch!=',') {
-				if(!i)memset(portid, 0, sizeof(portid));
-				portid[i++] = ch;
-			}else {
-				i = 0;
-				step++;
-				continue;
-			}
-		}
-		if(step==2) {
-			if((ch!='\r')&&(ch!='\n')) {
-				if(!i)memset(dataval, 0, sizeof(dataval));
-				dataval[i++] = ch;
-			}else {
-				i = 0;
-				step++;
-				continue;
-			}
-		}
-		if(ch=='\n') 
-		{
-			step = 3;
-			if(ch=='\n') 
-			{
-				step = 0;
-				if(strstr(portid,"THD"))
-				{
-					datatyp_cnt++;
-					curpage_cnt++;
-					websWrite(wp,"<tr><td>%d</td>", datatyp_cnt);
-					int idx = get_idx_by_chn_num(chn);
-					char chnStr[10] = "";
-					if(idx>0)
-						sprintf(chnStr, "ETH%d", idx-6);
-					else
-						sprintf(chnStr, "ETH%d", atoi(chn)-6);
-
-					websWrite(wp,"<td>%s</td>", chnStr);
-					websWrite(wp,"<td>%s</td>",chn_name);
-					char key_part[10] = "";
-            		strncpy(key_part, portid, 2);
-					char key[20] = "";
-					sprintf(key,"%s谐波数据",key_part);
-					websWrite(wp,"<td>%s</td>", key);
-					websWrite(wp,"<td></td></tr>");
-				}else if(strstr(portid,"Fund"))
-				{
-					datatyp_cnt++;
-					curpage_cnt++;
-					websWrite(wp,"<tr><td>%d</td>", datatyp_cnt);
-					int idx = get_idx_by_chn_num(chn);
-					char chnStr[10] = "";
-					if(idx>0)
-						sprintf(chnStr, "ETH%d", idx-6);
-					else
-						sprintf(chnStr, "ETH%d", atoi(chn)-6);
-
-					websWrite(wp,"<td>%s</td>", chnStr);
-					websWrite(wp,"<td>%s</td>",chn_name);
-					char key_part[10] = "";
-            		strncpy(key_part, portid, 2);
-					char key[20] = "";
-					sprintf(key,"%s谐波功率数据",key_part);
-					websWrite(wp,"<td>%s</td>", key);
-					// websWrite(wp,"<td><button onclick=\"toggleRow(this)\">+</button></td>");
-					websWrite(wp,"<td></td></tr>");
-				}
-				else if(strcmp(portid,"F") == 0)
-				{
-					datatyp_cnt++;
-					curpage_cnt++;
-					websWrite(wp,"<tr><td>%d</td>", datatyp_cnt);
-					int idx = get_idx_by_chn_num(chn);
-					char chnStr[10] = "";
-					if(idx>0)
-						sprintf(chnStr, "ETH%d", idx-6);
-					else
-						sprintf(chnStr, "ETH%d", atoi(chn)-6);
-
-					websWrite(wp,"<td>%s</td>", chnStr);
-					websWrite(wp,"<td>%s</td>",chn_name);
-					// char key_part[10] = "";
-            		// strncpy(key_part, portid, 2);
-					char key[20] = "";
-					sprintf(key,"四相实时数据");
-					websWrite(wp,"<td>%s</td>", key);
-					// websWrite(wp,"<td><button onclick=\"toggleRow(this)\">+</button></td>");
-					websWrite(wp,"<td></td></tr>");
-				}else if(portid[0] == 'F' && strlen(portid)>1)
-				{
-					curpage_cnt++;
-					f_flag = 1;
-					content_flag = 0;
-					power_flag = 0;
-					datatyp_cnt++;
-					websWrite(wp,"<tr><td>%d</td>", datatyp_cnt);
-					int idx = get_idx_by_chn_num(chn);
-					char chnStr[10] = "";
-					if(idx>0)
-						sprintf(chnStr, "ETH%d", idx-6);
-					else
-						sprintf(chnStr, "ETH%d", atoi(chn)-6);
-
-					websWrite(wp,"<td>%s</td>", chnStr);
-					websWrite(wp,"<td>%s</td>",chn_name);
-					char key_tail[10] = "";
-					int len = strlen(portid);
-					int key_tail_cnt = 0;
-					if(len == 5)
-					{
-						key_tail_cnt = 3;
-						strncpy(key_tail,portid+len-3,3);
-						key_tail[3] = '\0';
-					}else{
-						key_tail_cnt = 4;
-						strncpy(key_tail,portid+len-4,4);
-						key_tail[4] = '\0';
-					}
-
-					for (int i = 0; i < key_tail_cnt; i++) {
-						key_tail[i] = toupper(key_tail[i]);
-					}
-					char key[20] = "";
-					sprintf(key,"四相基本数据%s",key_tail);
-					websWrite(wp,"<td>%s</td>", key);
-					// websWrite(wp,"<td><button onclick=\"toggleRow(this)\">+</button></td>");
-					websWrite(wp,"<td></td></tr>");
-				}
-				else if((portid[0] == 'U'|| portid[0] == 'I') && strstr(portid,"R3_"))
-				{
-					curpage_cnt++;
-					f_flag = 0;
-					power_flag = 0;
-					content_flag = 1;
-					datatyp_cnt++;
-					websWrite(wp,"<tr><td>%d</td>", datatyp_cnt);
-					int idx = get_idx_by_chn_num(chn);
-					char chnStr[10] = "";
-					if(idx>0)
-						sprintf(chnStr, "ETH%d", idx-6);
-					else
-						sprintf(chnStr, "ETH%d", atoi(chn)-6);
-
-					websWrite(wp,"<td>%s</td>", chnStr);
-					websWrite(wp,"<td>%s</td>",chn_name);
-					int key_tail_cnt = 0;
-					if(strstr(portid,"cp95"))
-					{
-						key_tail_cnt = 4;
-					}else{
-						key_tail_cnt = 3;
-					}
-					char key_tail[10] = "";
-					int len = strlen(portid);
-					
-					if(key_tail_cnt == 3)
-					{
-						strncpy(key_tail,portid+len-3,3);
-						key_tail[3] = '\0';
-					}else{
-						strncpy(key_tail,portid+len-4,4);
-						key_tail[4] = '\0';
-					}
-
-					for (int i = 0; i < key_tail_cnt; i++) {
-						key_tail[i] = toupper(key_tail[i]);
-					}
-
-					char key_head[10] = "";
-					strncpy(key_head,portid,2);
-					char key[20] = "";
-					sprintf(key,"谐波%s含量数据%s",key_head,key_tail);
-					websWrite(wp,"<td>%s</td>", key);
-					// websWrite(wp,"<td><button onclick=\"toggleRow(this)\">+</button></td>");
-					websWrite(wp,"<td></td></tr>");
-				}
-				else if((portid[0] == 'P'|| portid[0] == 'Q') && strstr(portid,"R3_"))
-				{
-					f_flag = 0;
-					content_flag = 0;
-					power_flag = 1;
-					datatyp_cnt++;
-					curpage_cnt++;
-					websWrite(wp,"<tr><td>%d</td>", datatyp_cnt);
-					int idx = get_idx_by_chn_num(chn);
-					char chnStr[10] = "";
-					if(idx>0)
-						sprintf(chnStr, "ETH%d", idx-6);
-					else
-						sprintf(chnStr, "ETH%d", atoi(chn)-6);
-
-					websWrite(wp,"<td>%s</td>", chnStr);
-					websWrite(wp,"<td>%s</td>",chn_name);
-					int key_tail_cnt = 0;
-					if(strstr(portid,"cp95"))
-					{
-						key_tail_cnt = 4;
-					}else{
-						key_tail_cnt = 3;
-					}
-					char key_tail[10] = "";
-					int len = strlen(portid);
-					
-					if(key_tail_cnt == 3)
-					{
-						strncpy(key_tail,portid+len-3,3);
-						key_tail[3] = '\0';
-					}else{
-						strncpy(key_tail,portid+len-4,4);
-						key_tail[4] = '\0';
-					}
-
-					for (int i = 0; i < key_tail_cnt; i++) {
-						key_tail[i] = toupper(key_tail[i]);
-					}
-
-					char key_head[10] = "";
-					strncpy(key_head,portid,2);
-					if(key_head[0] == 'P')
-					{
-						key_head[0] = 'U';
-					}else if(key_head[0] == 'Q'){
-						key_head[0] = 'I';
-					}
-					char key[20] = "";
-					sprintf(key,"谐波%s功率数据%s",key_head,key_tail);
-					websWrite(wp,"<td>%s</td>", key);
-					// websWrite(wp,"<td><button onclick=\"toggleRow(this)\">+</button></td>");
-					websWrite(wp,"<td></td></tr>");
-				}
-
-				websWrite(wp,"<tr><td></td>");
-				char chn_str[32]="";
-				
-				if((atoi(chn)<=5)&&(atoi(chn)>=1)) {
-
-				}
-				else if(atoi(chn)==6) {
-					sprintf(chn_str, "GPIO");
-				}
-				else {
-					int idx = get_idx_by_chn_num(chn);
-					if(idx>0)
-						sprintf(chn_str, "ETH%d", idx-6);
-					else
-						sprintf(chn_str, "ETH%d", atoi(chn)-6);
-				}
-				websWrite(wp,"<td></td>", chn_str);
-				websWrite(wp,"<td></td>");
-				if(f_flag)
-				{
-					int len = strlen(portid);
-					int underscore_index = -1;
-					int count = 0;
-					for (int i = 0; i < len; i++) {
-						if (portid[i] == '_') {
-							underscore_index = i;
-							break;
-						}
-					}
-
-					if (underscore_index != -1 && underscore_index < len - 1) {
-						count = len - underscore_index - 1;
-					}
-					char tmp_portid[20] = "";
-					strncpy(tmp_portid,portid,len-(count+1));
-					websWrite(wp,"<td>%s</td>", portid);
-				}
-				else if(content_flag)
-				{
-					int len = strlen(portid);
-					int underscore_index = -1;
-					int count = 0;
-					for (int i = 0; i < len; i++) {
-						if (portid[i] == '_') {
-							underscore_index = i;
-							break;
-						}
-					}
-
-					if (underscore_index != -1 && underscore_index < len - 1) {
-						count = len - underscore_index - 1;
-					}
-					char tmp_portid[20] = "";
-					strncpy(tmp_portid,portid,len-(count+1));
-					websWrite(wp,"<td>%s</td>", portid);
-				}
-				else if(power_flag)
-				{
-					int len = strlen(portid);
-					int underscore_index = -1;
-					int count = 0;
-					for (int i = 0; i < len; i++) {
-						if (portid[i] == '_') {
-							underscore_index = i;
-							break;
-						}
-					}
-
-					if (underscore_index != -1 && underscore_index < len - 1) {
-						count = len - underscore_index - 1;
-					}
-					char tmp_portid[20] = "";
-					strncpy(tmp_portid,portid,len-(count+1));
-					websWrite(wp,"<td>%s</td>", portid);
-				}
-				else{
-					websWrite(wp,"<td>%s</td>", portid);
-				}
-				// websWrite(wp,"<td></td>");
-				websWrite(wp,"<td>%s</td></tr>", dataval);
-				memset(dataval, 0, sizeof(dataval));
-			}
-			i = 0;
-			
-		}
-		
-	}
-	char cnt[10] = "";
-	sprintf(cnt,"%d",curpage_cnt);
-	nvram_set(pagedata_cnt,cnt);
-	fclose(fp);
-	APP_TRACE("[%s](%d)=================================================================", __func__, __LINE__);
-}
-
-void show_pqmtc_data_head(webs_t wp)
-{
-	websWrite(wp, "<table class=\"table center\" id=\"smtgw_data_table\">");
-	websWrite(wp, "<tr><th colspan=\"5\"><script type=\"text/javascript\">Capture(smtgw.showstatus)</script></th></tr>");
-	websWrite(wp, "<tr>");
-	websWrite(wp,"<th>序号</th>");
-	websWrite(wp,"<th>网关通道</th>");
-	websWrite(wp,"<th>监测通道</th>");
-	websWrite(wp,"<th>数据名称</th>");
-	websWrite(wp,"<th>数值</th>");
-	websWrite(wp, "</tr>");
-	
-}
-void ej_show_pqmtc_data_status(webs_t wp, int argc, char_t ** argv)
-{
-	show_pqmtc_data_head(wp);
-	nvram_set("showdata","1");
-	int cnt = 0;
-	while(nvram_match("showdata","1")) {
-		//APP_TRACE("web wait ....\n");
-		usleep(10000);
-		cnt++;
-		if(cnt>=500) 
-			break;
-	}
-
-	pqmtc_parse_file(wp,1);
-	websWrite(wp, "</table>");
-}
-
-void ej_show_pqmtc_data2_status(webs_t wp, int argc, char_t ** argv)
-{
-	show_pqmtc_data_head(wp);
-	nvram_set("showdata","1");
-	int cnt = 0;
-	while(nvram_match("showdata","1")) {
-		//APP_TRACE("web wait ....\n");
-		usleep(10000);
-		cnt++;
-		if(cnt>=500) 
-			break;
-	}
-
-	pqmtc_parse_file(wp,2);
-	websWrite(wp, "</table>");
-}
-#endif
 void ej_show_smtgw_data_status(webs_t wp, int argc, char_t ** argv)
 {
 	show_smtgw_data_head(wp);
 	nvram_set("showdata","1");
 	int cnt = 0;
 	while(nvram_match("showdata","1")) {
+		//DBGDUMP(LOG_LEVEL_NORMAL, LOG_LEVEL_NORMAL,"web wait ....\n");
 		usleep(10000);
 		cnt++;
 		if(cnt>=500) 
@@ -7830,9 +6268,7 @@ void ej_show_advanced_settings(webs_t wp)
 {
 	unsigned char devtype[32]="";
 	sprintf(devtype, "devtyp%s", nvram_safe_get("chn"));
-#ifdef HAVE_FF6620231109EUWD
-	if(atoi(nvram_safe_get(devtype)) == PLC_PQMTC)return;
-#endif
+	
 	#if !defined(HAVE_FF62531000195555)
 	websWrite(wp, "<script type=\"text/javascript\">");
 	websWrite(wp, "//<![CDATA[\r\n");
@@ -8136,14 +6572,6 @@ void show_plc_table_head(webs_t wp, char *devtyp)
 #ifdef HAVE_FF62544000359005
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.eqpId)</script></th>");
 #endif
-#ifdef HAVE_FF3620220217P3WK
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.topic_bind)</script></th>");
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.change_type)</script></th>");
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.change_value)</script></th>");
-#endif
-#ifdef HAVE_FF59202101221IBC
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.unit)</script></th>");
-#endif
 	DBGDUMP(LOG_LEVEL_DEBUG, LOG_LEVEL_DEBUG,"---");
 }
 
@@ -8229,41 +6657,14 @@ void show_plc_tcp_addr_head(webs_t wp)
 #endif
 		websWrite(wp, "<tr><th colspan=\"8\"><script type=\"text/javascript\">Capture(smtgw.devmgmt)</script></th></tr>");
 	}
-	#ifdef HAVE_FF052023111658JO
-	else if(nvram_match_int(devtyp, PLC_SNMP)){
-		websWrite(wp, "<tr><th colspan=\"5\">SNMP<script type=\"text/javascript\">Capture(bmenu.statuBusMgr)</script></th></tr>");
-	}
-	#endif
-#ifdef HAVE_FF6620231109EUWD
-	else if(nvram_match_int(devtyp, PLC_PQMTC)) {
-		websWrite(wp, "<tr><th colspan=\"7\"><script type=\"text/javascript\">Capture(smtgw.devmgmt)</script></th></tr>");
-	}
-#endif
 	else {
 		websWrite(wp, "<tr><th colspan=\"5\"><script type=\"text/javascript\">Capture(smtgw.devmgmt)</script></th></tr>");
 	}
 	websWrite(wp, "<tr>");
 		websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.sn)</script></th>");
-#ifdef HAVE_FF6620231109EUWD
-		if(nvram_match_int(devtyp, PLC_PQMTC))
-		{
-			websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.pqmtc_devname)</script></th>");
-		}else{
-#endif
-			websWrite(wp,"<th>PLC ID</th>");
-#ifdef HAVE_FF6620231109EUWD
-		}
-#endif
+		websWrite(wp,"<th>PLC ID</th>");
 		websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.devip)</script></th>");
 		websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.devport)</script></th>");
-#ifdef HAVE_FF6620231109EUWD
-		if(nvram_match_int(devtyp, PLC_PQMTC))
-		{
-			websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.pqmtc_sdev_id)</script></th>");
-			websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.pqmtc_chn1dev_id)</script></th>");
-			websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.pqmtc_chn2dev_id)</script></th>");
-		}
-#endif
 		if(nvram_match_int(devtyp, PLC_OPC_UA)) {
 			websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.advsetting)</script></th>");
 		}
@@ -8277,9 +6678,6 @@ void show_plc_tcp_addr_head(webs_t wp)
 			}
 #endif
 		}
-#ifdef HAVE_FF6620231109EUWD
-		if(!nvram_match_int(devtyp, PLC_PQMTC))
-#endif
 		websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.delcmd)</script></th>");
 		
 	websWrite(wp, "</tr>");
@@ -8337,18 +6735,7 @@ void ej_show_plc_tcp_devlist(webs_t wp, int argc, char_t ** argv)
 	int delimitercnt = get_delimiter_cnt(cmdlist, ',');
 	
 	wordlist = cmdlist;
-#ifdef HAVE_FF6620231109EUWD
-	if(nvram_match_int(devtyp, PLC_PQMTC))
-	{
-		if(realcount != 1)
-		{
-			realcount = 1;
-			nvram_set(cmd_cnt_s,"1");
-		}
 
-
-	}
-#endif
 	show_plc_tcp_addr_head(wp);	
 
 	foreach(word, wordlist, next) {
@@ -8361,27 +6748,10 @@ void ej_show_plc_tcp_devlist(webs_t wp, int argc, char_t ** argv)
 		char param2[32]="";
 		char param3[32]="";
 		char param4[32]="";
-#ifdef HAVE_FF6620231109EUWD
-		char devname[64]= "";
-		char sdev_id[32] = "";
-		char chn1dev_id[32] = "";
-		char chn2dev_id[32] = "";
-		if(delimitercnt >=4 && nvram_match_int(devtyp, PLC_PQMTC))
-		{
-			strcpy(devname,strsep(&port,","));
-			strcpy(devip,strsep(&port,","));
-			strcpy(devport,strsep(&port,","));
-			strcpy(sdev_id,strsep(&port,","));
-			strcpy(chn1dev_id,strsep(&port,","));
-			strcpy(chn2dev_id,strsep(&port,","));
-		}else{
-#endif
-			strcpy(devaddr,strsep(&port,","));
-			strcpy(devip,strsep(&port,","));
-			strcpy(devport,strsep(&port,","));
-#ifdef HAVE_FF6620231109EUWD
-		}
-#endif
+			
+		strcpy(devaddr,strsep(&port,","));
+		strcpy(devip,strsep(&port,","));
+		strcpy(devport,strsep(&port,","));
 		if((delimitercnt>=5)&&(SIEMENS_show_cpu_type_match(devtyp_str))) {
 			char *p;
 			DBGDUMP(LOG_LEVEL_DEBUG, LOG_LEVEL_DEBUG,"---");
@@ -8395,37 +6765,13 @@ void ej_show_plc_tcp_devlist(webs_t wp, int argc, char_t ** argv)
 			DBGDUMP(LOG_LEVEL_DEBUG, LOG_LEVEL_DEBUG,"---");
 		}
 
-#ifdef HAVE_FF6620231109EUWD
-		if(delimitercnt >=4 && nvram_match_int(devtyp, PLC_PQMTC))
-		{
-			if(count == 1)break;
-			websWrite(wp, "<tr><td>%d</td>\n", count+1);
-			websWrite(wp, "<td><input name=\"tcpdev_devname%s\" value=\"%s\" size=\"10\" maxlength=\"15\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-				chn, devname);
-			websWrite(wp, "<td><input name=\"tcpdev_devip%s\" value=\"%s\" size=\"10\" maxlength=\"24\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-				chn, devip);
-			websWrite(wp, "<td><input name=\"tcpdev_devport%s\" value=\"%s\" size=\"8\" maxlength=\"24\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-				chn, devport);
-			websWrite(wp, "<td><input name=\"tcpdev_sdevid%s\" value=\"%s\" size=\"5\" maxlength=\"10\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-				chn, sdev_id);
-			websWrite(wp, "<td><input name=\"tcpdev_chn1dev_id%s\" value=\"%s\" size=\"5\" maxlength=\"10\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-				chn, chn1dev_id);
-			websWrite(wp, "<td><input name=\"tcpdev_chn2dev_id%s\" value=\"%s\" size=\"5\" maxlength=\"10\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-				chn, chn2dev_id);
-		}else{
-#endif
-
-			websWrite(wp, "<tr><td>%d</td>\n", count+1);
-			websWrite(wp, "<td><input name=\"tcpdev_devid%d\" value=\"%s\" size=\"6\" maxlength=\"24\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-				count, devaddr);
-			websWrite(wp, "<td><input name=\"tcpdev_devip%d\" value=\"%s\" size=\"10\" maxlength=\"24\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-				count, devip);
-			websWrite(wp, "<td><input name=\"tcpdev_devport%d\" value=\"%s\" size=\"8\" maxlength=\"24\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-				count, devport);
-#ifdef HAVE_FF6620231109EUWD
-		}
-#endif
-		
+		websWrite(wp, "<tr><td>%d</td>\n", count+1);
+		websWrite(wp, "<td><input name=\"tcpdev_devid%d\" value=\"%s\" size=\"6\" maxlength=\"24\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
+			  count, devaddr);
+		websWrite(wp, "<td><input name=\"tcpdev_devip%d\" value=\"%s\" size=\"10\" maxlength=\"24\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
+			  count, devip);
+		websWrite(wp, "<td><input name=\"tcpdev_devport%d\" value=\"%s\" size=\"8\" maxlength=\"24\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
+			  count, devport);
 		if(nvram_match_int(devtyp, PLC_OPC_UA)) {
 #ifdef HAVE_SMTGW_V25
 			websWrite(wp,
@@ -8450,33 +6796,12 @@ void ej_show_plc_tcp_devlist(webs_t wp, int argc, char_t ** argv)
 			}
 #endif
 		}
-#ifdef HAVE_FF6620231109EUWD
-		if(!nvram_match_int(devtyp, PLC_PQMTC))
-#endif
 		websWrite(wp,
 			  "<td><script type=\"text/javascript\">\n//<![CDATA[\n document.write(\"<input class=\\\"button\\\" type=\\\"button\\\" value=\\\"\" + smtgw.delcmd + \"\\\" onclick=\\\"del_plc_tcp_dev_submit(this.form,%d)\\\" />\");\n//]]>\n</script></td></tr>\n",
 			  count);
 		count++;
 	}
 	for(i=count;i<realcount;i++) {
-#ifdef HAVE_FF6620231109EUWD
-		if(nvram_match_int(devtyp, PLC_PQMTC))
-		{
-			websWrite(wp, "<tr><td>%d</td>\n", count+1);
-			websWrite(wp, "<td><input name=\"tcpdev_devname%s\" value=\"%s\" size=\"20\" maxlength=\"34\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-				chn, "");
-			websWrite(wp, "<td><input name=\"tcpdev_devip%s\" value=\"%s\" size=\"10\" maxlength=\"24\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-				chn, "");
-			websWrite(wp, "<td><input name=\"tcpdev_devport%s\" value=\"%s\" size=\"8\" maxlength=\"24\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-				chn, "");
-			websWrite(wp, "<td><input name=\"tcpdev_sdevid%s\" value=\"%s\" size=\"10\" maxlength=\"26\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-				chn, "");
-			websWrite(wp, "<td><input name=\"tcpdev_chn1dev_id%s\" value=\"%s\" size=\"10\" maxlength=\"26\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-				chn, "");
-			websWrite(wp, "<td><input name=\"tcpdev_chn2dev_id%s\" value=\"%s\" size=\"10\" maxlength=\"26\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-				chn, "");
-		}else{
-#endif
 		websWrite(wp, "<tr><td>%d</td>\n", i+1);
 
 		websWrite(wp, "<td><input name=\"tcpdev_devid%d\" value=\"%s\" size=\"6\" maxlength=\"24\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
@@ -8485,9 +6810,6 @@ void ej_show_plc_tcp_devlist(webs_t wp, int argc, char_t ** argv)
 			  i, "");
 		websWrite(wp, "<td><input name=\"tcpdev_devport%d\" value=\"%s\" size=\"8\" maxlength=\"24\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
 			  i, "");
-#ifdef HAVE_FF6620231109EUWD
-		}
-#endif
 		if(SIEMENS_show_cpu_type_match(devtyp_str)) {
 			ej_show_s7300_cpu_type(wp, i, "1");
 			websWrite(wp, "<td><input name=\"framecout%d\" value=\"%s\" size=\"3\" maxlength=\"4\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
@@ -8510,9 +6832,6 @@ void ej_show_plc_tcp_devlist(webs_t wp, int argc, char_t ** argv)
 		/*if(nvram_match(devtyp, "38")) {
 			websWrite(wp,"document.write(\"<input class=\\\"button\\\" type=\\\"button\\\" value=\\\"\" + smtgw.advsetting + \"\\\" onclick=\\\"window.location.href='/opcadv.asp?index=%s'\\\" />\");\n", devaddr);
 		}*/
-#ifdef HAVE_FF6620231109EUWD
-		if(!nvram_match_int(devtyp, PLC_PQMTC))
-#endif
 		websWrite(wp,
 			  "<td><script type=\"text/javascript\">\n//<![CDATA[\n document.write(\"<input class=\\\"button\\\" type=\\\"button\\\" value=\\\"\" + smtgw.delcmd + \"\\\" onclick=\\\"del_plc_tcp_dev_submit(this.form,%d)\\\" />\");\n//]]>\n</script></td></tr>\n",
 			  i);
@@ -8525,13 +6844,6 @@ void ej_show_tcpplc_devlist(webs_t wp, int argc, char_t ** argv)
 	int chn = atoi(nvram_safe_get("chn"));
 	char devtyp[32]="";
 	sprintf(devtyp, "devtyp%s", nvram_safe_get("chn"));
-
-	char aplpro[32]="";
-	sprintf(aplpro, "aplpro%s", nvram_safe_get("chn"));
-
-	APP_TRACE("%s:%s, argv[0]:%s", aplpro, nvram_safe_get(aplpro), argv[0]);
-	if(!nvram_match(aplpro, argv[0])) return;
-	
 #ifdef HAVE_FF77300000086E5A_RELAY
 	if(nvram_match_int(devtyp, PLC_MDBS_RTU)||nvram_match_int(devtyp, PLC_MDBS_TCP)) {
 		;
@@ -8550,15 +6862,8 @@ void ej_show_tcpplc_devlist(webs_t wp, int argc, char_t ** argv)
 
 	websWrite(wp, "<script type=\"text/javascript\">\n");
 	websWrite(wp, "//<![CDATA[\n");
-#ifdef HAVE_FF6620231109EUWD
-	if(!nvram_match_int(devtyp, PLC_PQMTC))
-	{
-#endif
-		websWrite(wp,"document.write(\"<input class=\\\"button\\\" type=\\\"button\\\" value=\\\"\" + smtgw.adddev + \"\\\" onclick=\\\"add_plc_tcp_dev_submit(this.form)\\\" />\");\n");
-#ifdef HAVE_FF6620231109EUWD
-	}
-#endif
 
+	websWrite(wp,"document.write(\"<input class=\\\"button\\\" type=\\\"button\\\" value=\\\"\" + smtgw.adddev + \"\\\" onclick=\\\"add_plc_tcp_dev_submit(this.form)\\\" />\");\n");
 	websWrite(wp,"document.write(\"<input class=\\\"button\\\" type=\\\"button\\\" value=\\\"\" + smtgw.savedata + \"\\\" onclick=\\\"save_plc_tcp_dev_submit(this.form)\\\" />\");\n");
 	
 	if(nvram_match_int(devtyp, PLC_OPC_UA)) {
@@ -8790,7 +7095,7 @@ void show_mbus_table_head(webs_t wp)
     colspan = "11";
 #elif defined(HAVE_FF62535000239393_ROUERT) || defined(HAVE_FF625310004168A1_AKS)
     colspan = "11";
-#elif defined(HAVE_FF62544000359005) || defined(HAVE_FF3620220217P3WK) || defined(HAVE_FF59202101221IBC)
+#elif defined(HAVE_FF62544000359005) || defined(HAVE_FF3620220217P3WK) 
 	colspan = "8";
 #endif
 	websWrite(wp, "<tr><th colspan=\"%s\">CJT188</th></tr>",colspan);
@@ -8821,10 +7126,6 @@ void show_mbus_table_head(webs_t wp)
 #endif
 #ifdef HAVE_FF62544000359005
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.eqpId)</script></th>");
-#endif
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.portid)</script></th>");
-#ifdef HAVE_FF59202101221IBC
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.unit)</script></th>");
 #endif
 #ifdef HAVE_LK
 	show_change_checkbox(wp);
@@ -8901,6 +7202,7 @@ void show_mbus_cmd_list(webs_t wp, int idx)
 #ifdef HAVE_FF62544000359005
 		char eqpId[128]="";
 #endif
+<<<<<<< HEAD
 #ifdef HAVE_FF59202101221IBC
 		char unit[10] = "";
 #endif
@@ -9158,89 +7460,50 @@ void show_snmp_cmd_list(webs_t wp)
 	show_snmp_table_head(wp);
 	int cmd_cnt = 0;
 	foreach(word, wordlist, next) {
+=======
+>>>>>>> 2181547... Add smart gateway mqtt config save
 		char *port = word;
 		cmd_cnt++;
-		if(!isdisplay(cmd_cnt, realcount)) {
+		if(!isdisplay(cmd_cnt, realcount))
+		{
 			count++;
 			continue;
 		}
-		memset(&opc_pa, 0, sizeof(opc_pa));
-		o = &opc_pa;
+#ifdef HAVE_FF6251100081521B
+		strcpy(devname, strsep(&port, ","));
+		strcpy(sysid, strsep(&port, ","));
+#elif HAVE_FF62536000162198_2
+		strcpy(gwSn, strsep(&port, ","));
+		strcpy(limit, strsep(&port, ","));
+#elif defined(HAVE_FF1620210517M635) || defined(HAVE_FF3620220217P3WK)
+        strcpy(groupID, strsep(&port, ","));
+#elif HAVE_FF62535000239393_FG100
+        strcpy(service_name, strsep(&port, ","));
+#elif HAVE_FF625310004168A1_AKS
+		strcpy(deviceID, strsep(&port, ","));
+#endif
+		strcpy(devaddr, strsep(&port, ","));
+		strcpy(datanam, strsep(&port, ","));
+		strcpy(instrument_type, strsep(&port, ","));
+		strcpy(rdwr, strsep(&port, ","));
+		strcpy(portid, strsep(&port, ","));
+#ifdef HAVE_FF9020230208426O
+		strcpy(threshold, strsep(&port, ","));
+		strcpy(threshold_condition, strsep(&port, ","));
+		strcpy(eventyp, strsep(&port, ","));
+#endif
+#ifdef HAVE_FF62544000359005
+		strcpy(eqpId, strsep(&port, ","));
+#endif
+#ifdef HAVE_LK
+			char enb[32]="";
+			strcpy(enb, strsep(&port, ","));
+#endif
+#if defined(HAVE_FF2620201009IRML)||defined(HAVE_FF9920230928Z1M9)
+            strcpy(devicename, strsep(&port, ","));
+#endif
 
-		strcpy(o->devaddr, strsep(&port, ","));
-       	strcpy(o->oid, strsep(&port, ","));
-		strcpy(o->ro_community, strsep(&port, ","));
-		strcpy(o->rw_community, strsep(&port, ","));
-		strcpy(o->portid, strsep(&port, ","));
-		char *pSnmpRw = strsep(&port, ",");
-		if(pSnmpRw != NULL)	strcpy(o->snmp_rw, pSnmpRw);
-		show_snmp_elm(wp, count, &port, o);
-
-		count++;
-	}
-
-	for (i = count; i < realcount; i++){
-		cmd_cnt++;
-		if(!isdisplay(cmd_cnt, realcount)) {
-			continue;
-		}
-		memset(&opc_pa, 0, sizeof(opc_pa));
-		o = &opc_pa;
-		show_snmp_elm(wp, i,NULL, o);
-	}
-}
-
-void ej_show_snmp_tcp_devlist(webs_t wp, int argc, char_t ** argv)
-{
-	int i,count = 0;
-	char word[256]="";
-	char *next, *wordlist;
-	char cmd_cnt_s[32]="";
-	char chn[4] = "";
-	strcpy(chn,nvram_safe_get("chn"));
-	
-	sprintf(cmd_cnt_s, "tcpdev_cnt%s", chn);
-	char cmd_buf[32]="";
-	sprintf(cmd_buf, "tcpdev_list%s", chn);
-	char cmdlist[MAXLEN] = "";
-	strcpy(cmdlist,nvram_safe_get(cmd_buf));
-
-	char devtyp[32]="";
-	sprintf(devtyp, "devtyp%s", nvram_safe_get("chn"));
-	char devtyp_str[10]="";
-	strcpy(devtyp_str, nvram_safe_get(devtyp));
-
-	int realcount = atoi(nvram_safe_get(cmd_cnt_s));
-
-	int delimitercnt = get_delimiter_cnt(cmdlist, ',');
-	
-	wordlist = cmdlist;
-
-	show_plc_tcp_addr_head(wp);	
-
-	foreach(word, wordlist, next) {
-		char *port = word;
-		char devaddr[64]="";
-		char devip[32]="";
-		char devport[32]="";
-
-		char param1[32]="";
-		char param2[32]="";
-		char param3[32]="";
-		char param4[32]="";
-			
-		strcpy(devaddr,strsep(&port,","));
-		strcpy(devip,strsep(&port,","));
-		strcpy(devport,strsep(&port,","));
-		if((delimitercnt>=5)&&(SIEMENS_show_cpu_type_match(devtyp_str))) {
-			char *p;
-			APP_TRACE("[%s](%d)", __func__, __LINE__);
-			if(p=strsep(&port,",")) strcpy(param1, p);
-			if(p=strsep(&port,",")) strcpy(param2, p);
-			if(p=strsep(&port,",")) strcpy(param3, p);
-			APP_TRACE("[%s](%d)", __func__, __LINE__);
-		}
-
+<<<<<<< HEAD
 		websWrite(wp, "<tr><td>%d</td>\n", count+1);
 		websWrite(wp, "<td><input name=\"tcpdev_devid%d\" value=\"%s\" size=\"6\" maxlength=\"24\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
 			  count, devaddr);
@@ -9300,78 +7563,91 @@ void ej_show_snmp_tcp_devlist(webs_t wp, int argc, char_t ** argv)
 			websWrite(wp,"<td><input name=\"eqpId%d%d\" value=\"%s\" size=\"8\" maxlength=\"24\"	/></td>",idx, i, "");
 =======
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
+=======
+	     show_index_by_string(wp, count, "mbus");
+#ifdef HAVE_FF6251100081521B
+	     websWrite(wp,"<td><input name=\"staname%d%d\" value=\"%s\" size=\"4\" maxlength=\"24\"	/></td>",idx, count, devname);
+	     websWrite(wp,"<td><input name=\"sysid%d%d\" value=\"%s\" size=\"4\" maxlength=\"24\"	/></td>",idx, count, sysid);
+#elif HAVE_FF62536000162198_2
+		websWrite(wp,"<td><input name=\"gwSn%d%d\" value=\"%s\" size=\"8\" maxlength=\"64\"	/></td>",idx, count, gwSn);
+		websWrite(wp,"<td><input name=\"limit%d%d\" value=\"%s\" size=\"8\" maxlength=\"32\"	/></td>",idx, count, limit);
+defined(HAVE_FF1620210517M635) || defined(HAVE_FF3620220217P3WK)
+        websWrite(wp,"<td><input name=\"groupID%d%d\" value=\"%s\" size=\"8\" maxlength=\"24\"	/></td>",idx, count, groupID);
+#elif HAVE_FF62535000239393_FG100
+        websWrite(wp,"<td><input name=\"service_name%d%d\" value=\"%s\" size=\"8\" maxlength=\"64\"	/></td>",idx, count, service_name);
+#elif HAVE_FF625310004168A1_AKS
+		websWrite(wp,"<td><input name=\"deviceID%d%d\" value=\"%s\" size=\"8\" maxlength=\"64\"	/></td>",idx, count, deviceID);
 #endif
-		}
-		websWrite(wp,
-			  "<td><script type=\"text/javascript\">\n//<![CDATA[\n document.write(\"<input class=\\\"button\\\" type=\\\"button\\\" value=\\\"\" + smtgw.delcmd + \"\\\" onclick=\\\"del_plc_tcp_dev_submit(this.form,%d)\\\" />\");\n//]]>\n</script></td></tr>\n",
-			  count);
-		count++;
-	}
-	for(i=count;i<realcount;i++) {
-		websWrite(wp, "<tr><td>%d</td>\n", i+1);
-
-		websWrite(wp, "<td><input name=\"tcpdev_devid%d\" value=\"%s\" size=\"6\" maxlength=\"24\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-			  i, "");
-		websWrite(wp, "<td><input name=\"tcpdev_devip%d\" value=\"%s\" size=\"10\" maxlength=\"24\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-			  i, "");
-		websWrite(wp, "<td><input name=\"tcpdev_devport%d\" value=\"%s\" size=\"8\" maxlength=\"24\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-			  i, "");
-		if(SIEMENS_show_cpu_type_match(devtyp_str)) {
-			ej_show_s7300_cpu_type(wp, i, "1");
-			websWrite(wp, "<td><input name=\"framecout%d\" value=\"%s\" size=\"3\" maxlength=\"4\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-			  i, "0");
-			if(smtgw_nv_match_int(devtyp_str, PLC_S7_1200)) {
-				websWrite(wp, "<td><input name=\"slotcout%d\" value=\"%s\" size=\"3\" maxlength=\"4\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-				  i, "0");
-
-			}else {
-				websWrite(wp, "<td><input name=\"slotcout%d\" value=\"%s\" size=\"3\" maxlength=\"4\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>",
-				  i, "2");
-			}
-
-#ifdef HAVE_S7_200_TCP
-			if(smtgw_nv_match_int(devtyp_str, PLC_S7_SMT200_TCP)) {
-				websWrite(wp, "<td><input name=\"localtsap%d\" value=\"%s\" size=\"3\" maxlength=\"5\" onblur=\"valid_name(this,smtgw.devaddr,SPACE_NO)\" /></td>", i, "");
-			}
+		websWrite(wp,"<td><input name=\"devaddr%d%d\" value=\"%s\" size=\"12\" maxlength=\"24\"	/></td>",idx, count, devaddr);
+		websWrite(wp,"<td><input name=\"datanam%d%d\" value=\"%s\" size=\"4\" maxlength=\"24\"	/></td>",idx, count, datanam);
+		websWrite(wp,"<td><input name=\"instrument_type%d%d\" value=\"%s\" size=\"4\" maxlength=\"24\"	/></td>",idx, count, instrument_type);
+		show_rdwr_type(wp, count, rdwr,"188_rdwrtype");
+		websWrite(wp,"<td><input name=\"portid%d%d\" value=\"%s\" size=\"12\" maxlength=\"%d\"  onmouseover=\"this.title=this.value\" /></td>",idx, count, portid, DATA_ID_LEN);
+#ifdef HAVE_FF9020230208426O
+		websWrite(wp,"<td><input name=\"threshold%d%d\" value=\"%s\" size=\"4\" maxlength=\"64\"  onblur=\"smtgw_is_number(this,'')\" /></td>",idx,count, threshold);
+		show_threshold_condition_type(wp, count, threshold_condition, idx);
+		show_event_type(wp, count, eventyp, "eventyp");
 #endif
+#ifdef HAVE_FF62544000359005
+		websWrite(wp,"<td><input name=\"eqpId%d%d\" value=\"%s\" size=\"8\" maxlength=\"128\"	/></td>",idx, count, eqpId);
+#endif
+#ifdef HAVE_LK
+			show_change_report_enb(wp, count, enb, "mbus");
+>>>>>>> 2181547... Add smart gateway mqtt config save
+#endif
+            #if defined(HAVE_FF2620201009IRML)||defined(HAVE_FF9920230928Z1M9)
+            websWrite(wp,"<td><input name=\"devicename%d%d\" value=\"%s\" size=\"4\" maxlength=\"24\"	/></td>",idx, count, devicename);
+            #endif
+			count++;	
 		}
-
-		websWrite(wp,
-			  "<td><script type=\"text/javascript\">\n//<![CDATA[\n document.write(\"<input class=\\\"button\\\" type=\\\"button\\\" value=\\\"\" + smtgw.delcmd + \"\\\" onclick=\\\"del_plc_tcp_dev_submit(this.form,%d)\\\" />\");\n//]]>\n</script></td></tr>\n",
-			  i);
-	}	
+		for (i = count; i < realcount; i++)
+		{
+			cmd_cnt++;
+			if(!isdisplay(cmd_cnt, realcount)) 
+			{
+				continue;
+			}
+			show_index_by_string(wp, i, "mbus");
+#ifdef HAVE_FF6251100081521B
+			websWrite(wp,"<td><input name=\"staname%d%d\" value=\"%s\" size=\"4\" maxlength=\"24\"	/></td>",idx, i, "");
+			websWrite(wp,"<td><input name=\"mbus_sysid%d%d\" value=\"%s\" size=\"4\" maxlength=\"24\"	/></td>",idx, i, "");
+#elif HAVE_FF62536000162198_2
+		    websWrite(wp,"<td><input name=\"gwSn%d%d\" value=\"%s\" size=\"8\" maxlength=\"64\"	/></td>",idx, i, "");
+		    websWrite(wp,"<td><input name=\"limit%d%d\" value=\"%s\" size=\"8\" maxlength=\"32\"	/></td>",idx, i, "");
+#elif defined(HAVE_FF1620210517M635) || defined(HAVE_FF3620220217P3WK)
+            websWrite(wp,"<td><input name=\"groupID%d%d\" value=\"%s\" size=\"8\" maxlength=\"24\"	/></td>",idx, i, "");
+#elif HAVE_FF62535000239393_FG100
+            websWrite(wp,"<td><input name=\"service_name%d%d\" value=\"%s\" size=\"8\" maxlength=\"64\"	/></td>",idx, i, "");
+#elif HAVE_FF625310004168A1_AKS
+			websWrite(wp,"<td><input name=\"deviceID%d%d\" value=\"%s\" size=\"8\" maxlength=\"64\"	/></td>",idx, i, "");
+#endif
+			websWrite(wp,"<td><input name=\"devaddr%d%d\" value=\"%s\" size=\"12\" maxlength=\"24\"	/></td>",idx, i, "");
+			websWrite(wp,"<td><input name=\"datanam%d%d\" value=\"%s\" size=\"4\" maxlength=\"24\"	/></td>",idx, i, "");
+			websWrite(wp,"<td><input name=\"instrument_type%d%d\" value=\"%s\" size=\"4\" maxlength=\"24\"	/></td>",idx, i, "");
+			show_rdwr_type(wp, i, "","188_rdwrtype");
+			websWrite(wp,"<td><input name=\"portid%d%d\" value=\"%s\" size=\"12\" maxlength=\"%d\"  onblur=\"smtgw_valid_name(this,smtgw.portid,SPACE_NO)\"/></td>",idx, i, "", DATA_ID_LEN);
+#ifdef HAVE_FF9020230208426O
+			websWrite(wp,"<td><input name=\"threshold%d%d\" value=\"%s\" size=\"4\" maxlength=\"64\"  onblur=\"smtgw_is_number(this,'')\" /></td>",idx, i, "");
+			show_threshold_condition_type(wp, i, "", idx);
+			show_event_type(wp, i, "", "eventyp");
+#endif
+#ifdef HAVE_FF62544000359005
+			websWrite(wp,"<td><input name=\"eqpId%d%d\" value=\"%s\" size=\"8\" maxlength=\"24\"	/></td>",idx, i, "");
+#endif
+#ifdef HAVE_LK
+			show_change_report_enb(wp, i, "", "mbus");
+#endif
+            #if defined(HAVE_FF2620201009IRML)||defined(HAVE_FF9920230928Z1M9)
+            websWrite(wp,"<td><input name=\"devicename%d%d\" value=\"%s\" size=\"8\" maxlength=\"24\"	/></td>",idx, i, "");
+            #endif
+		}
 }
-void ej_show_snmpplc_devlist(webs_t wp, int argc, char_t ** argv)
+
+
+void ej_show_mbus_cmd_list(webs_t wp, int argc, char_t ** argv)
 {
-	int chn = atoi(nvram_safe_get("chn"));
-	char devtyp[32]="";
-	sprintf(devtyp, "devtyp%s", nvram_safe_get("chn"));
-
-	char aplpro[32]="";
-	sprintf(aplpro, "aplpro%s", nvram_safe_get("chn"));
-
-	APP_TRACE("%s:%s, argv[0]:%s", aplpro, nvram_safe_get(aplpro), argv[0]);
-	if(!nvram_match(aplpro, argv[0])) return;
-	
-	if(chn<6) 
-		return;
-
-	websWrite(wp, "<table class=\"table center\" >");
-	ej_show_snmp_tcp_devlist(wp,  argc,  argv);
-	websWrite(wp, "</table>");
-
-	websWrite(wp, "<script type=\"text/javascript\">\n");
-	websWrite(wp, "//<![CDATA[\n");
-
-	websWrite(wp,"document.write(\"<input class=\\\"button\\\" type=\\\"button\\\" value=\\\"\" + smtgw.adddev + \"\\\" onclick=\\\"add_plc_tcp_dev_submit(this.form)\\\" />\");\n");
-	websWrite(wp,"document.write(\"<input class=\\\"button\\\" type=\\\"button\\\" value=\\\"\" + smtgw.savedata + \"\\\" onclick=\\\"save_plc_tcp_dev_submit(this.form)\\\" />\");\n");
-	websWrite(wp,"document.write(\"<input class=\\\"button\\\" type=\\\"button\\\" value=\\\"\" + smtgw.savedata + \"\\\" onclick=\\\"save_plc_tcp_dev_submit(this.form)\\\" />\");\n");
-
-	websWrite(wp, " //]]>\n</script>\n");
-	websWrite(wp, "</select>\n");
-	websWrite(wp, "<br />\n");
+	show_mbus_cmd_list(wp, atoi(nvram_safe_get("chn")));
 }
-#endif
 
 #ifdef HAVE_IEC1012104
 int show_1012104_trans()
@@ -9400,14 +7676,6 @@ typedef struct plc_param_s {
 		char service_name[64];
 #elif HAVE_FF625310004168A1_AKS
 	char deviceID[64];
-#endif
-#ifdef HAVE_FF59202101221IBC
-	char unit[10];
-#endif
-#ifdef HAVE_FF3620220217P3WK
-	char bind_topic[10];
-	char change_type[5];
-	char change_value[10];
 #endif
 	char devaddr[48];
 	char startaddr[48];
@@ -9516,9 +7784,6 @@ void show_plc_elm_param(webs_t wp, int count, char *devtype, char *chn, char **p
 #ifdef HAVE_FF62544000359005
 		websWrite(wp,"<td><input name=\"eqpId%d\" value=\"%s\" size=\"8\" maxlength=\"24\"  /></td>",count, pa->eqpId);
 #endif
-#ifdef HAVE_FF59202101221IBC
-		websWrite(wp,"<td><input name=\"unit%d\" value=\"%s\" size=\"2\" maxlength=\"10\" onmouseover=\"this.title=this.value\"/></td>",count,pa->unit);
-#endif	
 #ifdef HAVE_FF62544000694C6D
 		char IEDName[64]="";
 		if(!port) {
@@ -9535,11 +7800,7 @@ void show_plc_elm_param(webs_t wp, int count, char *devtype, char *chn, char **p
 			  "<td><script type=\"text/javascript\">\n//<![CDATA[\n document.write(\"<input class=\\\"button\\\" type=\\\"button\\\" value=\\\"\" + smtgw.iecpoints + \"\\\" onclick=\\\"window.location.href='/mdbus_iecpoints.asp?index=%s'\\\" />\");\n//]]>\n</script></td>\n",
 			  pa->portid);
 #endif
-#ifdef HAVE_FF3620220217P3WK
-		show_bind_topic(0, wp,count,pa->bind_topic,atoi(nvram_safe_get("chn")));
-		show_change_type(0,wp,count,pa->change_type,atoi(nvram_safe_get("chn")));
-		websWrite(wp,"<td><input name=\"change_value%d%d\" value=\"%s\" size=\"4\" maxlength=\"24\"  onblur=\"smtgw_is_number(this,'')\" /></td>",atoi(nvram_safe_get("chn")),count, pa->change_value);
-#endif
+ 
 		show_comm_cust_elm(wp, count, "plc", port, port?1:0, (void *)pa);
 		 
 }
@@ -9565,14 +7826,6 @@ void ej_show_plc_cmd_list(webs_t wp, int argc, char_t ** argv)
 			show_opcua_cmd_list(wp);
 			return;
 		}
-		#ifdef HAVE_FF052023111658JO
-		else if(nvram_match_int(devtype, PLC_SNMP)) {
-			APP_TRACE("[%s](%d)", __func__, __LINE__);
-			show_snmp_cmd_list(wp);
-			APP_TRACE("[%s](%d)", __func__, __LINE__);
-			return;
-		}
-		#endif
 	}
 	else {
 		if(!(SIEMENS_PLC_Type_Match(devtype_val)||MITSUBSHI_PLC_Type_Match(devtype_val)||LS_XGB_CNET_plc_match(devtype_val)||SIEMENS_PLC_S7200_PPI_Match(devtype_val)))
@@ -9678,14 +7931,6 @@ void ej_show_plc_cmd_list(webs_t wp, int argc, char_t ** argv)
 #ifdef HAVE_FF62544000359005
 			strcpy(pa->eqpId, strsep(&port, ","));
 #endif
-#ifdef HAVE_FF3620220217P3WK
-			strcpy(pa->bind_topic, strsep(&port, ","));
-			strcpy(pa->change_type, strsep(&port, ","));
-			strcpy(pa->change_value, strsep(&port, ","));
-#endif
-#ifdef HAVE_FF59202101221IBC
-			strcpy(pa->unit, strsep(&port, ","));
-#endif
  		}
 
  		show_plc_elm_param(wp, count, devtype, chn, &port, pa);
@@ -9789,7 +8034,7 @@ void ej_show_trns_proto_subcfg(webs_t wp, int argc, char_t ** argv)
 	websWrite(wp, "//<![CDATA[\n");
 
 #if defined(HAVE_FF62544000694C6D) || defined(HAVE_FF1220210311EDSU) || defined(HAVE_FF62500000003199_HTTP) || defined(HAVE_FF3720200314Q0LX) || defined(HAVE_FF625110011401C5_HTTP) \
-	|| defined(HAVE_FF3720200421ESEJ) || defined(HAVE_FF70202304116500) || defined(HAVE_FF625310015053EB) || defined(HAVE_FF6253300015819B_HTTP) || defined(HAVE_FF59202101221IBC)
+	|| defined(HAVE_FF3720200421ESEJ) || defined(HAVE_FF70202304116500) || defined(HAVE_FF625310015053EB) || defined(HAVE_FF6253300015819B_HTTP)
 	websWrite(wp, "document.write(\"<option value=\\\"%s\\\"", "1");
 	if (nvram_match(trnsprosubsel, "1")) {
 		websWrite(wp, " selected=\\\"selected\\\"");
@@ -9803,7 +8048,6 @@ void ej_show_trns_proto_subcfg(webs_t wp, int argc, char_t ** argv)
 	}
 	websWrite(wp, ">\" + \"MQTT\" + \"</option>\");\n");
 #ifndef HAVE_FF62581000173740
-#ifndef HAVE_FF625610001202D2_FNR200
 	websWrite(wp, "document.write(\"<option value=\\\"%s\\\"", "3");
 	if (nvram_match(trnsprosubsel, "3")) {
 		websWrite(wp, " selected=\\\"selected\\\"");
@@ -9823,7 +8067,6 @@ void ej_show_trns_proto_subcfg(webs_t wp, int argc, char_t ** argv)
 	websWrite(wp,
 			  ">\" + \"WebSocket\" + \"</option>\");\n");*/
 #endif
-#endif
 #ifdef HAVE_RESTFUL
 	websWrite(wp, "document.write(\"<option value=\\\"%s\\\"", "6");
 	if (nvram_match(trnsprosubsel, "6"))
@@ -9832,7 +8075,7 @@ void ej_show_trns_proto_subcfg(webs_t wp, int argc, char_t ** argv)
 	}
 	websWrite(wp,">\" + \"RESTFUL\" + \"</option>\");\n");
 #endif
-#if defined(HAVE_FF4720211029RAQJ) || defined(HAVE_FF625320005038CF)
+#ifdef HAVE_FF4720211029RAQJ
 	websWrite(wp, "document.write(\"<option value=\\\"%s\\\"", "7");
 	if (nvram_match(trnsprosubsel, "7"))
 	{
@@ -10443,10 +8686,6 @@ void show_iec104_pointtab_head(webs_t wp)
 	websWrite(wp, "<tr>");
 	show_table_sn(wp);
 	
-#ifdef HAVE_FF5620211129SI74
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(modbus.modaddr)</script></th>");
-#endif 
-
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.dataID)</script></th>");
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.infoaddr)</script></th>");
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.reporttype)</script></th>");
@@ -10693,14 +8932,6 @@ void ej_show_iec104_pointtab(webs_t wp, int argc, char_t ** argv)
 		char infoaddr[24]="";
 		char datatype[10]="";
 
-#ifdef HAVE_FF5620211129SI74
-		char modaddr[32]="";
-		char modaddr_str[32]="";
-		strcpy(modaddr, strsep(&port, ","));
-		sprintf(modaddr_str,"modaddr%d",count);
-		nvram_set(modaddr_str,modaddr);
-#endif
-
 		strcpy(dataname, strsep(&port, ","));
 		strcpy(infoaddr, strsep(&port, ","));
 		strcpy(datatype, strsep(&port, ","));
@@ -10712,11 +8943,6 @@ void ej_show_iec104_pointtab(webs_t wp, int argc, char_t ** argv)
 
 		char portid_tmp[DATA_ID_LEN]="";
 		opc_ua_have_special_char_back(dataname, portid_tmp);
-
-#ifdef HAVE_FF5620211129SI74
-		websWrite(wp,"<td><input name=\"modaddr%d\" value=\"%s\" size=\"10\" maxlength=\"24\"  /></td>",count, modaddr);
-#endif
-
 		websWrite(wp,"<td><input name=\"dataid%d\" value=\"%s\" size=\"30\" maxlength=\"24\"  /></td>",count, portid_tmp);
 		websWrite(wp,"<td><input name=\"infoaddr%d\" value=\"%s\" size=\"6\" maxlength=\"24\"  /></td>",count, infoaddr);
 		if(nvram_match_int(trnspro, TRNS_PROTO_DNP3)) {
@@ -10735,29 +8961,6 @@ void ej_show_iec104_pointtab(webs_t wp, int argc, char_t ** argv)
 		websWrite(wp,"<td><input name=\"coef%d\" value=\"%s\" size=\"10\" maxlength=\"24\"  /></td>",count, coef);
 #endif
 		count++;
-	}
-
-	int i = 0;
-	for (i = count; i < realcount; i++){
-		cmd_cnt++;
-		if(!isdisplay_ptstab(cmd_cnt, realcount)) {
-			continue;
-		}
-		show_index_by_string(wp, i, "104");
-		websWrite(wp,"<td><input name=\"dataid%d\" value=\"%s\" size=\"30\" maxlength=\"24\"  /></td>",i, "");
-		websWrite(wp,"<td><input name=\"infoaddr%d\" value=\"%s\" size=\"6\" maxlength=\"24\"  /></td>",i, "");
-		if(nvram_match_int(trnspro, TRNS_PROTO_DNP3)) {
-			show_dnp3_data_type(wp,i, "");
-		}
-		else if(nvram_match_int(trnspro, TRNS_PROTO_BACNET_BIP)) {
-			show_bacnet_data_type(wp,i, "", "type");
-		}
-		else {
-			show_slave_data_type(wp,i, "","type");
-		}
-		#if defined(HAVE_FG100_FF78500000043BF6)||defined(HAVE_COEF_FF62535000873EBE)
-		websWrite(wp,"<td><input name=\"coef%d\" value=\"%s\" size=\"10\" maxlength=\"24\"  /></td>",i, "");
-		#endif
 	}
 	
 }
@@ -11099,17 +9302,13 @@ void show_numcompt_head(webs_t wp)
 	int curpage; 
 	int totalpage;
 	get_cur_page_numcomp(&curpage, &totalpage, "numcompt_cnt");
-#ifdef HAVE_FF6620231109EUWD
-	char *colspan = "6";
-#else
+
 	char *colspan = "5";
-#endif
+
 	websWrite(wp, "<tr><th colspan=\"%s\">page %d/total %d</th></tr>", colspan, curpage, totalpage);
 	websWrite(wp, "<tr>");
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.sn)</script></th>");
-#ifdef HAVE_FF6620231109EUWD
-	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.pqmtc_devname)</script></th>");
-#endif
+	
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.dataID)</script></th>");
 #ifdef HAVE_ROUERT_FF78500000043BF6
 	websWrite(wp,"<th>Dead band</th>");
@@ -11148,10 +9347,7 @@ void ej_show_numcompt_tab(webs_t wp)
 		char dataname[DATA_ID_LEN]="";
 		char datatype[DATA_ID_LEN]="";
 		char rpplcval[24]="";
-#ifdef HAVE_FF6620231109EUWD
-		char devname[DATA_ID_LEN]="";
-		strcpy(devname, strsep(&port, ","));
-#endif
+		
 		strcpy(dataname, strsep(&port, ","));
 		strcpy(datatype, strsep(&port, ","));
 		strcpy(rpplcval, strsep(&port, ","));
@@ -11159,22 +9355,13 @@ void ej_show_numcompt_tab(webs_t wp)
 		show_index_by_string(wp, count, "ncp");
 		char portid_tmp[DATA_ID_LEN]="";
 		opc_ua_have_special_char_back(dataname, portid_tmp);
-#ifdef HAVE_FF6620231109EUWD
-		websWrite(wp,"<td><input name=\"ncpdevname%d\" value=\"%s\" size=\"18\" maxlength=\"64\"  /></td>",count, devname);
-#endif
 		websWrite(wp,"<td><input name=\"ncpid%d\" value=\"%s\" size=\"18\" maxlength=\"64\"  /></td>",count, portid_tmp);
 		websWrite(wp,"<td><input name=\"ncptp%d\" value=\"%s\" size=\"18\" maxlength=\"64\"  /></td>",count, datatype);
 		show_change_report_enb(wp, count, rpplcval, "plcrp");
 		if(strlen(dataname)) {
-#ifdef HAVE_FF6620231109EUWD
-			websWrite(wp,
-				  "<td><script type=\"text/javascript\">\n//<![CDATA[\n document.write(\"<input class=\\\"button\\\" type=\\\"button\\\" value=\\\"\" + smtgw.edit + \"\\\" onclick=\\\"window.location.href='/numcmp_v25.asp?dataid=%s&devname=%s'\\\"/>\");\n//]]>\n</script></td></tr>\n",
-				 dataname,devname);
-#else	
 			websWrite(wp,
 				  "<td><script type=\"text/javascript\">\n//<![CDATA[\n document.write(\"<input class=\\\"button\\\" type=\\\"button\\\" value=\\\"\" + smtgw.edit + \"\\\" onclick=\\\"window.location.href='/numcmp_v25.asp?dataid=%s'\\\"/>\");\n//]]>\n</script></td></tr>\n",
 				 dataname);
-#endif
 		}
 		else {
 			websWrite(wp,"<td></td></tr>");
@@ -11192,9 +9379,7 @@ void ej_show_numcompt_tab(webs_t wp)
 			continue;
 		}
 		show_index_by_string(wp, i, "ncp");
-#ifdef HAVE_FF6620231109EUWD
-		websWrite(wp,"<td><input name=\"ncpdevname%d\" value=\"%s\" size=\"18\" maxlength=\"64\"  /></td>",i, "");
-#endif
+		
 		websWrite(wp,"<td><input name=\"ncpid%d\" value=\"%s\" size=\"18\" maxlength=\"64\"  /></td>",i, "");
 		websWrite(wp,"<td><input name=\"ncptp%d\" value=\"%s\" size=\"18\" maxlength=\"64\"  /></td>",i, "");
 		show_change_report_enb(wp, i, "", "plcrp");
@@ -11297,10 +9482,7 @@ int operation_dataid_match(char *operation_type)
 	operation_dataid_switch(tmpdata, dataid);
 	
 	DBGDUMP(LOG_LEVEL_NORMAL, LOG_LEVEL_NORMAL,"find Dataid:%s", dataid);
-#ifdef HAVE_FF6620231109EUWD
-	char dev_name[DATA_ID_LEN]="";
-	strcpy(dev_name, nvram_safe_get("devname"));
-#endif
+
 	char name[64]="";
 	char count[64]="";
 
@@ -11317,17 +9499,9 @@ int operation_dataid_match(char *operation_type)
 		
 		char dataname[64]="";
 		char operation[10]="";
-#ifdef HAVE_FF6620231109EUWD
-		char devname[10]="";
-		strcpy(devname, strsep(&port, ","));
-#endif
+
 		strcpy(dataname, strsep(&port, ","));
-#ifdef HAVE_FF6620231109EUWD
-		if(strcmp(dataname, dataid) || strcmp(dev_name, devname)) continue;
-#else
-		//if(strcmp(dataname, dataid)) continue;
-		if(!strstr(dataname, dataid)) continue;
-#endif
+		if(strcmp(dataname, dataid)) continue;
 		strsep(&port, ",");
 		strsep(&port, ",");
 #ifdef HAVE_ROUERT_FF78500000043BF6
@@ -11335,6 +9509,7 @@ int operation_dataid_match(char *operation_type)
 		strcpy(en, strsep(&port, ","));
 #endif
 		strcpy(operation, strsep(&port, ","));
+
 		DBGDUMP(LOG_LEVEL_NORMAL, LOG_LEVEL_NORMAL,"find operation:%s", operation);
 		if(!strcmp(operation, operation_type)) return 1;
 			
@@ -11352,13 +9527,11 @@ void ej_nvram_get_numcmp(webs_t wp, int argc, char_t ** argv)
 #endif
 	char dataid[64]="";
 	strcpy(dataid, nvram_safe_get("dataid"));
-#ifdef HAVE_FF6620231109EUWD
-	char devname[64]="";
-	strcpy(devname, nvram_safe_get("devname"));
-#endif
+
 	char elm[32]="";
 	strcpy(elm, argv[0]);
 	DBGDUMP(LOG_LEVEL_NORMAL, LOG_LEVEL_NORMAL,"elm:%s", elm);
+
 	char name[64]="";
 	char count[64]="";
 
@@ -11384,13 +9557,8 @@ void ej_nvram_get_numcmp(webs_t wp, int argc, char_t ** argv)
 		char true_mean[64]="";
 		char false_mean[64]="";
 #endif
-#ifdef HAVE_FF6620231109EUWD
-		char dev_name[DATA_ID_LEN]="";	
-		strcpy(dev_name, strsep(&port, ","));
-#endif
 		strcpy(dataname, strsep(&port, ","));
-		//if(strcmp(dataname, dataid)) continue;
-		if(!strstr(dataname, dataid)) continue;
+		if(strcmp(dataname, dataid)) continue;
 		strsep(&port, ",");
 		strsep(&port, ",");
 #ifdef HAVE_ROUERT_FF78500000043BF6
@@ -11404,9 +9572,9 @@ void ej_nvram_get_numcmp(webs_t wp, int argc, char_t ** argv)
 		if(p=strsep(&port, ",")) strcpy(upper_scale, p);
 		if(p=strsep(&port, ",")) strcpy(lower_scale, p);
 #ifdef HAVE_FF3320220516WJ5Q
-		if(p=strsep(&port, ",")) strcpy(smtgw_util, p);
-		if(p=strsep(&port, ",")) strcpy(true_mean, p);
-		if(p=strsep(&port, ",")) strcpy(false_mean, p);
+		strcpy(smtgw_util, strsep(&port, ","));
+		strcpy(true_mean, strsep(&port, ","));
+		strcpy(false_mean, strsep(&port, ","));
 #endif
 		//DBGDUMP(LOG_LEVEL_NORMAL, LOG_LEVEL_NORMAL,"operation:%s, upper_limit:%s,lower_limit:%s,upper_scale:%s, lower_scale:%s", operation, upper_limit,lower_limit, upper_scale, lower_scale);
 		if(!strcmp(elm, "upper_limit")) {
@@ -11551,11 +9719,6 @@ void ej_show_trns_proto(webs_t wp, int argc, char_t ** argv)
 	|| defined(HAVE_FF3720200421ESEJ) || defined(HAVE_FF70202304116500) || defined(HAVE_FF625310015053EB) || defined(HAVE_FF6253300015819B_HTTP)
 			//http
 			show_trns_protocol(wp, TRNS_PROTO_HTTP, "HTTP");
-#elif defined(HAVE_FF59202101221IBC)
-			show_trns_protocol(wp, TRNS_PROTO_HTTP, "木牛");
-#endif
-#if defined(HAVE_FF3720200421ESEJ)||defined(HAVE_FF00202408085TVK)
-			show_trns_protocol(wp, TRNS_PROTO_HTTPS, "HTTPS");
 #endif
 		}
 		else if(nvram_match(trnsprosubsel,"2"))
@@ -11570,7 +9733,7 @@ void ej_show_trns_proto(webs_t wp, int argc, char_t ** argv)
 			show_trns_protocol(wp, TRNS_PROTO_MQTT_FF, "MQTT");
 #endif
 #endif
-#if defined(HAVE_FF4020220713DNWO) || defined(HAVE_FF8620230726NQ6Q) || defined(HAVE_FF625430004416CD) ||defined(HAVE_FF3620200214HPJL)
+#ifdef HAVE_FF4020220713DNWO
 			show_trns_protocol(wp, TRNS_PROTO_CUSTOM_MQTT, "CUSTOM_MQTT");
 #endif
 #ifdef HAVE_FF62535000239393_ROUERT
@@ -11609,11 +9772,6 @@ void ej_show_trns_proto(webs_t wp, int argc, char_t ** argv)
 #ifdef HAVE_FF6251100140476E
 			show_trns_protocol(wp, TRNS_PROTO_SANY, live_translate("smtgw.sanyplatform"));
 #endif
-#ifdef HAVE_FF625610001202D2_FNR200
-                       show_trns_protocol(wp, TRNS_PROTO_ZTE_IP_SOLIDIFIED, live_translate("smtgw.zte"));
-                       show_trns_protocol(wp, TRNS_PROTO_ZTE_VXLAN, live_translate("smtgw.zte1"));
-#endif
-
 #ifdef HAVE_FF62533000243162
 			show_trns_protocol(wp, TRNS_PROTO_KANEDA, live_translate("smtgw.kaneda"));
 #endif
@@ -11624,14 +9782,7 @@ void ej_show_trns_proto(webs_t wp, int argc, char_t ** argv)
 			show_trns_protocol(wp, TRNS_PROTO_YK_MQTT, "YK_MQTT");
 #endif
 #ifdef HAVE_HUAWEI_IOTDA
-			#ifdef HAVE_FF80202210317W0A
-			show_trns_protocol(wp, TRNS_PROTO_HUAWEI_IOTDA, "华为云数字工厂");
-			#else
 			show_trns_protocol(wp, TRNS_PROTO_HUAWEI_IOTDA, "HuaWei-IoTDA");
-			#endif
-#endif
-#ifdef HAVE_FF3620220217P3WK
-			show_trns_protocol(wp, TRNS_PROTO_CY,live_translate("smtgw.cyyy"));
 #endif
 
 			if(nvram_match("mqtt_trans","1")) {
@@ -11655,11 +9806,7 @@ void ej_show_trns_proto(webs_t wp, int argc, char_t ** argv)
 #endif
 #ifdef HAVE_FF9920230928Z1M9
 			show_trns_protocol(wp, TRNS_PROTO_MQTT_ZF, live_translate("smtgw.zf_mqtt"));
-#endif
-#ifdef HAVE_IOT_PLATFORM_ACCESS_PROTOCOL
-			show_trns_protocol(wp, TRNS_IOT_PLATFORM_ACCESS_PROTOCOL, "\xe7\x89\xa9\xe8\x81\x94\xe6\x84\x9f\xe7\x9f\xa5\xe5\xb9\xb3\xe5\x8f\xb0");
-#endif
-			
+#endif	
 		}
 		else if(nvram_match(trnsprosubsel,"3"))
 		{
@@ -11684,17 +9831,9 @@ void ej_show_trns_proto(webs_t wp, int argc, char_t ** argv)
 			show_trns_protocol(wp, TRNS_PROTO_ONENET_HY, live_translate("smtgw.onenet_hy"));
 			#endif
 			#ifdef HAVE_MQTT_ONENET
-			/*show_trns_protocol(wp, TRNS_PROTO_ONENET, live_translate("smtgw.onenet"));
+			show_trns_protocol(wp, TRNS_PROTO_ONENET, live_translate("smtgw.onenet"));
 			show_trns_protocol(wp, TRNS_PROTO_ONENET_IOT, live_translate("smtgw.onenet_iot"));
-			show_trns_protocol(wp, TRNS_PROTO_ONENET_STUDIO, "oneNET Studio");*/
-			if(nvram_match("language", "chinese_simplified"))
-			{
-				show_trns_protocol(wp, TRNS_PROTO_ONENET_STUDIO, "OneNET物联网开放平台");
-			}
-			else
-			{
-				show_trns_protocol(wp, TRNS_PROTO_ONENET_STUDIO, "OneNET IoT Open Platform");
-			}
+			show_trns_protocol(wp, TRNS_PROTO_ONENET_STUDIO, "oneNET Studio");
 #endif
 #ifdef HAVE_FF6251100081521B
 			show_trns_protocol(wp, TRNS_PROTO_XASN, live_translate("smtgw.xasn"));
@@ -11724,11 +9863,7 @@ void ej_show_trns_proto(webs_t wp, int argc, char_t ** argv)
 			show_trns_protocol(wp, TRNS_PROTO_SANYUN, live_translate("smtgw.sanyun"));
 #endif
 #ifdef HAVE_HUAWEI_IOTDA
-			#ifdef HAVE_FF80202210317W0A
-			show_trns_protocol(wp, TRNS_PROTO_HUAWEI_IOTDA, "华为云数字工厂");
-			#else
 			show_trns_protocol(wp, TRNS_PROTO_HUAWEI_IOTDA, "HuaWei-IoTDA");
-			#endif
 #endif
 #ifdef HAVE_FF6253300011388E
 			show_trns_protocol(wp, TRNS_PROTO_UNILINK, live_translate("smtgw.unilink"));
@@ -11769,9 +9904,6 @@ void ej_show_trns_proto(webs_t wp, int argc, char_t ** argv)
 #ifdef HAVE_FF2220220408RFBP
 			show_trns_protocol(wp, TRNS_PROTO_TXY, live_translate("smtgw.txy_mqtt"));
 #endif
-#ifdef HAVE_FF62532000562275_JETLINK
-			show_trns_protocol(wp, TRNS_PROTO_JETLINKS, live_translate("smtgw.jetlinks_mqtt"));
-#endif
 #ifdef HAVE_MQTT_CGY2
 			show_trns_protocol(wp, TRNS_PROTO_CGY, live_translate("smtgw.cgy_mqtt"));
 #endif
@@ -11789,9 +9921,6 @@ void ej_show_trns_proto(webs_t wp, int argc, char_t ** argv)
 #endif	
 #ifdef HAVE_FF6253300015819B_MQTT
 			show_trns_protocol(wp, TRNS_PROTO_IOT_MQTT, "IOT MQTT");
-#endif	
-#ifdef HAVE_FF6253300015819B_AES
-			show_trns_protocol(wp, TRNS_PROTO_AES_MQTT, "MQTT-AES");
 #endif	
 		}else if(nvram_match(trnsprosubsel,"4")) {
 			//protocol conversion
@@ -11828,7 +9957,7 @@ void ej_show_trns_proto(webs_t wp, int argc, char_t ** argv)
 		}
 		else if(nvram_match(trnsprosubsel,"7"))
 		{
-#if defined(HAVE_FF4720211029RAQJ) || defined(HAVE_FF625320005038CF)
+#ifdef HAVE_FF4720211029RAQJ
 			//http server
 			show_trns_protocol(wp, TRNS_PROTO_HTTP_SERVER, "HTTP SERVER");
 #endif
@@ -12053,7 +10182,7 @@ void show_opcua_table_head(webs_t wp)
 
 
 	char *colspan = "9";
-#if defined(HAVE_COEF_FF62533000163F5A) || defined(HAVE_FF62544000359005) || defined(HAVE_FF3620220217P3WK) || defined(HAVE_FF59202101221IBC)
+#if defined(HAVE_COEF_FF62533000163F5A) || defined(HAVE_FF62544000359005) || defined(HAVE_FF3620220217P3WK)
 	colspan = "10";
 #elif defined(HAVE_FF9020230208426O)
 	colspan = "12";
@@ -12091,9 +10220,6 @@ void show_opcua_table_head(webs_t wp)
 #endif
 #ifdef HAVE_FF62544000359005
 		websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.eqpId)</script></th>");
-#endif
-#ifdef HAVE_FF59202101221IBC
-		websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.unit)</script></th>");
 #endif
 		show_change_checkbox(wp);
 
@@ -12143,10 +10269,8 @@ typedef struct opc_ua_pa_s {
 	char NsIndex[32];
 	char datatype[32];
 	char Identfier[256];
-#ifdef HAVE_FF59202101221IBC
-	char unit[10];
-#endif	
-	char portid[256];
+	
+	char portid[DATA_ID_LEN];
 	char nodeclass[24];
 #ifdef HAVE_FF9020230208426O
 	char threshold[64];
@@ -12174,7 +10298,7 @@ void show_opc_ua_elm(webs_t wp, int count, char **port, opc_ua_pa_t *o)
 	websWrite(wp,"<td><input name=\"opcua_deviceID%d\" value=\"%s\" size=\"4\" maxlength=\"64\"  /></td>",count, o->deviceID);
 #endif
 	websWrite(wp,"<td><input name=\"opcua_staaddr%d\" value=\"%s\" size=\"4\" maxlength=\"24\"  /></td>",count, o->devaddr);
-	show_s7_data_type( wp, count, o->datatype, "plc_datatype","");
+	show_s7_data_type( wp, count, o->datatype, "opcua_datatype","");
 	websWrite(wp,"<td><input name=\"opcua_ns%d\" value=\"%s\" size=\"2\" maxlength=\"12\"  /></td>",count, o->NsIndex);
 	show_opcua_IdentfierType(wp, count, o->IdentfierType, "opcua_idt");
 	
@@ -12188,9 +10312,6 @@ void show_opc_ua_elm(webs_t wp, int count, char **port, opc_ua_pa_t *o)
 #endif
 #ifdef HAVE_FF62544000359005
 	websWrite(wp,"<td><input name=\"eqpId%d\" value=\"%s\" size=\"4\" maxlength=\"128\"  /></td>",count, o->eqpId);
-#endif
-#ifdef HAVE_FF59202101221IBC
-	websWrite(wp,"<td><input name=\"unit%d\" value=\"%s\" size=\"2\" maxlength=\"10\"  onmouseover=\"this.title=this.value\" /></td>",count, o->unit);
 #endif
 	show_comm_cust_elm(wp, count, "opcua", port, port?1:0, (void *)o);
 		
@@ -12241,7 +10362,6 @@ void show_opcua_cmd_list(webs_t wp)
 		o = &opc_pa;
 		
 		char Identfier[256]="";
-		char dataid[256]="";
 #if defined(HAVE_FF1620210517M635) || defined(HAVE_FF9920221027C2KV) || defined(HAVE_FF3620220217P3WK)
         strcpy(o->groupID, strsep(&port, ","));
 #elif HAVE_FF62535000239393_ROUERT
@@ -12258,8 +10378,7 @@ void show_opcua_cmd_list(webs_t wp)
 		opc_ua_have_special_char_back(Identfier, o->Identfier);
 		DBGDUMP(LOG_LEVEL_NORMAL, LOG_LEVEL_NORMAL,"Identfier2:%s", o->Identfier);
 		//strcpy(nodeclass, strsep(&port, ","));
-		strcpy(dataid, strsep(&port, ","));
-		opc_ua_have_special_char_back(dataid, o->portid);
+		strcpy(o->portid, strsep(&port, ","));
 #ifdef HAVE_FF9020230208426O
 		strcpy(o->threshold, strsep(&port, ","));
 		strcpy(o->threshold_condition, strsep(&port, ","));
@@ -12267,9 +10386,6 @@ void show_opcua_cmd_list(webs_t wp)
 #endif
 #ifdef HAVE_FF62544000359005
 		strcpy(o->eqpId, strsep(&port, ","));
-#endif
-#ifdef HAVE_FF59202101221IBC
-		strcpy(o->unit, strsep(&port, ","));
 #endif
 		show_opc_ua_elm(wp, count, &port, o);
 
@@ -12321,8 +10437,12 @@ void show_FF6251100140476E(webs_t wp)
 #endif
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 #if defined( HAVE_FNR130)||defined(HAVE_FNR120_CMIOT_MR880)
+=======
+#ifdef HAVE_FNR130
+>>>>>>> 2181547... Add smart gateway mqtt config save
 void show_fnr130_menubox_tab(webs_t wp)
 {
 				
@@ -12356,37 +10476,16 @@ void show_mtk7622_menubox_tab(webs_t wp)
 #endif
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 #if defined(HAVE_QCA9531) || defined(HAVE_FF3720200421ESEJ_R100)|| defined(HAVE_FF2820220530I7RW_R100V2) ||defined(HAVE_FF85900000052250)
+=======
+#if defined(HAVE_QCA9531) || defined(HAVE_FF3720200421ESEJ_R100)|| defined(HAVE_FF2820220530I7RW_R100V2)
+>>>>>>> 2181547... Add smart gateway mqtt config save
 void show_f3x26q_tab(webs_t wp)
 {
 	websWrite(wp,"<li id=\"one1\" onclick=\"openTab(this.form,'1')\" class=\"hover\">COM1</li>");
 	show_eth_menu(wp);
-}
-#endif
-#ifdef HAVE_FF3620220217P3WK
-void ej_show_pointgroup_menubox_tab(webs_t wp)
-{
-	int fixnum = 6;
-
-	int i = 0, j=0;
-	int cnt = atoi(nvram_safe_get("pointgroupcnt"));
-	char groupchn[10] = "";
-	strcpy(groupchn,nvram_safe_get("groupchn"));
-	if(strlen(groupchn) <= 0)
-		nvram_set("groupchn","1");
-	if(cnt<=1) {
-		cnt = 1;
-		nvram_set("pointgroupcnt","1");
-
-		websWrite(wp,"<li id=\"one1\" onclick=\"openGroupTab(this.form,'1')\"  class=\"hover\">分组1</li>");
-		return;
-	}
-	
-	for(i=0;i<cnt;i++) {
-		websWrite(wp,"<li id=\"one%d\" onclick=\"openGroupTab(this.form,'%d')\" >分组%d</li>", 1+i, 1+i, 1+i);
-		
-	}
 }
 #endif
 
@@ -12397,12 +10496,16 @@ void ej_show_menubox_tab(webs_t wp, int argc, char_t ** argv)
 #if HAVE_FF6251100140476E
 	show_FF6251100140476E(wp);
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 #elif defined(HAVE_FNR130)||defined(HAVE_FNR120_CMIOT_MR880)
+=======
+#elif HAVE_FNR130
+>>>>>>> 2181547... Add smart gateway mqtt config save
 	show_fnr130_menubox_tab(wp);
 #elif  HAVE_IPQ4019
 	show_fnr100_menubox_tab(wp);
-#elif defined(HAVE_QCA9531) || defined(HAVE_FF3720200421ESEJ_R100) || defined(HAVE_FF2820220530I7RW_R100V2) ||defined(HAVE_FF85900000052250)
+#elif defined(HAVE_QCA9531) || defined(HAVE_FF3720200421ESEJ_R100) || defined(HAVE_FF2820220530I7RW_R100V2)
 	show_f3x26q_tab(wp);
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
 #elif HAVE_MTK7622
@@ -12422,14 +10525,14 @@ void ej_show_menubox_tab(webs_t wp, int argc, char_t ** argv)
 #ifdef HAVE_SMTGW_LORA
     websWrite(wp,"<li id=\"one2\" onclick=\"openTab(this.form,'2')\" >LORA</li>");
 #endif
-#if !(defined(HAVE_FF62533000369DBD_F3x26) || defined(HAVE_FF79100000068288) || defined(HAVE_SMTGW_R100)||defined(HAVE_IPQ4019)||defined(HAVE_QCA9531)|| defined(HAVE_FF3720200421ESEJ_R100)||defined(HAVE_SMTGW_R200) || defined(HAVE_SMTGW_3X36) || defined(HAVE_SMTGW_LORA) || defined(HAVE_FF77202203077N74))
+#if !(defined(HAVE_SMTGW_R100)||defined(HAVE_IPQ4019)||defined(HAVE_QCA9531)|| defined(HAVE_FF3720200421ESEJ_R100)||defined(HAVE_SMTGW_R200) || defined(HAVE_SMTGW_3X36) || defined(HAVE_SMTGW_LORA))
 	websWrite(wp,"<li id=\"one2\" onclick=\"openTab(this.form,'2')\" >COM2</li>");
 	websWrite(wp,"<li id=\"one3\" onclick=\"openTab(this.form,'3')\" >COM3</li>");
 #ifndef HAVE_FF62543000115AD4
 	websWrite(wp,"<li id=\"one4\" onclick=\"openTab(this.form,'4')\" >COM4</li>");
 #endif
 #endif
-#if !(defined(HAVE_F3x26TB_SER) || defined(HAVE_SMTGW_LORA) || defined(HAVE_SMTGW_R100) || defined(HAVE_FF79100000068288) || defined(HAVE_FF62533000369DBD_F3x26) || defined(HAVE_SMTGW_R200) || defined(HAVE_FF77202203077N74))
+#if !(defined(HAVE_F3x26TB_SER) || defined(HAVE_SMTGW_LORA) || defined(HAVE_SMTGW_R100))
 #if	!defined(HAVE_IPQ4019)
 	websWrite(wp,"<li id=\"one5\" onclick=\"openTab(this.form,'5')\" >COM5</li>");
 #endif
@@ -12449,119 +10552,6 @@ void ej_show_menubox_tab(webs_t wp, int argc, char_t ** argv)
 #endif
 
 }
-#ifdef HAVE_FF3620220217P3WK
-#define MAX_TOPIC_CNT 10
-void ej_show_topic_options(webs_t wp, int argc, char_t ** argv)
-{
-	int i = 0;
-	char topiccnt[10] = "";
-	sprintf(topiccnt,"topiccnt%s",nvram_safe_get("datasvrchn"));
-	for(i=1;i<=MAX_TOPIC_CNT;i++) {
-		char cntstr[10]="";
-		sprintf(cntstr,"%d", i);
-		websWrite(wp, "document.write(\"<option value=\\\"%s\\\"", cntstr);
-		if (nvram_match(topiccnt, cntstr)) {
-			websWrite(wp, " selected=\\\"selected\\\"");
-		}
-		websWrite(wp,
-				  ">\" + \"%s\" + \"</option>\");\n", cntstr);
-	}
-}
-
-void show_bind_topic(int flag, webs_t wp, int count, char *topic_value, int idx)
-{
-	websWrite(wp, "<td><select name=");
-	websWrite(wp, "\"bind_topic%d%d\">\n", idx,count);
-	websWrite(wp, "<script type=\"text/javascript\">\n");
-		
-	websWrite(wp, "//<![CDATA[\n");
-	s_select_option_t sl[50];
-	int centcnt = atoi(nvram_safe_get("centercnt"));
-	int topiccnt = 0;
-	char pub_topic[128] = "";
-	//char pub_topic_value[20] = "";
-	char lab[256] = "";
-
-	char topiccnt_val[10] = "";
-	for(int i = 0; i < centcnt;i++)
-	{
-		sprintf(topiccnt_val,"topiccnt%d",i+1);
-		int topiccnt_i = atoi(nvram_safe_get(topiccnt_val));
-		for(int j = 0; j < topiccnt_i;j++)
-		{
-			sprintf(pub_topic,"pub_topic%d%d",i+1,j);
-			//sprintf(pub_topic_value,"%d%d",i+1,j);
-			if(strlen(nvram_safe_get(pub_topic)) > 0)
-			{
-				sprintf(lab,"数据中心%dTopic%d:{%s}",i+1,j+1,nvram_safe_get(pub_topic));
-				sl[topiccnt].option_val = (char*)malloc(10*sizeof(char));
-				sl[topiccnt].option_lab = (char*)malloc(256*sizeof(char));
-				sl[topiccnt].curval = (char*)malloc(10*sizeof(char));
-				sprintf(sl[topiccnt].option_val,"%d%d",i+1,j);
-				//strcpy(sl[topiccnt].option_val,pub_topic_value);
-				strcpy(sl[topiccnt].option_lab,lab);
-				strcpy(sl[topiccnt].curval,topic_value);
-				topiccnt++;
-			}
-		}
-	}
-	for(int k=0;k<topiccnt;k++) {
-		smtgw_show_select_option(wp, &sl[k]);
-	}
-
-	if(topiccnt == 0)
-	{
-		websWrite(wp, "document.write(\"<option value=\\\"%s\\\" selected=\\\"selected\\\">\" + \"%s\" + \"</option>\");\n","00","无");
-	
-	}
-	websWrite(wp, " //]]>\n</script>\n");
-	websWrite(wp, "</select>\n");
-	websWrite(wp, "</td>");
-
-_mem_free:
-	for(int ii = 0; ii < topiccnt;ii++)
-	{
-		if(sl[ii].option_val != NULL)
-			free(sl[ii].option_val);
-
-		if(sl[ii].option_lab != NULL)
-			free(sl[ii].option_lab);
-
-		if(sl[ii].curval != NULL)
-			free(sl[ii].curval);
-	}
-}
-void show_change_type(int flag, webs_t wp, int count, char *change_type_value, int idx)
-{
-	websWrite(wp, "<td><select name=");
-	// if(flag) {
-	// 	unsigned char devtype[32]="";
-	// 	sprintf(devtype, "devtyp%s", nvram_safe_get("chn"));
-	// 	websWrite(wp, "\"datatype00\" id=\"datatype00\" onchange=\"batch_add_datatype_change(%s,%s,'None')\" >\n",nvram_safe_get("chn"),nvram_safe_get(devtype));
-		
-	// }
-	// else {
-		websWrite(wp, "\"change_type%d%d\">\n", idx,count);
-	//}
-	websWrite(wp, "<script type=\"text/javascript\">\n");
-		
-	websWrite(wp, "//<![CDATA[\n");
-
-	s_select_option_t sl[]={
-		{"1","smtgw.increase", change_type_value}, {"2","smtgw.reduce", change_type_value},
-	};
-	int cnt= sizeof(sl)/sizeof(sl[0]);
-	int i;
-	for(i=0;i<cnt;i++) {
-		smtgw_show_select_option(wp, &sl[i]);
-	}
-
-	websWrite(wp, " //]]>\n</script>\n");
-	websWrite(wp, "</select>\n");
-	websWrite(wp, "</td>");
-}
-#endif
-
 
 void ej_show_center_options(webs_t wp, int argc, char_t ** argv)
 {
@@ -12579,28 +10569,6 @@ void ej_show_center_options(webs_t wp, int argc, char_t ** argv)
 	}
 
 }
-
-#ifdef HAVE_FF3620220217P3WK
-void ej_show_mult_topic_input(webs_t wp, int argc, char_t ** argv)
-{
-	int i = 0;
-	char topiccnt[10] = "";
-	char datasvrchn[10] = "";
-	strcpy(datasvrchn,nvram_safe_get("datasvrchn"));
-	sprintf(topiccnt,"topiccnt%s",datasvrchn);
-
-	int cnt = atoi(nvram_safe_get(topiccnt));
-	char pub_topic[10] = "";
-	for(i=0;i<cnt;i++) {
-		sprintf(pub_topic,"pub_topic%s%d",datasvrchn,i);
-		websWrite(wp, "<div class= \"setting\" id=\"id_pubtopic%d\">",i);
-		websWrite(wp, "<div class = \"label\">Publish Topic %d</div>",i+1);
-		websWrite(wp, "<input name=\"%s\" size=\"25\" maxlength=\"80\" value=\"%s\"/>",pub_topic,nvram_safe_get(pub_topic));
-		websWrite(wp, "</div>");
-		
-	}
-}
-#endif
 
 void ej_show_datasvr_menubox_tab(webs_t wp, int argc, char_t ** argv)
 {
@@ -12654,9 +10622,7 @@ void show_remote_address(webs_t wp)
     char port_s[24]="";
     sprintf(port_s, "ser_switch_port%s", nvram_safe_get("datasvrchn"));
     #endif
-#ifdef HAVE_IOT_PLATFORM_ACCESS_PROTOCOL
-	show_center_enable(wp);
-#endif	
+	
 	websWrite(wp, "<div id=\"id_remote_client\">");
 	
 	//if(!nvram_match_int(trnspro,TRNS_PROTO_ALI_YUN)) {
@@ -12705,9 +10671,6 @@ void show_listen_port(webs_t wp)
 
 void show_modbus_addr(webs_t wp)
 {
-#ifdef HAVE_FF5620211129SI74
-	return;
-#endif
     #ifdef HAVE_FF13202108201D1M
     char trnspro[64]="";
     sprintf(trnspro, "trnspro%s", nvram_safe_get("datasvrchn"));
@@ -13519,12 +11482,6 @@ void show_datastore(webs_t wp)
 	}
 	websWrite(wp, ">\"  + \"TF\" + \"</option>\");\n");
 
-	websWrite(wp, "document.write(\"<option value=\\\"%s\\\"", "4");
-	if (nvram_match(store_mode, "4")) {
-			websWrite(wp, " selected=\\\"selected\\\"");
-	}
-	websWrite(wp, ">\"  + \"EMMC\" + \"</option>\");\n");
-
 	#ifdef HAVE_FF3920230828PADJ
 	websWrite(wp, "document.write(\"<option value=\\\"%s\\\"", "3");
 	if (nvram_match(store_mode, "3")) {
@@ -13642,7 +11599,7 @@ char* read_x509_text(char* lpCertData,int ulDataLen){
 	BUF_MEM *bptr;
 	BIO_get_mem_ptr(mem, &bptr);
 	BIO_set_close(mem, BIO_NOCLOSE);
-	BIO_free(mem);/* BIO_free() ï¿½ï¿½ï¿½Í·ï¿½BUF_MEMï¿½á¹¹ */
+	BIO_free(mem);/* BIO_free() ���ͷ�BUF_MEM�ṹ */
 
 	char* text_data = malloc(strlen(bptr->data) + 1);
 	strcpy(text_data,bptr->data);
@@ -13665,7 +11622,7 @@ char* read_rsa_text(char* lpCertData,int ulDataLen){
 	BUF_MEM *bptr;
 	BIO_get_mem_ptr(mem, &bptr);
 	BIO_set_close(mem, BIO_NOCLOSE);
-	BIO_free(mem);/* BIO_free() ï¿½ï¿½ï¿½Í·ï¿½BUF_MEMï¿½á¹¹ */
+	BIO_free(mem);/* BIO_free() ���ͷ�BUF_MEM�ṹ */
 
 	char* text_data = malloc(strlen(bptr->data) + 1);
 	strcpy(text_data,bptr->data);
@@ -14055,13 +12012,8 @@ void show_mqtt_ssl(webs_t wp)
 		websWrite(wp,"document.write(\"<input class=\\\"button\\\" type=\\\"button\\\" value=\\\"\" + smtgw.importca + \"\\\" onclick=\\\"window.location.href='/smtgw_mqtt_ca_v25.asp'\\\" />\");\n");		  		
 		websWrite(wp, "//]]>");
 		websWrite(wp, "</script>");
-		websWrite(wp, "</div>");
-#ifdef HAVE_FF77202203077N74
-		s_select_t sl2[]={{"Certificate Format","cer_mode","0,1","PEM,KS",-1,NULL, nvram_match_by_svrchn},};
-		smtgw_show_select_widget(wp, &sl2[0]);
-#endif
-		
-	websWrite(wp, "</div>");
+		websWrite(wp, "</div>");	
+	websWrite(wp, "</div>");	
 	websWrite(wp, "</div>");
 
 }
@@ -14529,31 +12481,7 @@ void ej_show_ali_trnsproto_cfg(webs_t wp)
 
 	websWrite(wp,"<div class=\"setting\" id =\"id_aliyun_param\">");
 	websWrite(wp,"<div class=\"setting\">");
-#ifdef HAVE_FF62532000562275_JETLINK
-	if(smtgw_nv_match_int( trnspro, TRNS_PROTO_JETLINKS ))
-	{
-		char productId[64]="";
-		char secureId[64]="";
-		char secureKey[64]="";
-		sprintf(productId, "productId%s", nvram_safe_get("datasvrchn"));
-		sprintf(secureId, "secureId%s", nvram_safe_get("datasvrchn"));
-		sprintf(secureKey, "secureKey%s", nvram_safe_get("datasvrchn"));
 
-		websWrite(wp,"<div class=\"label\">productId</div>");
-		websWrite(wp,"<input name=\"productId\" value=\"%s\" size=\"20\" maxlength=\"64\"  />",nvram_safe_get(productId));
-		websWrite(wp,"</div>");
-
-		websWrite(wp,"<div class=\"setting\">");
-		websWrite(wp,"<div class=\"label\">secureId</div>");
-		websWrite(wp,"<input name=\"secureId\" value=\"%s\" size=\"20\" maxlength=\"64\"  />",nvram_safe_get(secureId));
-		websWrite(wp,"</div>");
-
-	    websWrite(wp,"<div class=\"setting\">");
-		websWrite(wp,"<div class=\"label\">secureKey</div>");
-		websWrite(wp,"<input name=\"secureKey\" value=\"%s\" size=\"20\" maxlength=\"64\"  />",nvram_safe_get(secureKey));
-		websWrite(wp,"</div>");
-	}
-#else
 #if defined(HAVE_FF2220220408RFBP)
 	if(smtgw_nv_match_int( trnspro, TRNS_PROTO_TXY ))
 	{
@@ -14601,7 +12529,6 @@ void ej_show_ali_trnsproto_cfg(webs_t wp)
 		websWrite(wp,"<input name=\"txy_devicekey\" value=\"%s\" size=\"35\" maxlength=\"64\"  />",nvram_safe_get(txy_devicekey));
 		websWrite(wp,"</div>");
 	}
-#endif
 #endif
 	websWrite(wp,"</div>");
 #ifdef HAVE_FF62544000333442
@@ -14750,12 +12677,6 @@ void ej_show_ali_trnsproto_cfg(webs_t wp)
                       "<input class=\"spaceradio\" type=\"radio\" value=\"0\"  name=\"ali_datachange\" %s><script type=\"text/javascript\">Capture(share.disable)</script></input>\n",
                        nvram_match(ali_datachange,  "0") ?"checked=\"checked\"" : "");
 	websWrite(wp,"</div>");
-#endif
-#if defined(HAVE_FF2220220408RFBP) || defined(HAVE_FF62532000562275_JETLINK)
-	if(smtgw_nv_match_int( trnspro, TRNS_PROTO_TXY ) || smtgw_nv_match_int( trnspro, TRNS_PROTO_JETLINKS ))
-	{
-		return;
-	}
 #endif
 	websWrite(wp,"<div class=\"setting\">");
 	websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.custom_topic)</script></div>");
@@ -15095,19 +13016,6 @@ void ej_show_yfgw_trnsproto_cfg(webs_t wp)
 
 	show_datastore(wp);
 	show_mqtt_ssl(wp);
-#ifdef HAVE_FF62533000369DBD_F3x26
-	char data_status[24]="";
-	sprintf(data_status, "data_status%s", nvram_safe_get("datasvrchn"));
-	websWrite(wp,"<div class=\"setting\">");
-	websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.data_status)</script></div>");
-	websWrite(wp,
-	          "<input class=\"spaceradio\" type=\"radio\" value=\"1\"  name=\"data_status\" %s><script type=\"text/javascript\">Capture(share.enable)</script></input>&nbsp;\n",
-	          nvram_match(data_status,  "1") ?"checked=\"checked\"" : "");
-	websWrite(wp,
-	          "<input class=\"spaceradio\" type=\"radio\" value=\"0\"  name=\"data_status\" %s><script type=\"text/javascript\">Capture(share.disable)</script></input>\n",
-	          nvram_match(data_status,  "0") ?"checked=\"checked\"" : "");
-	websWrite(wp,"</div>");
-#endif
 }
 #endif
 
@@ -16119,12 +14027,6 @@ int show_mqtt_proto_match(char *trnspro)
 #ifdef HAVE_FF9920230928Z1M9
 	||smtgw_nv_match_int(trnspro,TRNS_PROTO_MQTT_ZF)
 #endif
-#ifdef HAVE_FF3620220217P3WK
-	||smtgw_nv_match_int(trnspro,TRNS_PROTO_CY)
-#endif
-#ifdef HAVE_IOT_PLATFORM_ACCESS_PROTOCOL
-	||smtgw_nv_match_int(trnspro,TRNS_IOT_PLATFORM_ACCESS_PROTOCOL)
-#endif
 #ifdef HAVE_FF2220220408RFBP
 	||smtgw_nv_match_int(trnspro, TRNS_PROTO_TXY)
 #endif
@@ -16143,30 +14045,14 @@ int show_mqtt_proto_match(char *trnspro)
 #ifdef HAVE_FF625310004168A1_AKS
 	||smtgw_nv_match_int(trnspro, TRNS_PROTO_AKS_MQTT)
 #endif
-#ifdef HAVE_FF62532000562275_JETLINK
-	||smtgw_nv_match_int(trnspro, TRNS_PROTO_JETLINKS)
-#endif
 #ifdef HAVE_FF6253300015819B_MQTT
 	||smtgw_nv_match_int(trnspro, TRNS_PROTO_IOT_MQTT)
-#endif	
-#ifdef HAVE_FF6253300015819B_AES
-	||smtgw_nv_match_int(trnspro, TRNS_PROTO_AES_MQTT)
 #endif	
 		)
 	{
 		return 1;
 	}
 	return 0;
-}
-
-void ej_show_mult_topic_settings(webs_t wp)
-{
-		APP_TRACE("[%s](%d)", __func__, __LINE__);
-		websWrite(wp, "<script type=\"text/javascript\">");
-		websWrite(wp, "//<![CDATA[\r\n");
-		websWrite(wp,"document.write(\"<input class=\\\"button\\\" type=\\\"button\\\" value=\\\"\" + smtgw.multtopic + \"\\\" onclick=\\\"window.location.href='/multtopic_setting.asp'\\\" />\");\n");
-		websWrite(wp, "//]]>");
-		websWrite(wp, "</script>");
 }
 
 void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
@@ -16425,9 +14311,6 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
 #ifdef HAVE_FF2220220408RFBP
 			&& !nvram_match_int(trnspro, TRNS_PROTO_TXY)
 #endif
-#ifdef HAVE_FF62532000562275_JETLINK
-			&& !nvram_match_int(trnspro, TRNS_PROTO_JETLINKS)
-#endif
             )
         {
         	#ifdef HAVE_THREE_ELEMENTS
@@ -16504,9 +14387,7 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
 #ifdef HAVE_AK_MQTT
 			||nvram_match_int(trnspro, TRNS_PROTO_MQTT_YK)
 #endif
-#ifdef HAVE_FF3620220217P3WK
-			||nvram_match_int(trnspro, TRNS_PROTO_CY)
-#endif
+
 #ifdef HAVE_FF8520230417O8CI
 			||nvram_match_int(trnspro, TRNS_PROTO_YSD_MQTT)
 #endif
@@ -16516,28 +14397,13 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
 #ifdef HAVE_FF6253300015819B_MQTT
 			||nvram_match_int(trnspro, TRNS_PROTO_IOT_MQTT)
 #endif
-#ifdef HAVE_FF6253300015819B_AES
-			||nvram_match_int(trnspro, TRNS_PROTO_AES_MQTT)
-#endif
 			||nvram_match_int(trnspro, TRNS_PROTO_HUAWEI_IOTDA)
 			)
 		{
-#if !(defined(HAVE_FF0420211209DXGL)) && !(defined(HAVE_FF8520230417O8CI)) && !(defined(HAVE_FF80202210317W0A))
+#if !(defined(HAVE_FF0420211209DXGL)) && !(defined(HAVE_FF8520230417O8CI))
 			ej_show_mqtt_topic(wp);
 #endif
 		}
-#ifdef HAVE_FF80202210317W0A
-		if(nvram_match_int(trnspro, TRNS_PROTO_HUAWEI_IOTDA))
-		{
-			ej_show_device_id(wp);
-		}
-#endif
-#ifdef HAVE_FF3620220217P3WK
-		if(nvram_match_int(trnspro, TRNS_PROTO_CY))
-		{
-			ej_show_mult_topic_settings(wp);
-		}
-#endif
 		if(!nvram_match_int(trnspro, TRNS_PROTO_XASN) 
 #ifdef HAVE_MQTT_ONENET
             && !nvram_match_int(trnspro, TRNS_PROTO_ONENET) 
@@ -16553,7 +14419,6 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
             )
 		{
 #ifdef HAVE_HUAWEI_IOTDA
-	#ifndef HAVE_FF80202210317W0A
 			if(nvram_match_int(trnspro, TRNS_PROTO_HUAWEI_IOTDA))
 			{
 				char serviceid[48]="";
@@ -16563,7 +14428,6 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
 				websWrite(wp, "<input name=\"serviceid\" size=\"40\" maxlength=\"80\" value=\"%s\"/>",nvram_safe_get(serviceid));
 				websWrite(wp, "</div>");
 			}
-	#endif
 #endif
 #ifdef HAVE_FF0420211209DXGL
 			show_FF0420211209DXGL(wp);
@@ -16633,19 +14497,6 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
         {
             ej_show_industryid(wp);
         }
-#endif
-#if defined(HAVE_ALI_IOT_MDBS_NEW) || defined(HAVE_FF2220220408RFBP) || defined(HAVE_FF62532000562275_JETLINK)
-		if(nvram_match_int(trnspro, TRNS_PROTO_ALI_YUN)
-			#ifdef HAVE_FF2220220408RFBP
-			|| nvram_match_int(trnspro, TRNS_PROTO_TXY)
-			#endif
-			#ifdef HAVE_FF62532000562275_JETLINK
-			|| nvram_match_int(trnspro, TRNS_PROTO_JETLINKS)
-			#endif
-			)
-		{
-			ej_show_ali_trnsproto_cfg(wp);
-		}
 #endif
 #ifdef HAVE_MQTT_DAZK
 		if(nvram_match_int(trnspro, TRNS_PROTO_DAZK))
@@ -16789,30 +14640,6 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
 			websWrite(wp,"</div>");
 		}
 #endif
-#ifdef HAVE_FF6253300015819B_AES
-		if(nvram_match_int(trnspro, TRNS_PROTO_AES_MQTT))
-		{
-			char enterpriseId[128] = "", aesKey[128] = "", aesIv[128] = "";
-			sprintf(enterpriseId, "enterpriseId%s", nvram_safe_get("datasvrchn"));
-			sprintf(aesKey, "aesKey%s", nvram_safe_get("datasvrchn"));
-			sprintf(aesIv, "aesIv%s", nvram_safe_get("datasvrchn"));
-			
-			websWrite(wp,"<div class=\"setting\">");
-			websWrite(wp,"<div class=\"label\">enterpriseId&nbsp;%s</div>", nvram_safe_get("datasvrchn"));
-			websWrite(wp,"<input name=\"enterpriseId\" value=\"%s\" size=\"40\" maxlength=\"128\"  />",nvram_safe_get(enterpriseId));
-			websWrite(wp,"</div>");
-	
-			websWrite(wp,"<div class=\"setting\">");
-			websWrite(wp,"<div class=\"label\">aesKey&nbsp;%s</div>", nvram_safe_get("datasvrchn"));
-			websWrite(wp,"<input name=\"aesKey\" value=\"%s\" size=\"40\" maxlength=\"128\"  />",nvram_safe_get(aesKey));
-			websWrite(wp,"</div>");
-
-			websWrite(wp,"<div class=\"setting\">");
-			websWrite(wp,"<div class=\"label\">aesIv&nbsp;%s</div>", nvram_safe_get("datasvrchn"));
-			websWrite(wp,"<input name=\"aesIv\" value=\"%s\" size=\"40\" maxlength=\"128\"  />",nvram_safe_get(aesIv));
-			websWrite(wp,"</div>");
-		}
-#endif
 
 		if(!nvram_match_int(trnspro, TRNS_PROTO_MQTT_TRNS)
 #ifdef HAVE_FF62533000233ACD
@@ -16922,28 +14749,12 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
         {
 			ej_show_slidcode(wp, argc, argv);
 		}
-#ifdef HAVE_IOT_PLATFORM_ACCESS_PROTOCOL
-		if(nvram_match_int(trnspro,TRNS_IOT_PLATFORM_ACCESS_PROTOCOL)) {
-			show_iot_platform_config(wp);
-		}
-#endif
-		
 		if(!nvram_match_int(trnspro, TRNS_PROTO_YYXT) && !nvram_match_int(trnspro, TRNS_PROTO_YUNKE_HAIRONG))
 		{
 			show_mqtt_ssl(wp);
 			ej_show_iec104_settings(wp);
 		}
-#ifdef HAVE_FF1020240627YSZ3
-		if(nvram_match_int(trnspro, TRNS_PROTO_MQTT_TRNS))
-		{
-			char heartbeat_interval[64] = "";
-			sprintf(heartbeat_interval, "heartbeat_interval%s", nvram_safe_get("datasvrchn")); 
-			websWrite(wp,"<div class=\"setting\">");
-			websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.heartbeat_interval)</script></div>");
-			websWrite(wp, "<input name=\"heartbeat_interval\" size=\"6\" maxlength=\"24\" value=\"%s\"/>",nvram_safe_get(heartbeat_interval));
-			websWrite(wp,"</div>");
-		}
-#endif
+
 	}
     #ifdef HAVE_ONENET_HY
 	else if(nvram_match_int(trnspro,TRNS_PROTO_ONENET_HY))
@@ -17076,16 +14887,6 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
 			websWrite(wp,"<input name=\"device_number\" value=\"%s\" size=\"40\" maxlength=\"64\"  />",nvram_safe_get(device_number));
 			websWrite(wp,"</div>");
 			websWrite(wp,"</div>");
-			
-			#ifdef HAVE_FF2020231017D4A6
-			char regst_intv[64]="";
-			sprintf(regst_intv, "regst_intv%s", nvram_safe_get("datasvrchn"));
-			websWrite(wp,"<div class=\"setting\">");
-			websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.regst_intv)</script></div>");
-			websWrite(wp,"<input name=\"regst_intv\" value=\"%s\" size=\"40\" maxlength=\"64\"  />",nvram_safe_get(regst_intv));
-			websWrite(wp,"</div>");
-			websWrite(wp,"</div>");
-			#endif
 		}
 #ifdef HAVE_FF36202002147XF9
  		show_trns_report_intv(wp);
@@ -17207,60 +15008,6 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
 			//#endif
 		}
 
-		#ifdef HAVE_FF33202403282IOD
-		if(nvram_match_int(trnspro, TRNS_PROTO_MDBS_TCP)){
-			char flt32_order_modbus_tcp_up[64]="";
-	            	sprintf(flt32_order_modbus_tcp_up, "flt32_order_modbus_tcp_up%s", nvram_safe_get("datasvrchn"));
-			APP_TRACE("[%s] [%s] [%d]  flt32_order_modbus_tcp_up=%d  %s",__FILE__,__func__,__LINE__,atoi(nvram_safe_get(flt32_order_modbus_tcp_up)),nvram_safe_get(flt32_order_modbus_tcp_up));
-			websWrite(wp,"<div class=\"setting\">");
-			websWrite(wp,"<div class = \"label\">FLoat 32</div>");
-			websWrite(wp,"<select name=\"flt32_order_modbus_tcp_up\">");
-			websWrite(wp,"<script type=\"text/javascript\">\n");
-			websWrite(wp,"//<![CDATA[\n");
-			websWrite(wp, "document.write(\"<option value=\\\"0\\\"");
-			if (nvram_match(flt32_order_modbus_tcp_up, "0"))
-			{
-			websWrite(wp, " selected=\\\"selected\\\"");
-			}
-			websWrite(wp, ">\" + \"ABCD\" + \"</option>\");\n");
-				
-			websWrite(wp, "document.write(\"<option value=\\\"1\\\"");
-			if (nvram_match(flt32_order_modbus_tcp_up, "1"))
-			{
-			websWrite(wp, " selected=\\\"selected\\\"");
-			}
-			websWrite(wp, ">\" + \"DCBA\" + \"</option>\");\n");
-
-			websWrite(wp, "document.write(\"<option value=\\\"2\\\"");
-			if (nvram_match(flt32_order_modbus_tcp_up, "2"))
-			{
-			websWrite(wp, " selected=\\\"selected\\\"");
-			}
-			websWrite(wp, ">\" + \"CDAB\" + \"</option>\");\n");
-
-			websWrite(wp, "document.write(\"<option value=\\\"3\\\"");
-			if (nvram_match(flt32_order_modbus_tcp_up, "3"))
-			{
-			websWrite(wp, " selected=\\\"selected\\\"");
-			}
-			websWrite(wp, ">\" + \"BADC\" + \"</option>\");\n");
-
-			#if 0
-			websWrite(wp, "document.write(\"<option value=\\\"4\\\"");
-			if (nvram_match(flt32_order_modbus_tcp_up, "4"))
-			{
-			websWrite(wp, " selected=\\\"selected\\\"");
-			}
-			websWrite(wp, ">\" + \"close\" + \"</option>\");\n");
-			#endif
-
-			websWrite(wp,"//]]>\n");
-			websWrite(wp,"</script>");
-			websWrite(wp,"</select>");
-			websWrite(wp," </div>");
-		}
-		#endif
-
 
 	}
 	else if(nvram_match_int(trnspro, TRNS_PROTO_OPC_UA))
@@ -17356,11 +15103,11 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
 		ej_show_iec104_settings(wp);
 	}
 #endif
-	else if(nvram_match_int(trnspro, TRNS_PROTO_HTTP) || nvram_match_int(trnspro, TRNS_PROTO_HTTPS))
+	else if(nvram_match_int(trnspro, TRNS_PROTO_HTTP))
 	{
 		// HTTP
 #if defined(HAVE_FF62544000694C6D) || defined(HAVE_FF1220210311EDSU) || defined(HAVE_FF62500000003199_HTTP) || defined(HAVE_FF3720200314Q0LX) || defined(HAVE_FF625110011401C5_HTTP) \
-	|| defined(HAVE_FF3720200421ESEJ) || defined(HAVE_FF70202304116500) || defined(HAVE_FF625310015053EB) || defined(HAVE_FF6253300015819B_HTTP)|| defined(HAVE_FF59202101221IBC)
+	|| defined(HAVE_FF3720200421ESEJ) || defined(HAVE_FF70202304116500) || defined(HAVE_FF625310015053EB) || defined(HAVE_FF6253300015819B_HTTP)
 		char http_report_cycle[64] = "";
 		char ip[48]="";
 		sprintf(http_report_cycle, "http_report_cycle%s", nvram_safe_get("datasvrchn"));
@@ -17470,9 +15217,9 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
 #endif
 		websWrite(wp,"<div class=\"setting\">");
 		websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.keepalive)</script></div>");
-		websWrite(wp,"<input name=\"http_report_cycle\" value=\"%s\" size=\"20\" maxlength=\"64\"  />",nvram_default_get(http_report_cycle, "60"));
+		websWrite(wp,"<input name=\"http_report_cycle\" value=\"%s\" size=\"20\" maxlength=\"64\"  />",nvram_safe_get(http_report_cycle));
 		websWrite(wp,"</div>");
-#if defined(HAVE_FF3720200421ESEJ) || defined(HAVE_FF59202101221IBC)
+#ifdef HAVE_FF3720200421ESEJ
 		char datastore[24]="";
 		sprintf(datastore, "datastore%s", nvram_safe_get("datasvrchn"));
 
@@ -17489,15 +15236,10 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
 		show_datastore(wp);
 #endif
 		
-#if defined(HAVE_FF3720200314Q0LX_WX)||defined(HAVE_FF2820220530I7RW)
+#ifdef HAVE_FF3720200314Q0LX_WX
         ej_show_http_token(wp);
 #endif
 #endif
-
-#ifdef HAVE_FF2820220530I7RW
-		show_mqtt_ssl(wp);
-#endif
-
 #ifdef HAVE_FF1220210311EDSU
 		char eqpId[128] = "";
 		sprintf(eqpId, "eqpId%s", nvram_safe_get("datasvrchn"));
@@ -17838,7 +15580,7 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
 #endif
 	}
 #endif
-#if defined(HAVE_FF4720211029RAQJ) || defined(HAVE_FF625320005038CF)
+#ifdef HAVE_FF4720211029RAQJ
 	else if(nvram_match_int(trnspro,TRNS_PROTO_HTTP_SERVER))
 	{
 		char port[24]="";
@@ -17856,7 +15598,7 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
 		websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.listen_port)</script>&nbsp;%s</div>", nvram_safe_get("datasvrchn"));
 		websWrite(wp,"<input name=\"listen_port\" value=\"%s\" size=\"6\" maxlength=\"24\"  />",nvram_safe_get(port));
 		websWrite(wp,"</div>");
-#ifndef HAVE_FF625320005038CF		
+		
 		websWrite(wp,"<div class=\"setting\">");
 		websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.http_mqttuser)</script></div>");
 		websWrite(wp,"<input name=\"http_user\" value=\"%s\" size=\"40\" maxlength=\"64\"  />",nvram_safe_get(http_username));
@@ -17866,12 +15608,12 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
 		websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.pswd)</script></div>");
 		websWrite(wp,"<input name=\"http_pswd\" value=\"%s\" size=\"40\" maxlength=\"64\"  />",nvram_safe_get(http_pswd));
 		websWrite(wp,"</div>");
-	
+		
 		websWrite(wp,"<div class=\"setting\">");
 		websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.login_timeout)</script></div>");
 		websWrite(wp,"<input name=\"login_timeout\" value=\"%s\" size=\"30\" maxlength=\"128\"  />",nvram_safe_get(login_timeout));
 		websWrite(wp,"</div>");
-#endif	
+
 		websWrite(wp,"</div>");
 	}
 #endif
@@ -17879,87 +15621,6 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
 	else if(nvram_match_int(trnspro,TRNS_PROTO_SL651)) {
 		show_sl651(wp);
 	}
-#endif
-#ifdef HAVE_FF625610001202D2_FNR200
-       else if(nvram_match_int(trnspro, TRNS_PROTO_ZTE_IP_SOLIDIFIED)){    
-               show_remote_address(wp);
-               char mqtt_username[64]="";
-               char mqtt_pswd[64]="";
-               char mqtt_keepalive[64]="";
-               char mqtt_groupid[64]="";
-               //char mqtt_key[64]="";
-               //char mqtt_iv[64]="";
-               sprintf(mqtt_username, "mqtt_username%s", nvram_safe_get("datasvrchn"));
-               sprintf(mqtt_pswd, "mqtt_pswd%s", nvram_safe_get("datasvrchn"));
-               sprintf(mqtt_groupid, "mqtt_groupid%s", nvram_safe_get("datasvrchn"));
-               sprintf(mqtt_keepalive, "mqtt_keepalive%s", nvram_safe_get("datasvrchn"));
-               //sprintf(mqtt_key, "mqtt_key%s", nvram_safe_get("datasvrchn"));
-               //sprintf(mqtt_iv, "mqtt_iv%s", nvram_safe_get("datasvrchn"));
-               
-               websWrite(wp,"<div class=\"setting\">");
-               websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.mqttuser)</script></div>");
-               websWrite(wp,"<input name=\"mqtt_username\" value=\"%s\" size=\"40\" maxlength=\"64\"  />",nvram_safe_get(mqtt_username));
-               websWrite(wp,"</div>");
-
-               websWrite(wp,"<div class=\"setting\">");
-               websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.pswd)</script></div>");
-               websWrite(wp,"<input name=\"mqtt_pswd\" value=\"%s\" size=\"40\" maxlength=\"64\"  />",nvram_safe_get(mqtt_pswd));
-               websWrite(wp,"</div>");
-
-               websWrite(wp,"<div class=\"setting\">");
-               websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.groupid)</script></div>");
-               websWrite(wp,"<input name=\"mqtt_groupid\" value=\"%s\" size=\"40\" maxlength=\"64\"  />",nvram_safe_get(mqtt_groupid));
-               websWrite(wp,"</div>");
-               
-               websWrite(wp,"<div class=\"setting\">");
-               websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.keepalive)</script></div>");
-               websWrite(wp,"<input name=\"mqtt_keepalive\" value=\"%s\" size=\"10\" maxlength=\"9\"  />",nvram_safe_get(mqtt_keepalive));
-               websWrite(wp,"</div>");
-
-               //websWrite(wp,"<div class=\"setting\">");
-               //websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.key)</script></div>");
-               //websWrite(wp,"<input name=\"mqtt_key\" value=\"%s\" size=\"30\" maxlength=\"30\"  />",nvram_safe_get(mqtt_key));
-               //websWrite(wp,"</div>");
-               //websWrite(wp,"<div class=\"setting\">");
-               //websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.iv)</script></div>");
-               //websWrite(wp,"<input name=\"mqtt_iv\" value=\"%s\" size=\"30\" maxlength=\"30\"  />",nvram_safe_get(mqtt_iv));
-               //websWrite(wp,"</div>");
-               
-               show_mqtt_ssl(wp);
-       }
-       else if(nvram_match_int(trnspro, TRNS_PROTO_ZTE_VXLAN)){
-               show_remote_address(wp);
-               char mqtt_groupid[64]="";
-               char mqtt_username[64]="";
-               char mqtt_pswd[64]="";
-               char mqtt_keepalive[64]="";
-
-               sprintf(mqtt_username, "mqtt_username%s", nvram_safe_get("datasvrchn"));
-               sprintf(mqtt_pswd, "mqtt_pswd%s", nvram_safe_get("datasvrchn"));
-               sprintf(mqtt_groupid, "mqtt_groupid%s", nvram_safe_get("datasvrchn"));
-               sprintf(mqtt_keepalive, "mqtt_keepalive%s", nvram_safe_get("datasvrchn"));
-               
-               websWrite(wp,"<div class=\"setting\">");
-               websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.mqttuser)</script></div>");
-               websWrite(wp,"<input name=\"mqtt_username\" value=\"%s\" size=\"40\" maxlength=\"64\"  />",nvram_safe_get(mqtt_username));
-               websWrite(wp,"</div>");
-
-               websWrite(wp,"<div class=\"setting\">");
-               websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.pswd)</script></div>");
-               websWrite(wp,"<input name=\"mqtt_pswd\" value=\"%s\" size=\"40\" maxlength=\"64\"  />",nvram_safe_get(mqtt_pswd));
-               websWrite(wp,"</div>");
-
-               websWrite(wp,"<div class=\"setting\">");
-               websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.groupid)</script></div>");
-               websWrite(wp,"<input name=\"mqtt_groupid\" value=\"%s\" size=\"40\" maxlength=\"64\"  />",nvram_safe_get(mqtt_groupid));
-               websWrite(wp,"</div>");
-
-               websWrite(wp,"<div class=\"setting\">");
-               websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.keepalive)</script></div>");
-               websWrite(wp,"<input name=\"mqtt_keepalive\" value=\"%s\" size=\"10\" maxlength=\"9\"  />",nvram_safe_get(mqtt_keepalive));
-               websWrite(wp,"</div>");
-               //show_mqtt_ssl(wp);
-       }
 #endif
 }
 #ifdef HAVE_SMTGW_LORA
@@ -18116,12 +15777,7 @@ void ej_show_io_control(webs_t wp)
     if(nvram_match("io_out3", "1")) 
 	{
         websWrite(wp, "checked=\"checked\"");
-		set_gpio(DO0_GE1_TXD1_OUTPUT0, 1);
     }
-	else
-	{
-		set_gpio(DO0_GE1_TXD1_OUTPUT0, 0);
-	}
     websWrite(wp,"/>\n");
 	websWrite(wp, "</div>");
 
@@ -18131,12 +15787,7 @@ void ej_show_io_control(webs_t wp)
     if(nvram_match("io_out4", "1")) 
 	{
         websWrite(wp, "checked=\"checked\"");
-		set_gpio(GE1_RXD0_OUTPUT0, 1);
     }
-	else
-	{
-		set_gpio(GE1_RXD0_OUTPUT0, 0);
-	}
     websWrite(wp,"/>\n");
 	websWrite(wp, "</div>");
 }

@@ -1,0 +1,22 @@
+#!/bin/sh
+REMOTESUB=$(/usr/sbin/nvram get l2tp_client_srvsub)
+REMOTENET=$(/usr/sbin/nvram get l2tp_client_srvsubmsk)
+rm -f /tmp/l2tpcl_connected
+case "$6" in
+ kelokexl2tpd)
+  /sbin/route del -net $REMOTESUB netmask $REMOTENET dev $1
+  /usr/sbin/iptables -D OUTPUT --source 0.0.0.0/0.0.0.0 --destination $REMOTESUB/$REMOTENET --jump ACCEPT --out-interface $1
+  /usr/sbin/iptables -D INPUT --source $REMOTESUB/$REMOTENET --destination 0.0.0.0/0.0.0.0 --jump ACCEPT --in-interface $1
+  /usr/sbin/iptables -D INPUT -p icmp --jump ACCEPT --in-interface $1
+  /usr/sbin/iptables -D FORWARD --source 0.0.0.0/0.0.0.0 --destination $REMOTESUB/$REMOTENET --jump ACCEPT --out-interface $1
+  /usr/sbin/iptables -D FORWARD --source $REMOTESUB/$REMOTENET --destination 0.0.0.0/0.0.0.0 --jump ACCEPT --in-interface $1
+  /usr/sbin/iptables -D FORWARD -p icmp --jump ACCEPT --in-interface $1
+  if [ "$(/usr/sbin/nvram get l2tp_client_nat)" = "1" ]; then
+      /usr/sbin/iptables --table nat -D POSTROUTING --out-interface $1 --jump MASQUERADE
+  fi
+  /usr/sbin/iptables --table mangle -D PREROUTING  --destination $5/32 -j RETURN
+  /usr/sbin/iptables --table mangle -D PREROUTING  --destination $REMOTESUB/$REMOTENET -j RETURN
+  ;;
+ *)
+esac   
+exit 0 

@@ -1,0 +1,30 @@
+#!/bin/sh
+REMOTESUB=$(/usr/sbin/nvram get l2tp_client_srvsub)
+REMOTENET=$(/usr/sbin/nvram get l2tp_client_srvsubmsk)
+l2tp_client_mode=$(/usr/sbin/nvram get l2tp_client_mode)
+echo $PPPD_PID $1 $4 $5 > /tmp/l2tpcl_connected
+startservice set_routes
+case "$6" in
+ kelokexl2tpd)
+if [ $l2tp_client_mode == "0" ]
+  /sbin/route add -net $REMOTESUB netmask $REMOTENET dev $1
+  /usr/sbin/iptables --insert OUTPUT --source 0.0.0.0/0.0.0.0 --destination $REMOTESUB/$REMOTENET --jump ACCEPT --out-interface $1
+  /usr/sbin/iptables --insert INPUT --source $REMOTESUB/$REMOTENET --destination 0.0.0.0/0.0.0.0 --jump ACCEPT --in-interface $1
+fi
+  /usr/sbin/iptables --insert INPUT -p icmp --jump ACCEPT --in-interface $1
+if [ $l2tp_client_mode == "0" ]
+  /usr/sbin/iptables --insert FORWARD --source 0.0.0.0/0.0.0.0 --destination $REMOTESUB/$REMOTENET --jump ACCEPT --out-interface $1
+  /usr/sbin/iptables --insert FORWARD --source $REMOTESUB/$REMOTENET --destination 0.0.0.0/0.0.0.0 --jump ACCEPT --in-interface $1
+fi
+  /usr/sbin/iptables --insert FORWARD -p icmp --jump ACCEPT --in-interface $1
+  if [ "$(/usr/sbin/nvram get l2tp_client_nat)" = "1" ]; then
+      /usr/sbin/iptables --table nat --append POSTROUTING --out-interface $1 --jump MASQUERADE
+  fi
+  /usr/sbin/iptables --table mangle --insert PREROUTING  --destination $5/32 -j RETURN
+if [ $l2tp_client_mode == "0" ]
+  /usr/sbin/iptables --table mangle --insert PREROUTING  --destination $REMOTESUB/$REMOTENET -j RETURN
+fi
+  ;;
+ *)
+esac
+exit 0

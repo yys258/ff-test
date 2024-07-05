@@ -1,0 +1,8 @@
+#!/bin/sh
+echo $PPPD_PID $1 $5 $6 $PEERNAME >> /tmp/l2tp_connected
+startservice set_routes
+iptables -I INPUT -i $1 -j ACCEPT
+iptables -I FORWARD -i $1 -j ACCEPT
+iptables --table mangle --insert PREROUTING  --destination $5/32 -j RETURN
+# iptables --table nat --append POSTROUTING --out-interface $1 --jump MASQUERADE
+exit 0

@@ -1,0 +1,10 @@
+tunnel Disabled xcy1212 on 192.168.8.163 4 5 1 2 3 psk 111
+mode  isEnabledAdvanced connName isEnableConn localHostAddr localSubnet localId remoteHostAddr remoteSubnet remoteId AUTH ..
+
+
+when conn enabled, it means that the conn is add to ipsec,and up, you should click the restart button;
+when conn disabled ,it means that the conn is not add to ipsec, you should enabled first;
+
+when click the restart , the conn is down->delete->add->up
+when click the edit , the conn is modify, if you want your edit come out ,you should restart;
+

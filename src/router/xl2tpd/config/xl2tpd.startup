@@ -1,0 +1,32 @@
+#!/bin/sh
+if [ -z "$(nvram get l2tp_client_enable)" ]; then
+    nvram set l2tp_client_enable=0
+#   nvram set l2tp_username="DOMAIN\\\\Username"
+    nvram set l2tp_client_srvsec="mppe required"
+    nvram set l2tp_client_srvmtu="1450"
+    nvram set l2tp_client_srvmru="1450"
+    nvram set l2tp_client_nat="1"  
+    nvram set l2tp_hostname="l2tpclient"  
+    nvram need_commit=1
+fi
+    nvram set l2tpcl_count="0"
+
+if [ "$(nvram get l2tp_client_enable)" = "0" ]; then
+    if test -e "/tmp/xl2tpd/vpn"; then
+    /tmp/xl2tpd/vpn stop
+    rm -f /tmp/xl2tpd/vpn
+    fi
+fi
+
+if [ "$(nvram get l2tp_client_enable)" = "1" ]; then
+    if [ -z "$(nvram get l2tp_client_servername)" ]
+    then
+     echo "No Ip or DNS name have been entered"
+    if test -e "/tmp/xl2tpd/vpn"; then 
+    /tmp/xl2tpd/vpn stop
+    rm -f /tmp/xl2tpd/vpn
+    fi
+    else    
+    /etc/config/xl2tpd.sh &
+    fi
+fi

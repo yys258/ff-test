@@ -37,8 +37,8 @@ function smtgw_is_hexval_2(I)
 
 
 function smtgw_is_number(I, M) {
-    var regPos = /^\d+(\.\d+)?$/; //路脟赂潞赂隆碌茫脢媒
-    var regNeg = /^(-(([0-9]+\.[0-9]*[1-9][0-9]*)|([0-9]*[1-9][0-9]*\.[0-9]+)|([0-9]*[1-9][0-9]*)))$/; //赂潞赂隆碌茫脢媒
+    var regPos = /^\d+(\.\d+)?$/; //非负浮点数
+    var regNeg = /^(-(([0-9]+\.[0-9]*[1-9][0-9]*)|([0-9]*[1-9][0-9]*\.[0-9]+)|([0-9]*[1-9][0-9]*)))$/; //负浮点数
     if(regPos.test(I.value) || regNeg.test(I.value)) {
 		return true;
 	} else {
@@ -192,14 +192,14 @@ function custom_pkg_enable_v25(obj, state)
 
 function get_custom_topic() 
 {
-  var topic = prompt("脟毛脢盲脠毛0-24脦禄脳脰脛赂,脢媒脳脰,脧脗禄庐脧脽禄貌脠脦脪芒脳茅潞脧","test");
+  var topic = prompt("请输入0-24位字母,数字,下划线或任意组合","test");
   if (topic != null)
   {
-    alert("脡煤鲁脡碌脛topic脦陋/"+vl+"/FG100/user/" + topic);
+    alert("生成的topic为/"+vl+"/FG100/user/" + topic);
   }
   else
   {
-    alert("脛茫掳麓脕脣[脠隆脧没]掳麓脜楼");
+    alert("你按了[取消]按钮");
   }
 }
 
@@ -338,82 +338,6 @@ function plc_cfg_enable_v25(obj, state)
 	}
 }
 
-function partial__topic_save(F,p) {
-	/*F.save_button.value = sbutton.saving;
-	F.submit_type.value = "partial_save";
-	F.partial_pa.value=p;
-	F.chn.value = chn_g;
-	F.submit();*/
-	
-	F.change_action.value="gozila_cgi";
-	F.submit_type.value = "partial_save";
-	F.chn.value = chn_g;
-	F.datasvrchn.value = datasvrchn_g;
-	F.partial_pa.value=p;
-	F.submit();
-	//apply(F);
-}
-
-function group_chnid_change(selectElement,num,F)
-{
-	//var value = F.centercnt.options[num].value;
-	//show_centercnt_change(value); 
-	var selectName = selectElement.name
-	var selectNameValue = selectElement.value
-	partial_chnid_save(F, "group_chnid_change",selectName,selectNameValue);
-	
-}
-
-function partial_chnid_save(F,p,selectName,selectNameValue) {
-	/*F.save_button.value = sbutton.saving;
-	F.submit_type.value = "partial_save";
-	F.partial_pa.value=p;
-	F.chn.value = chn_g;
-	F.submit();*/
-	
-	F.change_action.value="gozila_cgi";
-	F.submit_type.value = "partial_group_save";
-	F.chnid_name.value = selectName;
-	F.chnid_value.value = selectNameValue;
-	F.partial_pa.value=p;
-	F.submit();
-	//apply(F);
-}
-
-function group_devid_change(selectElement,num,F)
-{
-	//var value = F.centercnt.options[num].value;
-	//show_centercnt_change(value); 
-	var selectName = selectElement.name
-	var selectNameValue = selectElement.value
-	partial_devid_save(F, "group_devid_change",selectName,selectNameValue);
-	
-}
-
-function partial_devid_save(F,p,selectName,selectNameValue) {
-	/*F.save_button.value = sbutton.saving;
-	F.submit_type.value = "partial_save";
-	F.partial_pa.value=p;
-	F.chn.value = chn_g;
-	F.submit();*/
-	
-	F.change_action.value="gozila_cgi";
-	F.submit_type.value = "partial_group_save";
-	F.devid_name.value = selectName;
-	F.devid_value.value = selectNameValue;
-	F.partial_pa.value=p;
-	F.submit();
-	//apply(F);
-}
-
-function datasvr_topiccnt_change(num,F)
-{
-	//var value = F.centercnt.options[num].value;
-	//show_centercnt_change(value);
-
-	partial__topic_save(F, "datasvr_topiccnt_change");
-	
-}
 function partial_save(F,p) {
 	/*F.save_button.value = sbutton.saving;
 	F.submit_type.value = "partial_save";
@@ -2777,14 +2701,7 @@ function show_manufacturer(num,curval)
 				myopt.selected="selected";
 			selvl.add(myopt);
 		}else {
-			var myopt=document.createElement("OPTION");
-			
-			myopt=document.createElement("OPTION");
-			myopt.value=PLC_TYPE_BACNET;
-			myopt.text="BACNET_BIP";
-			if(curval == PLC_TYPE_BACNET)
-				myopt.selected="selected";
-			selvl.add(myopt);
+			;
 		}
 
 	}
@@ -2799,37 +2716,6 @@ function show_manufacturer(num,curval)
 			myopt.value=PLC_TYPE_ROCKWELL_MIRCOLOGIX;
 			myopt.text="ROCKWELL_MIRCOLOGIX";
 			if(curval == PLC_TYPE_ROCKWELL_MIRCOLOGIX)
-				myopt.selected="selected";
-			selvl.add(myopt);
-		}
-
-	}
-	else if(num=="22") {
-		//PLC_TYPE_SNMP
-		if(usecom) {
-			;
-		}else {
-			var myopt=document.createElement("OPTION");
-			
-			myopt=document.createElement("OPTION");
-			myopt.value=PLC_TYPE_SNMP;
-			myopt.text="SNMP";
-			if(curval == PLC_TYPE_SNMP)
-				myopt.selected="selected";
-			selvl.add(myopt);
-		}
-
-	}
-	else if(num=="21") {
-		if(usecom) {
-			;
-		}else {
-			var myopt=document.createElement("OPTION");
-			
-			myopt=document.createElement("OPTION");
-			myopt.value=PLC_TYPE_PQMTC;
-			myopt.text="鐢佃兘璐ㄩ噺鐩戞祴缁堢閫氳";
-			if(curval == PLC_TYPE_PQMTC)
 				myopt.selected="selected";
 			selvl.add(myopt);
 		}
@@ -2963,10 +2849,7 @@ function show_devtyp(num)
 
 	show_layer_ext(document.centercfg.devtyp, 'id_plc_tcp', true);
 	show_layer_ext(document.centercfg.chn, 'id_lan', false);
-	if(num!=PLC_TYPE_PQMTC)
-	{
-		show_layer_ext(document.centercfg.devtyp, 'id_pqmtc', false);
-	}
+	
 	if((num!="5")&&(num!="6")) {
 		show_layer_ext(document.centercfg.devtyp, 'id_acq_intv', true);
 		show_layer_ext(document.centercfg.devtyp, 'id_acq_timeout', true);
@@ -3060,15 +2943,6 @@ function show_devtyp(num)
 			show_layer_ext(document.centercfg.devtyp, 'id_plc_cmd', false);
 			show_layer_ext(document.centercfg.devtyp, 'id_dlt645_07', false);
 			show_layer_ext(document.centercfg.devtyp, 'id_m_bus', true);
-		}
-		else if(num==PLC_TYPE_PQMTC) {
-			show_layer_ext(document.centercfg.devtyp, 'id_pqmtc', true);
-			show_layer_ext(document.centercfg.devtyp, 'id_plc_cmd', false);
-			show_layer_ext(document.centercfg.devtyp, 'id_local_addr', false);
-			show_layer_ext(document.centercfg.devtyp, 'id_dlt645_07', false);
-			show_layer_ext(document.centercfg.devtyp, 'id_m_bus', false);	
-			show_layer_ext(document.centercfg.devtyp, 'acqsvr_dnp3_id', false);
-			show_layer_ext(document.centercfg.devtyp, 'id_iec', false);
 		}
 		else{
 			show_layer_ext(document.centercfg.devtyp, 'id_iec', false);
@@ -3225,25 +3099,6 @@ function plc_check_dataid_2()
 	
 }
 
-function add_group_cmd_submit(F)
-{
-	F.change_action.value="gozila_cgi";
-	F.submit_type.value = "add_group_cmds";
-	F.submit();
-}
-function del_group_cmd_submit(F)
-{
-	F.change_action.value="gozila_cgi";
-	F.submit_type.value = "del_group_cmds";
-	F.submit();
-}
-function save_group_cmd_submit(F)
-{
-	F.change_action.value="gozila_cgi";
-	F.submit_type.value = "save_group_cmds";
-	F.submit();
-}
-
 function add_cmd_submit(F)
 {
 	F.change_action.value="gozila_cgi";
@@ -3322,14 +3177,6 @@ function save_plc_tcp_dev_submit(F)
 {
 	F.change_action.value="gozila_cgi";
 	F.submit_type.value = "save_plc_tcp_dev";
-	F.chn.value = chn_g;
-	F.submit();
-}
-
-function save_plc_pqmtc_submit(F)
-{
-	F.change_action.value="gozila_cgi";
-	F.submit_type.value = "save_plc_pqmtc";
 	F.chn.value = chn_g;
 	F.submit();
 }
@@ -3822,7 +3669,7 @@ function oneclickclear_submit(F)
 	F.change_action.value="gozila_cgi";
 	F.submit_type.value = "oneclickclear";
 	F.submit();
-	alert("One click cache clear succeeded锟斤拷");
+	alert("One click cache clear succeeded！");
 }
 function opcua_create_data_submit(F)
 {
@@ -3874,21 +3721,7 @@ function del_int_submit(F)
 	F.chn.value = chn_g;
 	F.submit();
 }
-function add_group_submit(F)
-{
-	F.change_action.value="gozila_cgi";
-	F.submit_type.value = "add_group";
-	F.groupchn.value = chn_g;
-	F.submit();
-}
 
-function del_group_submit(F)
-{
-	F.change_action.value="gozila_cgi";
-	F.submit_type.value = "del_group";
-	F.groupchn.value = chn_g;
-	F.submit();
-}
 function front_submit(F)
 {
 	F.change_action.value="gozila_cgi";
@@ -4053,14 +3886,6 @@ function openTab(F,name){
 	
 	document.centercfg.submit_type.value = "intsel_change";
 	console.log("submit chn=%s", name);
-	document.centercfg.submit();
-}
-function openGroupTab(F,name){
-	document.centercfg.change_action.value="gozila_cgi";
-	document.centercfg.groupchn.value = name;
-	
-	document.centercfg.submit_type.value = "intsel_group_change";
-	console.log("submit groupchn=%s", name);
 	document.centercfg.submit();
 }
 
@@ -4267,9 +4092,6 @@ function iec_write_data(chn)
 var set_page_idx_arg = 0;
 var set_page_idx_type = 0;
 
-var pqmtc_set_page_idx_arg = 0;
-var pqmtc_set_page_idx_type = 0;
-
 function page_idx_process()
 {
 	  if (request.readyState < 4 || request.status != 200) {
@@ -4322,9 +4144,6 @@ function page_idx_process()
 		else if(devtype=="8"||devtype=="9") {
 			idxstr="dlt645_enb";
 		}
-		else if(devtype=="63") {
-			idxstr="pqmtc_enb";
-		}
 		else {
 			idxstr="plc_enb";
 		}
@@ -4346,45 +4165,6 @@ function page_idx_process()
    	 }
 }
 
-function pqmtc_page_idx_process()
-{
-	  if (request.readyState < 4 || request.status != 200) {
-                return;
-         }
-
-	 var str = request.responseText;
-	  
-        console.log("responseText=%s", str);
-		
-	 var arr = str.split(',');
-	var index_start = 0;
-	var index_end = 64;
-	 console.log("index_start=%s, index_end=%s", index_start, index_end);
-	var devtype= document.getElementById("devtype").value;
-	console.log("devtype=%s", devtype);
-
-	var idxstr;
-	
-		if(devtype=="63") {
-			idxstr="pqmtc_enb";
-		}
-		
-		
-	var i;
-	
-	for(i=index_start;i<=index_end;i++) {
-	      var idx=idxstr+i;
-	      var myElement = document.getElementById(idx);
-	      if(pqmtc_set_page_idx_arg==1) {
-	      		myElement.checked=true;
-	      	}else if(pqmtc_set_page_idx_arg==2) {
-	      		myElement.checked=false;
-	      	}else if(pqmtc_set_page_idx_arg==3){
-	      		myElement.checked=!myElement.checked;
-	      	}
-   	 }
-}
-
 function get_page_idx()
 {
 	 var url;
@@ -4401,27 +4181,6 @@ function get_page_idx()
         request.open("post", url, true);
         console.log("url=%s", url);
         request.onreadystatechange = page_idx_process;
-        
-	 request.send(data);
-	
-}
-
-function pqmtc_get_page_idx()
-{
-	 var url;
-        if (window.XMLHttpRequest) {
-            request = new XMLHttpRequest();
-        }
-        if (window.ActiveXObject) {
-            request = new ActiveXObject("Microsoft.XMLHTTP");
-        }
-
-        var data="get_pqmtc_page_index";
-    
-        url="get_pqmtc_page_index.cgi";
-        request.open("post", url, true);
-        console.log("url=%s", url);
-        request.onreadystatechange = pqmtc_page_idx_process;
         
 	 request.send(data);
 	
@@ -4464,15 +4223,15 @@ function checkboxOnclick(checkbox)
 	}
 }
 
-function pqmtc_checkboxOnclick(checkbox)
+function checkboxOnclick_save(checkbox)
 {
 	
-	pqmtc_set_page_idx_type = 1;
+	set_page_idx_type = 1;
 	if(checkbox.checked == true) {
-		pqmtc_set_page_idx_arg = 1;
-		pqmtc_get_page_idx();
+		set_page_idx_arg = 1;
+		get_page_idx_save();
 	}else {
-		pqmtc_set_page_idx_arg = 2;
-		pqmtc_get_page_idx();
+		set_page_idx_arg = 2;
+		get_page_idx_save();
 	}
 }

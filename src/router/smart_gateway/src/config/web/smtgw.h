@@ -25,7 +25,7 @@
 #define CMD_DEL 1
 #define CMD_SAVE 2
 
-#define DATA_ID_LEN 128
+#define DATA_ID_LEN 64
 
 #define MAXCHN 255
 #define CENTERCNT MAXCENTERNUM
@@ -122,7 +122,7 @@ typedef struct mdbs_param_s
 #endif
 	char datatype[10];
 	char portid[DATA_ID_LEN];
-#if defined(HAVE_FF59202101221IBC) || defined(HAVE_FF682023101371UN) || defined(HAVE_FF682023101371UN_FG100)
+#ifdef HAVE_FF59202101221IBC
 	char unit[10];
 #endif
 #ifdef HAVE_FF5320220810A8M9
@@ -138,11 +138,6 @@ typedef struct mdbs_param_s
 	char threshold[64];
 	char threshold_condition[64];
 	char reporttopic[128];
-#endif
-#ifdef HAVE_FF0120230811IDRX
-	char type[20];
-	char dev[20];
-	char back_dev[20];
 #endif
 #ifdef HAVE_FF62544000359005
 	char eqpId[128];
@@ -174,9 +169,6 @@ void do_smtgw_points_cfg_post(char *url, webs_t wp, int len, char *boundary);
 void do_smtgw_points_cfg_cgi(struct mime_handler *handler, char *path, webs_t wp,char *query);
 void do_data_points_import_cgi(struct mime_handler *handler, char *path, webs_t wp,char *query);
 void do_plc_write_post(char *url, webs_t wp, int len, char *boundary);
-void smtgw_nvram_config_data_out(struct mime_handler *handler, char *path, webs_t wp, char *query);
-void smtgw_config_file_in(char *url, webs_t wp, int len, char *boundary);
-void smtgw_config_file_import_cgi(struct mime_handler *handler, char *path, webs_t wp, char *query);
 #ifdef HAVE_ZM100
 void do_controls_request_post(char *url, webs_t wp, int len, char *boundary);
 void do_controls_request_cgi(struct mime_handler *handler, char *path, webs_t wp,char *query);
