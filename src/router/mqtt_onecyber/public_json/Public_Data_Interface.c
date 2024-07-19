@@ -311,6 +311,21 @@ void Public_Mqtt_Publish_Message_Hander(ct_t *ct, struct mosquitto *mosq, const 
 			YSD_Publish_Message_Hander(ct, root, message);
 		}
 #endif
+#ifdef HAVE_FF62532000562275_JETLINK
+		else if(ct->proto == TRNS_PROTO_JETLINKS)
+		{
+			uint8_t connect_type[128] = "";
+	        sprintf(connect_type, "connect_type%d", ct->idx+1);
+			if(nvram_match(connect_type, "1"))
+        	{
+				FF62532000562275_JETLINK_Publish_Message_Proc(ct, root, message);
+			}
+			else
+			{
+				FF62532000562275_JETLINK_Publish_Message_Hander(ct, root, message);
+			}
+		}
+#endif
 #ifdef HAVE_FF6253300015819B_MQTT
 		else if(ct->proto == TRNS_PROTO_IOT_MQTT)
 		{
@@ -1045,7 +1060,7 @@ int xls_history_log_store(int devtyp, char *devaddr_str, char *buf)
     	}
         if(strlen(result) == 0)
         {
-            fprintf(fp, "Ê±ï¿½ï¿½\tID\tï¿½ï¿½ï¿½ï¿½\t\n");
+            fprintf(fp, "Ê±¼ä\tID\tÊý¾Ý\t\n");
         }
         char value[64] = "";
         switch(devtyp)
