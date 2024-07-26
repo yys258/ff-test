@@ -489,6 +489,21 @@ static int usb_parse_configuration(struct usb_device *dev, int cfgidx,
 				continue;
 			}
 
+			if ((le16_to_cpu(dev->descriptor.idVendor) == 0x1e0e) && ((le16_to_cpu(dev->descriptor.idProduct) == 0x9001) || (le16_to_cpu(dev->descriptor.idProduct) == 0x8001))){
+
+                                if (n == 4) {
+                                        n = n+1;
+                                        continue;
+                                }
+                        }
+                        else if (((le16_to_cpu(dev->descriptor.idVendor) == 0x1508) && (le16_to_cpu(dev->descriptor.idProduct) == 0x1001)) /*|| (le16_to_cpu(dev->descriptor.idVendor) == 0x12d1) && (le16_to_cpu(dev->descriptor.idProduct) == 0x15c1)*/){
+
+                                if (n == 5) {
+                                        n = n+1;
+                                        continue;
+                                }
+                        }
+
 			if (inum >= nintf_orig)
 				dev_warn(ddev, "config %d has an invalid "
 				    "interface number: %d but max is %d\n",

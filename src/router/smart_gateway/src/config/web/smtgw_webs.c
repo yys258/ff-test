@@ -1034,6 +1034,9 @@ void mqtt_config_save(webs_t wp, char *svrchn, char *trnspro)
 		#ifdef HAVE_FF2220220408RFBP
 		|| smtgw_nv_match_int( trnspro, TRNS_PROTO_TXY ) 
 		#endif
+		#ifdef HAVE_FF62532000562275_JETLINK
+		|| smtgw_nv_match_int(trnspro, TRNS_PROTO_JETLINKS)
+		#endif
 		)
 	{
 		nvram_set_param_chn(wp, "ali_product_key",svrchn);

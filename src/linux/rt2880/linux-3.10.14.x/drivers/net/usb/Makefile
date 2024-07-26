@@ -35,3 +35,13 @@ obj-$(CONFIG_USB_VL600)		+= lg-vl600.o
 obj-$(CONFIG_USB_NET_QMI_WWAN)	+= qmi_wwan.o
 obj-$(CONFIG_USB_NET_CDC_MBIM)	+= cdc_mbim.o
 
+obj-m				+= GobiNet_7304/
+obj-m 				+= GobiNet_630/
+obj-m 				+= simcom_wwan.o usbnet3.o
+obj-m 				+= yuga_ec5/
+obj-m 				+= GobiNet_EC20/
+obj-m 				+= GobiNet_660/
+obj-m 				+= GobiNet_150/
+obj-m 				+= NWY-GobiNet/
+obj-m         += gobinet_simcom/
+obj-m 				+= hw_cdc_driver.o
