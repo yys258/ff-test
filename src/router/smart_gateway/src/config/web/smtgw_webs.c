@@ -1068,6 +1068,22 @@ void mqtt_config_save(webs_t wp, char *svrchn, char *trnspro)
 		nvram_set_param_chn( wp, "dynreg", svrchn );
 		nvram_set_param_chn( wp, "txy_devicekey", svrchn );
 #endif
+#if defined(HAVE_FF62532000562275_JETLINK)
+		nvram_set_param_chn( wp, "ali_product_secret", svrchn );
+		nvram_set_param_chn( wp, "ali_device_secret", svrchn );
+		nvram_set_param_chn( wp, "ali_encytype", svrchn );
+		nvram_set_param_chn( wp, "productId", svrchn );
+		nvram_set_param_chn( wp, "secureId", svrchn );
+		nvram_set_param_chn( wp, "secureKey", svrchn );
+		/*nvram_set_param_chn( wp, "tengxunyun_year", svrchn );
+		nvram_set_param_chn( wp, "tengxunyun_mon", svrchn );
+		nvram_set_param_chn( wp, "tengxunyun_day", svrchn );
+		nvram_set_param_chn( wp, "tengxunyun_hour", svrchn );
+		nvram_set_param_chn( wp, "tengxunyun_min", svrchn );
+		nvram_set_param_chn( wp, "tengxunyun_sec", svrchn );
+		nvram_set_param_chn( wp, "dynreg", svrchn );
+		nvram_set_param_chn( wp, "txy_devicekey", svrchn );*/
+#endif
     }
 #endif
 #ifdef HAVE_FF6251100081521B		
