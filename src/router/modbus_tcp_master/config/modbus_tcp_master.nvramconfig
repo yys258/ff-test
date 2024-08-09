@@ -1,0 +1,7 @@
+"modbus_tcp_enable" "modbus tcp app enable" "CHOICE" "2" "0" "1" "FALSE" "0"
+"modbus_tcp_remoteip" "modbus tcp remoteip" "NAME"  "40" "TRUE" "0"
+"modbus_tcp_remoteport" "modbus tcp remotport" "RANGE"  "0"  "65535"  "FALSE" "0"
+"modbusInterval" "serial snmp modbus interval" "NAME"  "40" "TRUE" "0"
+"modbus_manager_srvip"  "modbus Management SrvIP" "NULL" "FALSE" "0"
+"modbus_manager_srvport"	"modbus Management Port"  "RANGE"	"0"  "65535"  "TRUE" "0"
+"modbus_manager_heartint" "modbus Management heart time"  "RANGE"	"0"  "999"  "TRUE" "0"
