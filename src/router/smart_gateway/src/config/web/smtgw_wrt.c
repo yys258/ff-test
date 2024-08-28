@@ -1125,6 +1125,13 @@ void show_subdev_table_head(webs_t wp)
 #endif
 
 #ifndef HAVE_FF2620220721BP5V
+#ifdef HAVE_FF62532000562275_JETLINK
+	if(nvram_match_int("trnspro1",TRNS_PROTO_JETLINKS))
+	{
+		websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.sub_productId)</script></th>");
+	}
+	else
+#endif
 	{
 		websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.aliyun_sub_prokey)</script></th>");
 	}
