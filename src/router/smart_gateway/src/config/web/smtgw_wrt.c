@@ -1145,6 +1145,13 @@ void show_subdev_table_head(webs_t wp)
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.deviceid2)</script></th>");
 #else
 	websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.aliyun_sub_name)</script></th>");
+#ifdef HAVE_FF62532000562275_JETLINK
+	if(nvram_match_int("trnspro1",TRNS_PROTO_JETLINKS))
+	{
+		websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.sub_deviceId)</script></th>");
+	}
+	else
+#endif
 	{
 		websWrite(wp,"<th><script type=\"text/javascript\">Capture(smtgw.aliyun_sub_key)</script></th>");
 	}
