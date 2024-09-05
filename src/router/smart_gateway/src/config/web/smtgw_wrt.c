@@ -9918,6 +9918,9 @@ void ej_show_trns_proto(webs_t wp, int argc, char_t ** argv)
 #ifdef HAVE_FF2220220408RFBP
 			show_trns_protocol(wp, TRNS_PROTO_TXY, live_translate("smtgw.txy_mqtt"));
 #endif
+#ifdef HAVE_FF62532000562275_JETLINK
+			show_trns_protocol(wp, TRNS_PROTO_JETLINKS, live_translate("smtgw.jetlinks_mqtt"));
+#endif
 #ifdef HAVE_MQTT_CGY2
 			show_trns_protocol(wp, TRNS_PROTO_CGY, live_translate("smtgw.cgy_mqtt"));
 #endif
