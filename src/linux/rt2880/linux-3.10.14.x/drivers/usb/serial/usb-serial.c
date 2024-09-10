@@ -707,7 +707,7 @@ static const struct tty_port_operations serial_port_ops = {
 	.shutdown		= serial_port_shutdown,
 };
 
-static int usb_serial_probe(struct usb_interface *interface,
+int usb_serial_probe(struct usb_interface *interface,//ljh static
 			       const struct usb_device_id *id)
 {
 	struct device *ddev = &interface->dev;
@@ -1070,7 +1070,9 @@ probe_error:
 	return -EIO;
 }
 
-static void usb_serial_disconnect(struct usb_interface *interface)
+EXPORT_SYMBOL_GPL(usb_serial_probe);//ljh
+
+void usb_serial_disconnect(struct usb_interface *interface)
 {
 	int i;
 	struct usb_serial *serial = usb_get_intfdata(interface);
@@ -1106,6 +1108,7 @@ static void usb_serial_disconnect(struct usb_interface *interface)
 	usb_serial_put(serial);
 	dev_info(dev, "device disconnected\n");
 }
+EXPORT_SYMBOL_GPL(usb_serial_disconnect);//ljh
 
 int usb_serial_suspend(struct usb_interface *intf, pm_message_t message)
 {
@@ -1217,6 +1220,9 @@ static struct usb_driver usb_serial_driver = {
 	.disconnect =	usb_serial_disconnect,
 	.suspend =	usb_serial_suspend,
 	.resume =	usb_serial_resume,
+#if 1 //Added by Quectel
+ .reset_resume = usb_serial_resume,
+#endif
 	.no_dynamic_id =	1,
 	.supports_autosuspend =	1,
 };
@@ -1332,7 +1338,7 @@ static void usb_serial_operations_init(struct usb_serial_driver *device)
 	set_to_generic_if_null(device, prepare_write_buffer);
 }
 
-static int usb_serial_register(struct usb_serial_driver *driver)
+int usb_serial_register(struct usb_serial_driver *driver)
 {
 	int retval;
 
@@ -1364,7 +1370,7 @@ static int usb_serial_register(struct usb_serial_driver *driver)
 	return retval;
 }
 
-static void usb_serial_deregister(struct usb_serial_driver *device)
+void usb_serial_deregister(struct usb_serial_driver *device)
 {
 	pr_info("USB Serial deregistering driver %s\n", device->description);
 	mutex_lock(&table_lock);
@@ -1372,6 +1378,9 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
 	usb_serial_bus_deregister(device);
 	mutex_unlock(&table_lock);
 }
+
+EXPORT_SYMBOL_GPL(usb_serial_register);
+EXPORT_SYMBOL_GPL(usb_serial_deregister);//ljh
 
 /**
  * usb_serial_register_drivers - register drivers for a usb-serial module
