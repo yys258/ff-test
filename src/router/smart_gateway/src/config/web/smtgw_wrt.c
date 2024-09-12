@@ -12498,7 +12498,31 @@ void ej_show_ali_trnsproto_cfg(webs_t wp)
 
 	websWrite(wp,"<div class=\"setting\" id =\"id_aliyun_param\">");
 	websWrite(wp,"<div class=\"setting\">");
+#ifdef HAVE_FF62532000562275_JETLINK
+	if(smtgw_nv_match_int( trnspro, TRNS_PROTO_JETLINKS ))
+	{
+		char productId[64]="";
+		char secureId[64]="";
+		char secureKey[64]="";
+		sprintf(productId, "productId%s", nvram_safe_get("datasvrchn"));
+		sprintf(secureId, "secureId%s", nvram_safe_get("datasvrchn"));
+		sprintf(secureKey, "secureKey%s", nvram_safe_get("datasvrchn"));
 
+		websWrite(wp,"<div class=\"label\">productId</div>");
+		websWrite(wp,"<input name=\"productId\" value=\"%s\" size=\"20\" maxlength=\"64\"  />",nvram_safe_get(productId));
+		websWrite(wp,"</div>");
+
+		websWrite(wp,"<div class=\"setting\">");
+		websWrite(wp,"<div class=\"label\">secureId</div>");
+		websWrite(wp,"<input name=\"secureId\" value=\"%s\" size=\"20\" maxlength=\"64\"  />",nvram_safe_get(secureId));
+		websWrite(wp,"</div>");
+
+	    websWrite(wp,"<div class=\"setting\">");
+		websWrite(wp,"<div class=\"label\">secureKey</div>");
+		websWrite(wp,"<input name=\"secureKey\" value=\"%s\" size=\"20\" maxlength=\"64\"  />",nvram_safe_get(secureKey));
+		websWrite(wp,"</div>");
+	}
+#else
 #if defined(HAVE_FF2220220408RFBP)
 	if(smtgw_nv_match_int( trnspro, TRNS_PROTO_TXY ))
 	{
@@ -12546,6 +12570,7 @@ void ej_show_ali_trnsproto_cfg(webs_t wp)
 		websWrite(wp,"<input name=\"txy_devicekey\" value=\"%s\" size=\"35\" maxlength=\"64\"  />",nvram_safe_get(txy_devicekey));
 		websWrite(wp,"</div>");
 	}
+#endif
 #endif
 	websWrite(wp,"</div>");
 #ifdef HAVE_FF62544000333442
