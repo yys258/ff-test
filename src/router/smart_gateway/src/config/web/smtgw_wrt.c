@@ -12720,6 +12720,12 @@ void ej_show_ali_trnsproto_cfg(webs_t wp)
                        nvram_match(ali_datachange,  "0") ?"checked=\"checked\"" : "");
 	websWrite(wp,"</div>");
 #endif
+#if defined(HAVE_FF2220220408RFBP) || defined(HAVE_FF62532000562275_JETLINK)
+	if(smtgw_nv_match_int( trnspro, TRNS_PROTO_TXY ) || smtgw_nv_match_int( trnspro, TRNS_PROTO_JETLINKS ))
+	{
+		return;
+	}
+#endif
 	websWrite(wp,"<div class=\"setting\">");
 	websWrite(wp,"<div class=\"label\"><script type=\"text/javascript\">Capture(smtgw.custom_topic)</script></div>");
 	websWrite(wp,
