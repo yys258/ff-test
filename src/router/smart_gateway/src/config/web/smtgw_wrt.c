@@ -14093,6 +14093,9 @@ int show_mqtt_proto_match(char *trnspro)
 #ifdef HAVE_FF625310004168A1_AKS
 	||smtgw_nv_match_int(trnspro, TRNS_PROTO_AKS_MQTT)
 #endif
+#ifdef HAVE_FF62532000562275_JETLINK
+	||smtgw_nv_match_int(trnspro, TRNS_PROTO_JETLINKS)
+#endif
 #ifdef HAVE_FF6253300015819B_MQTT
 	||smtgw_nv_match_int(trnspro, TRNS_PROTO_IOT_MQTT)
 #endif	
