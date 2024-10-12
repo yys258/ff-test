@@ -14362,6 +14362,9 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
 #ifdef HAVE_FF2220220408RFBP
 			&& !nvram_match_int(trnspro, TRNS_PROTO_TXY)
 #endif
+#ifdef HAVE_FF62532000562275_JETLINK
+			&& !nvram_match_int(trnspro, TRNS_PROTO_JETLINKS)
+#endif
             )
         {
         	#ifdef HAVE_THREE_ELEMENTS
