@@ -14552,6 +14552,19 @@ void ej_show_various_trnsproto_cfg(webs_t wp, int argc, char_t ** argv)
             ej_show_industryid(wp);
         }
 #endif
+#if defined(HAVE_ALI_IOT_MDBS_NEW) || defined(HAVE_FF2220220408RFBP) || defined(HAVE_FF62532000562275_JETLINK)
+		if(nvram_match_int(trnspro, TRNS_PROTO_ALI_YUN)
+			#ifdef HAVE_FF2220220408RFBP
+			|| nvram_match_int(trnspro, TRNS_PROTO_TXY)
+			#endif
+			#ifdef HAVE_FF62532000562275_JETLINK
+			|| nvram_match_int(trnspro, TRNS_PROTO_JETLINKS)
+			#endif
+			)
+		{
+			ej_show_ali_trnsproto_cfg(wp);
+		}
+#endif
 #ifdef HAVE_MQTT_DAZK
 		if(nvram_match_int(trnspro, TRNS_PROTO_DAZK))
 		{
