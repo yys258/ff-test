@@ -136,6 +136,27 @@ main(int argc, char *argv[])
 	    cisco_ios_baud_rates = 1;
 	    break;
 
+	case 'C':
+	    /* Get a config line. */
+	    i++;
+	    if (i == argc) {
+		fprintf(stderr, "No config line specified with -C\n");
+		arg_error(argv[0]);
+	    }
+	    handle_config_line(argv[i]);
+	    config_file = NULL;
+	    break;
+
+	case 'c':
+	    /* Get a config file. */
+	    i++;
+	    if (i == argc) {
+		fprintf(stderr, "No config file specified with -c\n");
+		arg_error(argv[0]);
+	    }
+	    config_file = argv[i];
+	    break;
+
 	case 'p':
 	    /* Get the control port. */
 	    i++;
