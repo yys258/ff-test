@@ -41,9 +41,6 @@ endif
 ifeq ($(CONFIG_FF6251100145016B),y)
 CFLAGS += -DHAVE_FF6251100145016B
 endif
-ifeq ($(CONFIG_FF625440004619FD_F3946),y)
-CFLAGS += -DHAVE_FF625440004619FD_F3946
-endif
 ifeq ($(CONFIG_FF62532000191162_GPS),y)
 CFLAGS += -DHAVE_FF62532000191162_GPS
 endif
@@ -73,12 +70,6 @@ CFLAGS += -DHAVE_FF0220220922DZ16
 endif
 ifeq ($(CONFIG_FF62511000886142),y)
 CFLAGS += -DHAVE_FF62511000886142
-endif
-ifeq ($(CONFIG_FF3720200421ESEJ_R200),y)
-CFLAGS += -DHAVE_FF3720200421ESEJ_R200
-endif
-ifeq ($(CONFIG_FF62535000259BEA_FNR120),y)
-CFLAGS += -DHAVE_FF62535000259BEA_FNR120
 endif
 ifeq ($(CONFIG_SHJYKJ),y)
 CFLAGS += -DHAVE_SHJYKJ
@@ -175,12 +166,6 @@ ifeq ($(CONFIG_FF7300000002836A),y)
 CFLAGS += -DHAVE_FF7300000002836A
 OBJS += custom_fun.o
 endif
-ifeq ($(CONFIG_FF62533000132C9B_26Q),y)
-CFLAGS += -DHAVE_FF62533000132C9B_26Q
-endif
-ifeq ($(CONFIG_F3X26TB_MUDBUS_TCP),y)
-CFLAGS += -DHAVE_F3X26TB_MUDBUS_TCP
-endif
 
 ifeq ($(CONFIG_FF4020211203ZE2B),y)
 CFLAGS += -DHAVE_FF4020211203ZE2B
@@ -229,9 +214,6 @@ CFLAGS += -DHAVE_QCA9531
 endif
 ifeq ($(CONFIG_IPQ4019),y)
 CFLAGS += -DHAVE_IPQ4019
-endif
-ifeq ($(CONFIG_FNR400),y)
-CFLAGS += -DHAVE_FNR400
 endif
 ifeq ($(CONFIG_FF82100000040098),y)
 CFLAGS += -DHAVE_FF82100000040098
@@ -311,28 +293,16 @@ endif
 ifeq ($(CONFIG_PRINT_LOG),y)
 CFLAGS += -DHAVE_PRINT_LOG
 endif
-ifeq ($(CONFIG_F3x26TB_SER),y)
-CFLAGS += -DHAVE_F3x26TB_SER
-endif
 ifeq ($(CONFIG_ELEC_MULTICENTER),y)
 CFLAGS += -DHAVE_ELEC_MULTICENTER
 endif
-ifeq ($(CONFIG_F3x26TB),y)
-CFLAGS += -DHAVE_F3x26TB
-endif
-ifeq ($(CONFIG_F3X14_D),y)
-CFLAGS += -DHAVE_F3X14_D
-endif
+
 ifeq ($(CONFIG_FF62543000158E9D),y)
 CFLAGS += -DHAVE_FF62543000158E9D
 endif
 
 ifeq ($(CONFIG_FF78400000024143_India),y)
 CFLAGS += -DHAVE_FF78400000024143_India
-endif
-
-ifeq ($(CONFIG_FF3120210329RC00_FNR120),y)
-CFLAGS += -DHAVE_FF3120210329RC00_FNR120
 endif
 
 ifeq ($(CONFIG_FF6251100086004A),y)
@@ -354,9 +324,6 @@ endif
 ifeq ($(CONFIG_HFSX),y)
 CFLAGS += -DHAVE_HFSX
 endif
-ifeq ($(CONFIG_FF62533000199781_26Q),y)
-CFLAGS += -DHAVE_FF62533000199781_26Q
-endif
 ifeq ($(CONFIG_MUT_SVR_ENC),y)
 CFLAGS += -DHAVE_MUT_SVR_ENC
 endif
@@ -377,11 +344,9 @@ ifeq ($(CONFIG_FIVE_SERIAL_SVR),y)
 #ifeq ($(CONFIG_BEIJING_ELITEL),y)
 #OBJS = serial_five_svr_elitel.o timeout.o loop_queue.o udp_client_five_svr.o
 #else
-ifeq ($(CONFIG_FF62535000259BEA_FNR120),y)
-OBJS = serial_five_svr_FF62535000259BEA_FNR120.o timeout.o loop_queue.o udp_client_five_svr.o udp_client_xjdq.o IHDC.o
-else
+
 OBJS = serial_five_svr.o timeout.o loop_queue.o udp_client_five_svr.o
-endif
+
 #endif
 else ifeq ($(CONFIG_HOLDLUCK_ZYT),y)
 CFLAGS += -DHAVE_HOLDLUCK_ZYT
@@ -393,13 +358,7 @@ else ifeq ($(CONFIG_TYZG),y)
 OBJS = serial.o timeout.o loop_queue.o udp_client.o taiyuanzhonggong.o
 else
 ifeq ($(CONFIG_SER_IHDC),y)
-ifeq ($(CONFIG_F3X14_D),y)
-ifeq ($(CONFIG_ELEC_MULTICENTER),y)
-OBJS = serial_F3x14_D.o timeout.o loop_queue.o udp_client_xjdq.o IHDC_f3x14multicenter.o udp_client.o ff_stream.o data_proc.o data_proc_55AA.o
-else
-OBJS = serial_F3x14_D.o timeout.o loop_queue.o udp_client_xjdq.o IHDC.o udp_client.o ff_stream.o data_proc.o
-endif
-else
+
 ifeq ($(CONFIG_FF6251100086004A),y)
 OBJS = serial.o timeout.o loop_queue.o udp_client_xjdq.o IHDC.o udp_client.o ping_proc_FF6251100086004A.o cztcp_proc.o
 else
@@ -410,7 +369,7 @@ else
 OBJS = serial.o timeout.o loop_queue.o udp_client_xjdq.o IHDC.o udp_client.o  
 endif
 endif
-endif
+
 else
 OBJS = serial.o timeout.o loop_queue.o udp_client.o
 endif
@@ -445,11 +404,6 @@ endif
 ifeq ($(CONFIG_FF62543000158E9D),y)
 CFLAGS += -DHAVE_FF62543000158E9D
 OBJS += FTPAPI.o
-endif
-
-ifeq ($(CONFIG_FF6420210914NLM1_FNR100),y)
-CFLAGS += -DHAVE_FF6420210914NLM1_FNR100 -I$(TOP)/cJSON/
-OBJS +=$(TOP)/cJSON/cJSON.o
 endif
 
 ifeq ($(CONFIG_FF9920200616IXVV),y)
@@ -524,11 +478,7 @@ ifeq ($(CONFIG_ZHGL),y)
 OBJS +=  mdbs.o
 endif
 ifeq ($(CONFIG_TJYK_DCTCP),y)
-ifeq ($(CONFIG_ELEC_MULTICENTER),y)
-OBJS += dctcp_f3x14multicenter.c
-else
 OBJS += dctcp.c
-endif
 endif
 ifeq ($(CONFIG_GSWS),y)
 OBJS += scnbf.c
@@ -543,44 +493,7 @@ endif
 ifeq ($(CONFIG_SIX_SERIAL),y)
 OBJS += six_sockets.o 
 endif
-ifeq ($(CONFIG_F3x26TB_SER),y)
-ifeq ($(CONFIG_FF62537000613CF1),y)
-OBJS +=f3x26tb-FF62537000613CF1.o
-else
-OBJS +=f3x26tb.o
-ifeq ($(CONFIG_MULT_SVR),y)
-OBJS +=multsvr.o lib_dcudp.o
-CFLAGS += -DHAVE_MULT_SVR
-endif
-endif
-endif
-ifeq ($(CONFIG_FNR130),y)
-OBJS +=f3x26tb.o
-ifeq ($(CONFIG_MULT_SVR),y)
-OBJS +=multsvr.o lib_dcudp.o
-CFLAGS += -DHAVE_MULT_SVR
-endif
-endif
 
-ifeq ($(CONFIG_F7X26_FIVE_SER),y)
-OBJS +=f3x26tb.o
-ifeq ($(CONFIG_MULT_SVR),y)
-OBJS +=multsvr.o lib_dcudp.o
-CFLAGS += -DHAVE_MULT_SVR
-endif
-endif
-
-ifeq ($(CONFIG_FNR200_V1),y)
-ifeq ($(CONFIG_MULT_SVR),y)
-OBJS +=multsvr.o lib_dcudp.o
-CFLAGS += -DHAVE_MULT_SVR
-endif
-OBJS +=f3x26tb.o
-endif
-
-ifeq ($(CONFIG_ELEC_MULTICENTER),y)
-OBJS +=f3x14multicenter_proc.o
-endif
 ifeq ($(CONFIG_CHECK_SMS_ALARM),y)
 OBJS +=check_sms.o
 endif
@@ -605,10 +518,6 @@ endif
 ifeq ($(CONFIG_GPS101),y)
 CFLAGS += -DHAVE_GPS101
 OBJS += $(TOP)/gps_app/gpsto101.o
-endif
-
-ifeq ($(CONFIG_F3X14_D_V2),y)
-CFLAGS += -DHAVE_F3X14_D_V2
 endif
 
 ifeq ($(CONFIG_FF62537000659E5D), y)
@@ -644,37 +553,6 @@ CFLAGS += -DHAVE_FF62513000121c13
 endif
 ifeq ($(CONFIG_1012104),y)
 CFLAGS += -DHAVE_1012104
-endif
-
-ifeq ($(CONFIG_FNR130),y)
-CFLAGS += -DHAVE_FNR130
-endif
-
-ifeq ($(CONFIG_F7X26_FIVE_SER),y)
-CFLAGS += -DHAVE_F7X26_FIVE_SER
-endif
-
-ifeq ($(CONFIG_FNR200_V1),y)
-CFLAGS += -DHAVE_FNR200_V1
-endif
-
-ifeq ($(CONFIG_FG300),y)
-CFLAGS += -DHAVE_FG300
-endif
-ifeq ($(CONFIG_FG310),y)
-CFLAGS += -DHAVE_FG310
-endif
-ifeq ($(CONFIG_FG310_MJZH),y)
-CFLAGS += -DHAVE_FG310_MJZH
-endif
-ifeq ($(CONFIG_FG320),y)
-CFLAGS += -DHAVE_FG320
-endif
-ifeq ($(CONFIG_FNR400),y)
-CFLAGS += -DHAVE_FNR400
-endif
-ifeq ($(CONFIG_FV400),y)
-CFLAGS += -DHAVE_FV400
 endif
 
 
@@ -726,8 +604,6 @@ ifeq ($(CONFIG_BeiJingShengZhe),y)
 endif
 ifeq ($(CONFIG_FF625440003757B4),y)
 #	install -d -m 0755 $(INSTALLDIR)/usr/lib
-#	install -m 0755 ./openssl111-26q/libcrypto.so.1.1 $(INSTALLDIR)/usr/lib
-#	install -m 0755 ./openssl111-26q/libssl.so.1.1 $(INSTALLDIR)/usr/lib
 endif
 clean:
 	rm -f $(EXEC) *.elf *.gdb *.o $(MQTT_OBJS)

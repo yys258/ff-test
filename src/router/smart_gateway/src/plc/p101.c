@@ -161,8 +161,6 @@ int p101_init_dev_list(plc_t *plcchn)
 		char limit[32]="";
 #elif HAVE_FF1620210517M635
         char groupID[32]="";
-#elif HAVE_FF62535000239393_FG100
-		char service_name[64]="";
 
 #endif
 		unsigned char dev[12]="";
@@ -174,9 +172,6 @@ int p101_init_dev_list(plc_t *plcchn)
 		strcpy(limit, strsep(&port, ","));
 #elif HAVE_FF1620210517M635
         strcpy(groupID, strsep(&port, ","));
-#elif HAVE_FF62535000239393_FG100
-        strcpy(service_name, strsep(&port, ","));
-
 #endif
 		strcpy(dev, strsep(&port, ","));
 
@@ -220,7 +215,7 @@ void p101_parse_data(p101_dev_node_t *elm, unsigned char sq, unsigned char infoc
 	while(i<infocnt) {
 		//APP_TRACE("#sq=%02x", s);
 		if(s!=0x80) {
-			//ÐÅÏ¢ÌåµØÖ·²»Á¬Ðø
+			//ï¿½ï¿½Ï¢ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 			if(elm->ioaddrlen==2) {
 				SMTGW_LOG(LOG_LEVEL_DEBUG,"#info addr:%02x %02x", p[idx], p[idx+1]);
 				memcpy(&dataddr, p+idx, 2);
@@ -245,7 +240,7 @@ void p101_parse_data(p101_dev_node_t *elm, unsigned char sq, unsigned char infoc
 				idx+=3;
 			}
 		}else {
-			//Á¬Ðø
+			//ï¿½ï¿½ï¿½ï¿½
 			if(elm->ioaddrlen==2) {
 				if(f==0) {
 					SMTGW_LOG(LOG_LEVEL_DEBUG,"info addr:%02x %02x", p[idx], p[idx+1]);

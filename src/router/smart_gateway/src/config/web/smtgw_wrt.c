@@ -1217,8 +1217,8 @@ int get_table_head_colspan_num()
  || defined(HAVE_FF1620210517M635)||defined(HAVE_FF625310012896D7_LIKONG)||defined(HAVE_FF62533000172974)||defined(HAVE_FF62535000239393_ROUERT)||defined(HAVE_FF3820230308VGNK) \
  || defined(HAVE_FF2620220721BP5V)||defined(HAVE_FF7120200623S31L)||defined(HAVE_FF625310004168A1_AKS) 
 =======
- || defined(HAVE_FF6253300011388E)||defined(HAVE_FG100_FF78500000043BF6) \
- || defined(HAVE_FF1620210517M635)||defined(HAVE_FF625310012896D7_LIKONG)||defined(HAVE_FF62533000172974)||defined(HAVE_FF62535000239393_FG100)||defined(HAVE_FF3820230308VGNK) \
+ || defined(HAVE_FF6253300011388E)||defined(HAVE_FF78500000043BF6) \
+ || defined(HAVE_FF1620210517M635)||defined(HAVE_FF625310012896D7_LIKONG)||defined(HAVE_FF62533000172974)||defined(HAVE_FF62535000239393)||defined(HAVE_FF3820230308VGNK) \
 <<<<<<< HEAD
  || defined(HAVE_FF2620220721BP5V)||defined(HAVE_FF7120200623S31L)||defined(HAVE_FF625310004168A1_AKS) || defined(HAVE_FF59202101221IBC) || defined(HAVE_FF682023101371UN)
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
@@ -2315,7 +2315,7 @@ int countDistinct(char *devid[], int length, char *distinct[]) {
     return distinctCount;
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
 =======
-#elif HAVE_FF9020210511VNRB_FG100
+#elif HAVE_FF9020210511VNRB
 	show_cmd_list_add_read_write(wp, atoi(nvram_safe_get("chn")));
 #else
 	show_cmd_list(wp, atoi(nvram_safe_get("chn")));
@@ -3411,14 +3411,14 @@ void ej_show_smtgw_status(webs_t wp)
 <<<<<<< HEAD
 #if defined(HAVE_IPQ4019)||defined(HAVE_FF62531000195555)||defined(HAVE_QCA9531)
 =======
-#if defined(HAVE_FNR130)
+#if defined(HAVE_130)
 		if((i>=3)&&(i<=5)) continue;
-#elif defined(HAVE_SMTGW_R200)||defined(HAVE_IPQ4019)||defined(HAVE_FF62531000195555)||defined(HAVE_QCA9531) || defined(HAVE_SMTGW_3X36)|| defined(HAVE_FF899000000014CF_SMTGW_F3x27)||defined(HAVE_FF3720200421ESEJ_R100)|| \
+#elif defined(HAVE_SMTGW_200)||defined(HAVE_IPQ4019)||defined(HAVE_FF62531000195555)||defined(HAVE_QCA9531) || defined(HAVE_SMTGW_36)|| defined(HAVE_FF899000000014CF_SMTGW)||defined(HAVE_FF3720200421ESEJ_100)|| \
 <<<<<<< HEAD
-	  defined(HAVE_FF2820220530I7RW_R100V2) || defined(HAVE_FF62533000369DBD_F3x26) || defined(HAVE_FF77202203077N74)
+	  defined(HAVE_FF2820220530I7RW_100V2) || defined(HAVE_FF62533000369DBD_F3x26) || defined(HAVE_FF77202203077N74)
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
 =======
-	  defined(HAVE_FF2820220530I7RW_R100V2)
+	  defined(HAVE_FF2820220530I7RW_100V2)
 >>>>>>> 2181547... Add smart gateway mqtt config save
 		if((i>=2)&&(i<=5)) continue;
 #endif
@@ -4273,7 +4273,7 @@ void ej_show_device_id(webs_t wp)
 
 =======
 >>>>>>> 2181547... Add smart gateway mqtt config save
-#ifdef HAVE_FF62535000239393_FG100
+#ifdef HAVE_FF62535000239393
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
 void ej_show_device_model_id(webs_t wp)
 {
@@ -4824,7 +4824,7 @@ void ej_show_mqtt_topic(webs_t wp)
 
 <<<<<<< HEAD
 =======
-#ifdef HAVE_FGD100_V1_1
+#ifdef HAVE_100_V1_1
 int num_cnt;
 void show_io_status(webs_t wp)
 {
@@ -5249,10 +5249,10 @@ void show_numcmp_data_head(webs_t wp)
 
 
 
-#ifdef HAVE_FGD100_V1_1
+#ifdef HAVE_100_V1_1
 void parse_file(webs_t wp)
 {
-	#ifdef HAVE_FGD100_V1_1
+	#ifdef HAVE_100_V1_1
 	num_cnt=0;
 //	APP_TRACE("[%s] [%s] [%d] ",__FILE__,__func__,__LINE__);
 	if(nvram_match("chn_en6","1")){
@@ -5284,7 +5284,7 @@ void parse_file(webs_t wp)
 	unsigned char datatype[6]="";
 	unsigned char dataval[255]="";
 	int cnt = atoi(nvram_safe_get("page_idx_stat"))*MAXNUM;
-	#ifdef HAVE_FGD100_V1_1
+	#ifdef HAVE_100_V1_1
 		cnt=cnt+num_cnt;
 	#endif
 	while((ch=fgetc(fp))!=EOF) {
@@ -5386,9 +5386,9 @@ void parse_file(webs_t wp)
 				char chn_str[32]="";
 				
 				if((atoi(chn)<=5)&&(atoi(chn)>=1)) {
-#ifdef HAVE_FG300
-                    #ifdef HAVE_FG310
-                    #ifdef HAVE_FG310_MJZH
+#ifdef HAVE_300
+                    #ifdef HAVE_310
+                    #ifdef HAVE_310_MJZH
                     if(atoi(chn)==1) {
 						sprintf(chn_str, "RS232");
 					}else {
@@ -7238,7 +7238,7 @@ void show_mbus_cmd_list(webs_t wp, int idx)
 <<<<<<< HEAD
 #elif HAVE_FF62535000239393_ROUERT
 =======
-#elif HAVE_FF62535000239393_FG100
+#elif HAVE_FF62535000239393
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
         strcpy(service_name, strsep(&port, ","));
 #elif HAVE_FF625310004168A1_AKS
@@ -7313,7 +7313,7 @@ defined(HAVE_FF1620210517M635) || defined(HAVE_FF3620220217P3WK)
 defined(HAVE_FF1620210517M635) || defined(HAVE_FF3620220217P3WK)
         websWrite(wp,"<td><input name=\"groupID%d%d\" value=\"%s\" size=\"8\" maxlength=\"24\"	/></td>",idx, count, groupID);
 
-#elif HAVE_FF62535000239393_FG100
+#elif HAVE_FF62535000239393
         websWrite(wp,"<td><input name=\"service_name%d%d\" value=\"%s\" size=\"8\" maxlength=\"64\"	/></td>",idx, count, service_name);
 #elif HAVE_FF625310004168A1_AKS
 		websWrite(wp,"<td><input name=\"deviceID%d%d\" value=\"%s\" size=\"8\" maxlength=\"64\"	/></td>",idx, count, deviceID);
@@ -7358,7 +7358,7 @@ defined(HAVE_FF1620210517M635) || defined(HAVE_FF3620220217P3WK)
 		    websWrite(wp,"<td><input name=\"limit%d%d\" value=\"%s\" size=\"8\" maxlength=\"32\"	/></td>",idx, i, "");
 #elif defined(HAVE_FF1620210517M635) || defined(HAVE_FF3620220217P3WK)
             websWrite(wp,"<td><input name=\"groupID%d%d\" value=\"%s\" size=\"8\" maxlength=\"24\"	/></td>",idx, i, "");
-#elif HAVE_FF62535000239393_FG100
+#elif HAVE_FF62535000239393
             websWrite(wp,"<td><input name=\"service_name%d%d\" value=\"%s\" size=\"8\" maxlength=\"64\"	/></td>",idx, i, "");
 #elif HAVE_FF625310004168A1_AKS
 			websWrite(wp,"<td><input name=\"deviceID%d%d\" value=\"%s\" size=\"8\" maxlength=\"64\"	/></td>",idx, i, "");
@@ -7491,7 +7491,7 @@ void show_snmp_cmd_list(webs_t wp)
 		strcpy(limit, strsep(&port, ","));
 #elif defined(HAVE_FF1620210517M635) || defined(HAVE_FF3620220217P3WK)
         strcpy(groupID, strsep(&port, ","));
-#elif HAVE_FF62535000239393_FG100
+#elif HAVE_FF62535000239393
         strcpy(service_name, strsep(&port, ","));
 #elif HAVE_FF625310004168A1_AKS
 		strcpy(deviceID, strsep(&port, ","));
@@ -7587,7 +7587,7 @@ void show_snmp_cmd_list(webs_t wp)
 		websWrite(wp,"<td><input name=\"limit%d%d\" value=\"%s\" size=\"8\" maxlength=\"32\"	/></td>",idx, count, limit);
 defined(HAVE_FF1620210517M635) || defined(HAVE_FF3620220217P3WK)
         websWrite(wp,"<td><input name=\"groupID%d%d\" value=\"%s\" size=\"8\" maxlength=\"24\"	/></td>",idx, count, groupID);
-#elif HAVE_FF62535000239393_FG100
+#elif HAVE_FF62535000239393
         websWrite(wp,"<td><input name=\"service_name%d%d\" value=\"%s\" size=\"8\" maxlength=\"64\"	/></td>",idx, count, service_name);
 #elif HAVE_FF625310004168A1_AKS
 		websWrite(wp,"<td><input name=\"deviceID%d%d\" value=\"%s\" size=\"8\" maxlength=\"64\"	/></td>",idx, count, deviceID);
@@ -7630,7 +7630,7 @@ defined(HAVE_FF1620210517M635) || defined(HAVE_FF3620220217P3WK)
 		    websWrite(wp,"<td><input name=\"limit%d%d\" value=\"%s\" size=\"8\" maxlength=\"32\"	/></td>",idx, i, "");
 #elif defined(HAVE_FF1620210517M635) || defined(HAVE_FF3620220217P3WK)
             websWrite(wp,"<td><input name=\"groupID%d%d\" value=\"%s\" size=\"8\" maxlength=\"24\"	/></td>",idx, i, "");
-#elif HAVE_FF62535000239393_FG100
+#elif HAVE_FF62535000239393
             websWrite(wp,"<td><input name=\"service_name%d%d\" value=\"%s\" size=\"8\" maxlength=\"64\"	/></td>",idx, i, "");
 #elif HAVE_FF625310004168A1_AKS
 			websWrite(wp,"<td><input name=\"deviceID%d%d\" value=\"%s\" size=\"8\" maxlength=\"64\"	/></td>",idx, i, "");
@@ -10456,11 +10456,11 @@ void show_FF6251100140476E(webs_t wp)
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
-#if defined( HAVE_FNR130)||defined(HAVE_FNR120_CMIOT_MR880)
+#if defined( HAVE_130)||defined(HAVE_120_CMIOT_MR880)
 =======
-#ifdef HAVE_FNR130
+#ifdef HAVE_130
 >>>>>>> 2181547... Add smart gateway mqtt config save
-void show_fnr130_menubox_tab(webs_t wp)
+void show_130_menubox_tab(webs_t wp)
 {
 				
 
@@ -10473,7 +10473,7 @@ void show_fnr130_menubox_tab(webs_t wp)
 #endif
 
 #ifdef HAVE_IPQ4019
-void show_fnr100_menubox_tab(webs_t wp)
+void show_100_menubox_tab(webs_t wp)
 {
 	websWrite(wp,"<li id=\"one1\" onclick=\"openTab(this.form,'1')\" class=\"hover\">COM1</li>");
 	show_eth_menu(wp);
@@ -10495,11 +10495,11 @@ void show_mtk7622_menubox_tab(webs_t wp)
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
-#if defined(HAVE_QCA9531) || defined(HAVE_FF3720200421ESEJ_R100)|| defined(HAVE_FF2820220530I7RW_R100V2) ||defined(HAVE_FF85900000052250)
+#if defined(HAVE_QCA9531) || defined(HAVE_FF3720200421ESEJ_100)|| defined(HAVE_FF2820220530I7RW_100V2) ||defined(HAVE_FF85900000052250)
 =======
-#if defined(HAVE_QCA9531) || defined(HAVE_FF3720200421ESEJ_R100)|| defined(HAVE_FF2820220530I7RW_R100V2)
+#if defined(HAVE_QCA9531) || defined(HAVE_FF3720200421ESEJ_100)|| defined(HAVE_FF2820220530I7RW_100V2)
 >>>>>>> 2181547... Add smart gateway mqtt config save
-void show_f3x26q_tab(webs_t wp)
+void show_6q_tab(webs_t wp)
 {
 	websWrite(wp,"<li id=\"one1\" onclick=\"openTab(this.form,'1')\" class=\"hover\">COM1</li>");
 	show_eth_menu(wp);
@@ -10515,15 +10515,15 @@ void ej_show_menubox_tab(webs_t wp, int argc, char_t ** argv)
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
-#elif defined(HAVE_FNR130)||defined(HAVE_FNR120_CMIOT_MR880)
+#elif defined(HAVE_130)||defined(HAVE_120_CMIOT_MR880)
 =======
-#elif HAVE_FNR130
+#elif HAVE_130
 >>>>>>> 2181547... Add smart gateway mqtt config save
-	show_fnr130_menubox_tab(wp);
+	show_130_menubox_tab(wp);
 #elif  HAVE_IPQ4019
-	show_fnr100_menubox_tab(wp);
-#elif defined(HAVE_QCA9531) || defined(HAVE_FF3720200421ESEJ_R100) || defined(HAVE_FF2820220530I7RW_R100V2)
-	show_f3x26q_tab(wp);
+	show_100_menubox_tab(wp);
+#elif defined(HAVE_QCA9531) || defined(HAVE_FF3720200421ESEJ_100) || defined(HAVE_FF2820220530I7RW_100V2)
+	show_6q_tab(wp);
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
 #elif HAVE_MTK7622
 	show_mtk7622_menubox_tab(wp);
@@ -10538,28 +10538,28 @@ void ej_show_menubox_tab(webs_t wp, int argc, char_t ** argv)
 	websWrite(wp,"<li id=\"one1\" onclick=\"openTab(this.form,'1')\" class=\"hover\">COM1</li>");
 <<<<<<< HEAD
 =======
-#ifndef HAVE_FF899000000014CF_SMTGW_F3x27
+#ifndef HAVE_FF899000000014CF_SMTGW
 #ifdef HAVE_SMTGW_LORA
     websWrite(wp,"<li id=\"one2\" onclick=\"openTab(this.form,'2')\" >LORA</li>");
 #endif
-#if !(defined(HAVE_SMTGW_R100)||defined(HAVE_IPQ4019)||defined(HAVE_QCA9531)|| defined(HAVE_FF3720200421ESEJ_R100)||defined(HAVE_SMTGW_R200) || defined(HAVE_SMTGW_3X36) || defined(HAVE_SMTGW_LORA))
+#if !(defined(HAVE_SMTGW_100)||defined(HAVE_IPQ4019)||defined(HAVE_QCA9531)|| defined(HAVE_FF3720200421ESEJ_100)||defined(HAVE_SMTGW_200) || defined(HAVE_SMTGW_36) || defined(HAVE_SMTGW_LORA))
 	websWrite(wp,"<li id=\"one2\" onclick=\"openTab(this.form,'2')\" >COM2</li>");
 	websWrite(wp,"<li id=\"one3\" onclick=\"openTab(this.form,'3')\" >COM3</li>");
 #ifndef HAVE_FF62543000115AD4
 	websWrite(wp,"<li id=\"one4\" onclick=\"openTab(this.form,'4')\" >COM4</li>");
 #endif
 #endif
-#if !(defined(HAVE_F3x26TB_SER) || defined(HAVE_SMTGW_LORA) || defined(HAVE_SMTGW_R100))
+#if !(defined(HAVE_TB_SER) || defined(HAVE_SMTGW_LORA) || defined(HAVE_SMTGW_100))
 #if	!defined(HAVE_IPQ4019)
 	websWrite(wp,"<li id=\"one5\" onclick=\"openTab(this.form,'5')\" >COM5</li>");
 #endif
 	websWrite(wp,"<li id=\"one6\" onclick=\"openTab(this.form,'6')\" >IO</li>");
 #endif
 
-#ifdef HAVE_SMTGW_R200
+#ifdef HAVE_SMTGW_200
 	websWrite(wp,"<li id=\"one6\" onclick=\"openTab(this.form,'6')\" >IO</li>");
 #endif
-#ifdef HAVE_FGD100_V1_1
+#ifdef HAVE_100_V1_1
 	websWrite(wp,"<li id=\"one7\" onclick=\"openTab(this.form,'7')\" >ADC</li>");
 #endif
 #endif

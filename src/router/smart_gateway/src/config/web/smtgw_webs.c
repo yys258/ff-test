@@ -1708,7 +1708,7 @@ void centercfg_save_v25(webs_t wp)
 #endif
 <<<<<<< HEAD
 =======
-#ifdef HAVE_FF62535000239393_FG100
+#ifdef HAVE_FF62535000239393
     if(smtgw_nv_match_int(trnspro,TRNS_PROTO_YD_MQTT))
     {
 		nvram_set_param_chn(wp, "device_model_id",svrchn);
@@ -3073,7 +3073,7 @@ int save_mdbs_param(webs_t wp, char *wleases, char *cmdtmp1, int idx, int cmd_cn
     char groupID[32]="";
 <<<<<<< HEAD
 =======
-#elif HAVE_FF62535000239393_FG100
+#elif HAVE_FF62535000239393
 	char service_name[64]="";
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
 #elif HAVE_FF625310004168A1_AKS
@@ -5397,7 +5397,7 @@ int save_plc_param(webs_t wp, char *wleases, char *cmdtmp1, int cmd_cnt, int wle
 #endif
 <<<<<<< HEAD
 =======
-#ifdef	HAVE_FF62543000101CEC_F3x26Q
+#ifdef	HAVE_FF62543000101CEC
 	char	write_cycle[64] = "";
 #endif
 <<<<<<< HEAD
@@ -6778,7 +6778,7 @@ void quickadd(webs_t wp)
 <<<<<<< HEAD
 		}
 =======
-		#if defined(HAVE_FGD100_V1_1)
+		#if defined(HAVE_100_V1_1)
 			if((i==7)&&nvram_match("chn_en7", "1")){
 				pointcnt+=add_points_104(pointbuf+strlen(pointbuf), "data_AI1", "1", "6", &a);
 				pointcnt+=add_points_104(pointbuf+strlen(pointbuf), "data_AI2", "1", "6", &a);

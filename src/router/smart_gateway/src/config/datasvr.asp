@@ -220,20 +220,9 @@ addEvent(window, "load", function() {
     {
         datastore_enable_v25(document.centercfg.datastore, <% nvram_else_match_svrchn("datastore", "0", "0", "1"); %> == 1);
     }
-<<<<<<< HEAD
 
-=======
-<% ifndef("FF3720200421ESEJ_R100", "*/"); %>
-<<<<<<< HEAD
-<% ifndef("FF59202101221IBC", "/*"); %>
-    if(trnspro=="2") 
-    {
-        datastore_enable_v25(document.centercfg.datastore, <% nvram_else_match_svrchn("datastore", "0", "0", "1"); %> == 1);
-    }
-<% ifndef("FF59202101221IBC", "*/"); %>
->>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
-=======
->>>>>>> 2181547... Add smart gateway mqtt config save
+
+
 	
 	<% ifndef("THREE_ELEMENTS", "/*"); %>
         if(trnspro=="8") 

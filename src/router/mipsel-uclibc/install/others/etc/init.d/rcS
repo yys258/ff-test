@@ -1,9 +1,0 @@
-#!/bin/sh
-for i in /etc/init.d/S*; do
-  $i start 2>&1
-done | logger -s -p 6 -t '' &
-if [ -e "/sys/module/dwc_otg/parameters/host_channels" ];then
-  chmod 777 /sys/module/dwc_otg/parameters/host_channels
-  echo 16 > /sys/module/dwc_otg/parameters/host_channels 
-  chmod 444 /sys/module/dwc_otg/parameters/host_channels
-fi

@@ -183,7 +183,7 @@ gw_nvram_param_t gw_nvram_param[] = {
 #endif
 =======
 >>>>>>> 2181547... Add smart gateway mqtt config save
-#ifdef HAVE_FGD100_V1_1
+#ifdef HAVE_100_V1_1
 	{"adcbindcenter", 1},
 	{"adcaplpro", 1},
 	{"adcacq_intv", 1},
@@ -5014,7 +5014,7 @@ void do_smtgw_ifnamesetting_post(char *url, webs_t wp, int len, char *boundary)
 	DBGDUMP(LOG_LEVEL_NORMAL, LOG_LEVEL_NORMAL,   "write_name:%s", write_name);
 =======
 >>>>>>> 2181547... Add smart gateway mqtt config save
-#ifdef HAVE_FF0820220318C0QL_FG100
+#ifdef HAVE_FF0820220318C0QL
 >>>>>>> 8c2f9e1... 增加对接JetLinks平台配置参数跟调用上下行接口代码
 	get_val_by_name(buf, "write_ip", write_ip);
 	get_val_by_name(buf, "write_port", write_port);

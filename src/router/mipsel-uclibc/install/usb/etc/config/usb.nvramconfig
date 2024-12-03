@@ -1,3 +1,0 @@
-"usb_storage_en"  "USB Storage Support" "CHOICE" "2" "0" "1" "FALSE" "0"
-"format_flag" "format flag" "CHOICE" "2" "0" "1" "FALSE" "0"
-"jgp_http_upload_addr" "jpg http upload addr"  "NULL" "TRUE" "0"

@@ -37,8 +37,8 @@ void p101_di_check_status(int ctidx);
 
 #ifdef HAVE_FF2520200418F3V2
 extern fds_t fds[5];
-static unsigned char reset_datapack_send[13]={0x01,0x10,0x01,0x88,0x00,0x02,0x04,0x00,0x6F,0x00,0x55,0x07,0xDB}; //Ô¶³Ì¸´¹é
-static unsigned char reboot_datapack_send[13]={0x01,0x10,0x01,0x80,0x00,0x02,0x04,0x00,0x6F,0x00,0x55,0x06,0x7D};//Ô¶³ÌÖØÆô
+static unsigned char reset_datapack_send[13]={0x01,0x10,0x01,0x88,0x00,0x02,0x04,0x00,0x6F,0x00,0x55,0x07,0xDB}; //Ô¶ï¿½Ì¸ï¿½ï¿½ï¿½
+static unsigned char reboot_datapack_send[13]={0x01,0x10,0x01,0x80,0x00,0x02,0x04,0x00,0x6F,0x00,0x55,0x06,0x7D};//Ô¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 #endif
 
 
@@ -52,9 +52,6 @@ int SendData_callback(void *portObj, void *pData, int len)
 			r = send(fd, pData, len, 0);
 			SMTGW_LOG(LOG_LEVEL_DEBUG,"[SendData]%d bytes", r);
 			SMTGW_LOG_DUMP_BUFFER(LOG_LEVEL_DEBUG, len, pData);
-			#ifdef HAVE_FG100_FF2120210617X1RW
-			FF2120210617X1RW_Msg_Print("master<-", pData, len);
-			#endif
 		}
 	}
 	return 0;
@@ -78,13 +75,9 @@ void init_cliskfds(ct_t *c)
 		obj->datalen = 0;
 		obj->linkreset = 0;
 		obj->LinkTesttimeout = 30;
-#ifdef HAVE_FG100_FF78500000043BF6
-		obj->per_cyc = 0;
-#else
 		char per_cyc[32]="";
 		sprintf(per_cyc, "per_cyc%d", c->idx+1);
 		obj->per_cyc = atoi(nvram_default_get(per_cyc,"30"));
-#endif
 		obj->ctidx = c->idx;
 		obj->reason_length = p->resnlen;
 		obj->comm_addr_length = p->commlen;
@@ -643,23 +636,10 @@ node_t *iec104_set_data_report_disable(ct_t *c, char *devaddr)
 unsigned char iec104_set_double_point_switch(unsigned char p1,  unsigned  char p2)
 {
 	unsigned char ch = 0x01;
-#ifdef HAVE_FG100_FF78500000043BF6
-	if((p1==0x00)&&(p2==0x00))
-		ch = 0x00;
-	else if((p1==0x00)&&(p2==0x01))
-		ch = 0x01;
-	else if((p1==0x01)&&(p2==0x00))
-		ch = 0x02;
-	else if((p1==0x01)&&(p2==0x01))
-		ch = 0x03;
-	
-#else
 	if((p1==0x00)&&(p2==0x01))
 		ch = 0x01;
 	if((p1==0x01)&&(p2==0x00))
 		ch = 0x02;
-#endif
-	
 	
 	DLOG(LOG_LEVEL_DEBUG,"val1:%d, val2:%d, ch:%d", p1, p2, ch);
 	return ch;
@@ -766,16 +746,9 @@ void iec104_set_analog_data_node(plc_t *plcchn, ct_t *c,plc_data_node_t *p_elm, 
 	
 
 	int report_enable = 1;
-#ifdef HAVE_FG100_FF78500000043BF6
-	report_enable = FF78500000043BF6_AI_Dead_Band(elm, dataval+idx);
-	if(report_enable) {
-		memcpy(elm->databuf, dataval+idx, nodelen);
-	}
-#else
 	DLOG(LOG_LEVEL_NORMAL,"xxx");
 	SMTGW_APP_DUMP_BUFFER(nodelen,dataval+idx);
 	memcpy(elm->databuf, dataval+idx, nodelen);
-#endif
 	elm->datalen = nodelen;
 
 	p104_history_store(plcchn, c, p_elm,  elm);
@@ -891,26 +864,9 @@ void iec104_set_data_node(plc_t *plcchn, ct_t *c,plc_data_node_t *p_elm, unsigne
 				}
 				if(datatype==0) {
 					unsigned char ch = get_bit(dataval, i);
-#ifdef HAVE_FG100_FF78500000043BF6
-					ch = dataval[0];
-#endif
+
 					SMTGW_LOG(LOG_LEVEL_NORMAL,"ch=%d#####", ch);
 					if(ch!=elm->databuf[0]) {
-#ifdef HAVE_FG100_FF78500000043BF6
-						if(elm->datatype==MSG_DOUBLE_YX_CHANGE) {
-							if((elm->databuf[0]==0)&&(ch==0x01)) {
-								elm->databuf[0] = 0x01;
-							}
-							if((elm->databuf[0]==1)&&(ch==0x02)) {
-								elm->databuf[0] = 0x02;
-							}
-						 }
-						else {
-							elm->databuf[0]=ch;
-						}
-#else
-						elm->databuf[0]=ch;
-#endif
 						int j = 0;
 						p104_history_store(plcchn, c, p_elm,  elm);
 						if(p_elm->change_report) {
@@ -920,15 +876,6 @@ void iec104_set_data_node(plc_t *plcchn, ct_t *c,plc_data_node_t *p_elm, unsigne
 									if(elm->datatype==MSG_YX) {
 										p104_mutation_msg_pack(obj, 0x01, elm);
 									}
-#ifdef HAVE_FG100_FF78500000043BF6
-									else if(elm->datatype==MSG_DOUBLE_YX_CHANGE){
-										p104_mutation_msg_pack(obj, 0x03, elm);
-									}
-#else
-									else if(elm->datatype==MSG_DOUBLE_YX){
-										p104_mutation_msg_pack(obj, 0x03, elm);
-									}
-#endif
 								}
 							}
 						}
@@ -937,14 +884,6 @@ void iec104_set_data_node(plc_t *plcchn, ct_t *c,plc_data_node_t *p_elm, unsigne
 				}else {
 					if(memcmp(elm->databuf, dataval+idx, nodelen)) {
 						int report_enable = 1;
-#ifdef HAVE_FG100_FF78500000043BF6
-						report_enable = FF78500000043BF6_AI_Dead_Band(elm, dataval+idx);
-						if(report_enable) {
-							memcpy(elm->databuf, dataval+idx, nodelen);
-						}
-#else
-						memcpy(elm->databuf, dataval+idx, nodelen);
-#endif
 						p104_history_store(plcchn, c, p_elm,  elm);
 						if(p_elm->change_report&&report_enable) {
 							int j = 0;
@@ -1119,9 +1058,6 @@ int p104_numcmp(node_t *elm, unsigned char msgtype, unsigned char *sendbuf, int 
 	
 	if(elm->numcmp) {
 		numcmp_t *p = elm->numcmp;
-#ifdef HAVE_FG100_FF78500000043BF6
-		if(!p->en) return 0;
-#endif
 
 		char value[64]="";
 		char outval[64]="";
@@ -1250,12 +1186,6 @@ int p104_elm_pack(cliskfds_t *obj, node_t *elm, unsigned char typ, char *sendbuf
 					}
 				}
 
-#ifdef HAVE_FG100_FF78500000043BF6
-				if(elm->datatype == MSG_DOUBLE_YX_CHANGE){
-					sendbuf[sendlen++] = elm->databuf[0];
-					count++;
-				}
-#endif
 				break;
 			}
 			case 9:
@@ -1667,11 +1597,7 @@ int p104_history_report(ct_t * ct, cliskfds_t *obj, unsigned char typ)
 
 void p104_time_syn_hander()
 {	
-#ifdef HAVE_FG100_FF78500000043BF6
-	SMTGW_LOG(LOG_LEVEL_DEBUG,"[%s](%d)", __func__, __LINE__);
-	FF78500000043BF6_Reset_Time();
-	smtgw_set_time();
-#endif
+
 }
 
 #if 0
@@ -1704,9 +1630,6 @@ void p104_data_report_hander(cliskfds_t *obj, unsigned char reason)
 	usleep(30000);
 #ifdef HAVE_EDGE_CALC
 	p104_pack_edge(obj, 13, 0x14, MSG_FLOAT);
-#endif
-#ifdef HAVE_FG100_FF2120210617X1RW
-	FF2120210617X1RW_p104_msg_pack(obj, 0x03, reason, MSG_DOUBLE_YX);
 #endif
 	usleep(30000);
 }
@@ -2191,9 +2114,6 @@ void iec104_slave_init(ct_t *c)
 	data_node_init(c);
 #endif
 
-#ifdef HAVE_FG100_FF2120210617X1RW
-	FF2120210617X1RW_double_point_init(c);
-#endif
 	DLOG(LOG_LEVEL_DEBUG,"xxx");
 	
 }
